@@ -11,6 +11,8 @@ import os
 import re
 import requests
 from openai import OpenAI
+
+from services.ai_model import MODEL_NAME, use_low_reasoning
 from services.companylens_service import (
     get_suppliers_for_product,
     get_exporters_for_product,
@@ -39,12 +41,12 @@ def _cache_set(key: str, data):
 
 def _get_ai_client() -> OpenAI:
     """Returns a Groq client (fast, free, OpenAI-compatible)."""
-    return OpenAI(
+    return use_low_reasoning(OpenAI(
         base_url="https://api.groq.com/openai/v1",
         api_key=os.getenv("GROQ_API_KEY"),
-    )
+    ))
 
-MODEL = "llama-3.1-8b-instant"
+MODEL = MODEL_NAME
 
 def _call_ai(prompt: str, context: str = "") -> dict:
     """Call AI via Groq (OpenAI-compatible, free llama models)."""

@@ -3,14 +3,16 @@ import json
 import logging
 from openai import AsyncOpenAI, OpenAI
 
+from services.ai_model import MODEL_NAME, use_low_reasoning
+
 logger = logging.getLogger(__name__)
 
 # Initialize OpenAI client using Groq (matching existing app.py setup)
 api_key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("GROQ_API_KEY")
-client = OpenAI(
+client = use_low_reasoning(OpenAI(
     base_url="https://api.groq.com/openai/v1",
     api_key=api_key
-)
+))
 
 def analyze_competitor(competitor_query: str, industry: str):
     """
@@ -45,7 +47,7 @@ def analyze_competitor(competitor_query: str, industry: str):
             return get_fallback_analysis(competitor_query, industry)
             
         completion = client.chat.completions.create(
-            model="llama-3.1-8b-instant", # or whatever model is currently set in app.py
+            model=MODEL_NAME,
             messages=[
                 {"role": "system", "content": "You are a JSON-only response bot."},
                 {"role": "user", "content": prompt}

@@ -9,7 +9,7 @@
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat&logo=python)](https://python.org/)
 [![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=flat&logo=flask)](https://flask.palletsprojects.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat&logo=supabase)](https://supabase.com/)
-[![License](https://img.shields.io/badge/License-Open%20Source-brightgreen)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-brightgreen)](LICENSE)
 
 **Focused on Winnipeg, Manitoba, Canada** — Built for local entrepreneurs, powered by real Canadian business data.
 
@@ -549,7 +549,7 @@ Please ensure your code follows the existing TypeScript and Python style convent
 
 ## License
 
-This project is open-source. Build freely. Credit appreciated but not required.
+This project is licensed under the [MIT License](LICENSE). Build freely; credit appreciated.
 
 ---
 

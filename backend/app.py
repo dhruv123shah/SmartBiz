@@ -87,9 +87,9 @@ client = OpenAI(
   api_key=groq_api_key,
 )
 
-
-# Groq model name for llama 3.1 8B
-MODEL_NAME = "llama-3.1-8b-instant"
+# Groq model (see services/ai_model.py; override with GROQ_MODEL)
+from services.ai_model import MODEL_NAME, use_low_reasoning
+use_low_reasoning(client)
 
 # Supabase Configuration
 SUPABASE_URL = os.getenv("SUPABASE_URL")
