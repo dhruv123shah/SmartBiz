@@ -15,7 +15,7 @@ export default function AboutPage() {
               Empowering the Next Generation of Founders
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              StartupDesk is an all-in-one AI platform designed to help entrepreneurs turn ideas into successful businesses. We combine generative AI with strategic business frameworks to democratize access to world-class business planning.
+              SmartBiz is an all-in-one AI platform designed to help entrepreneurs turn ideas into successful businesses. We combine generative AI with strategic business frameworks to democratize access to world-class business planning.
             </p>
           </div>
         </section>
@@ -64,10 +64,10 @@ export default function AboutPage() {
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h2 className="text-3xl font-bold">Our Story</h2>
             <p className="text-lg text-muted-foreground">
-              Founded in 2026, StartupDesk was built out of the frustration of seeing brilliant ideas fail due to a lack of strategic planning and execution. We realized that while anyone can have a great idea, creating a viable business plan, generating marketing collateral, and understanding legal compliance require specialized knowledge that is often too expensive for early-stage founders.
+              Founded in 2026, SmartBiz was built out of the frustration of seeing brilliant ideas fail due to a lack of strategic planning and execution. We realized that while anyone can have a great idea, creating a viable business plan, generating marketing collateral, and understanding legal compliance require specialized knowledge that is often too expensive for early-stage founders.
             </p>
             <p className="text-lg text-muted-foreground">
-              By harnessing the power of the latest Large Language Models, we've built a unified workspace that acts as a Chief Operating Officer for solo founders. Today, StartupDesk helps thousands of businesses go from zero to one.
+              By harnessing the power of the latest Large Language Models, we've built a unified workspace that acts as a Chief Operating Officer for solo founders. Today, SmartBiz helps thousands of businesses go from zero to one.
             </p>
           </div>
         </section>

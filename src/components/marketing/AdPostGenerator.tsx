@@ -180,7 +180,7 @@ const TemplateImpact = ({
               color: "rgba(255,255,255,0.4)", fontSize: 9, fontFamily: "Arial,sans-serif",
               letterSpacing: "0.12em", textTransform: "uppercase"
             }}>{bType || "Business"}</span>
-            <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 9, fontFamily: "Arial,sans-serif" }}>StartupDesk AI ✦</span>
+            <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 9, fontFamily: "Arial,sans-serif" }}>SmartBiz AI ✦</span>
           </div>
         </div>
       </div>
@@ -310,7 +310,7 @@ const TemplateSplit = ({
           <span style={{ color: "rgba(255,255,255,0.3)", fontSize: 9, letterSpacing: "0.1em", textTransform: "uppercase" }}>
             {bType || "Business"}
           </span>
-          <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 9 }}>StartupDesk AI ✦</span>
+          <span style={{ color: "rgba(255,255,255,0.2)", fontSize: 9 }}>SmartBiz AI ✦</span>
         </div>
       </div>
     </div>
@@ -441,7 +441,7 @@ const TemplatePrestige = ({
               <span key={i} style={{ color: "rgba(255,255,255,0.4)", fontSize: 9, fontFamily: "Arial,sans-serif" }}>{t}</span>
             ))}
           </div>
-          <span style={{ color: "rgba(255,255,255,0.25)", fontSize: 9, fontFamily: "Arial,sans-serif" }}>StartupDesk AI ✦</span>
+          <span style={{ color: "rgba(255,255,255,0.25)", fontSize: 9, fontFamily: "Arial,sans-serif" }}>SmartBiz AI ✦</span>
         </div>
       </div>
     </div>

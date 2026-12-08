@@ -34,7 +34,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Chat Support</h3>
                   <p className="text-sm text-muted-foreground mb-3">Our friendly team is here to help.</p>
-                  <a href="#" className="text-sm font-medium text-primary hover:underline">support@startupdesk.com</a>
+                  <a href="https://github.com/dhruv123shah/SmartBiz/issues" className="text-sm font-medium text-primary hover:underline">Open a GitHub issue</a>
                 </div>
               </CardContent>
             </Card>
@@ -47,7 +47,7 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Partnerships</h3>
                   <p className="text-sm text-muted-foreground mb-3">Interested in partnering with us?</p>
-                  <a href="#" className="text-sm font-medium text-primary hover:underline">partners@startupdesk.com</a>
+                  <a href="https://github.com/dhruv123shah" className="text-sm font-medium text-primary hover:underline">github.com/dhruv123shah</a>
                 </div>
               </CardContent>
             </Card>

@@ -14,19 +14,16 @@ serve(async (req) => {
   try {
     const { materialName, businessType, city } = await req.json();
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    const API_KEY = LOVABLE_API_KEY || OPENROUTER_API_KEY;
+    const API_KEY = OPENROUTER_API_KEY;
 
     if (!API_KEY) {
       throw new Error(
-        "API Key configuration missing. Set LOVABLE_API_KEY or OPENROUTER_API_KEY.",
+        "API key missing. Set OPENROUTER_API_KEY.",
       );
     }
 
-    const API_URL = LOVABLE_API_KEY
-      ? "https://ai.gateway.lovable.dev/v1/chat/completions"
-      : "https://openrouter.ai/api/v1/chat/completions";
+    const API_URL = "https://openrouter.ai/api/v1/chat/completions";
 
     console.log(
       `Fetching suppliers for: ${materialName} in ${city} for ${businessType}`,

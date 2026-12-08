@@ -152,7 +152,7 @@ export function EnhancedSignupForm() {
           Create Your Account
         </CardTitle>
         <CardDescription>
-          Join StartupDesk and start building your business today
+          Join SmartBiz and start building your business today
         </CardDescription>
       </CardHeader>
       <CardContent>

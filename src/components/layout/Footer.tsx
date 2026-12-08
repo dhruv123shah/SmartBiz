@@ -12,7 +12,7 @@ export function Footer() {
                 <Lightbulb className="h-5 w-5" />
               </div>
               <div>
-                <div className="font-semibold gradient-text">StartupDesk</div>
+                <div className="font-semibold gradient-text">SmartBiz</div>
                 <p className="text-sm text-muted-foreground mt-1">
                   AI business planning & growth for ultimate startups
                 </p>
@@ -64,7 +64,7 @@ export function Footer() {
               </button>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              © {new Date().getFullYear()} StartupDesk. All rights reserved.
+              © {new Date().getFullYear()} SmartBiz. All rights reserved.
             </p>
           </div>
         </div>

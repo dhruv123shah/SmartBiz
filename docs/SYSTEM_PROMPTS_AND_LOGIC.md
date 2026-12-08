@@ -107,7 +107,7 @@ _These are the detailed instructions for the individual "workers" within the sys
 
 1.  **User (Entrepreneur)** - The person starting the business.
 2.  **SmartBiz System** - The main application.
-3.  **External AI (LLM)** - The intelligence provider (OpenRouter/Lovable).
+3.  **External AI (LLM)** - The intelligence provider (OpenRouter).
 4.  **Govt Database** - The source of truth for compliance/suppliers.
 
 **Main Use Cases:**

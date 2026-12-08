@@ -23,7 +23,7 @@ export default function CareersPage() {
           <Badge variant="outline" className="mb-4">Hiring Now 🚀</Badge>
           <h1 className="text-4xl md:text-5xl font-bold mb-6">Build the Future of Entrepreneurship</h1>
           <p className="text-lg text-muted-foreground mb-10">
-            Join the team at StartupDesk and help us build the AI platform that empowers millions of people to start and grow successful businesses.
+            Join the team at SmartBiz and help us build the AI platform that empowers millions of people to start and grow successful businesses.
           </p>
           <Button size="lg" className="rounded-full px-8">
             View Open Roles <ArrowRight className="ml-2 w-4 h-4" />

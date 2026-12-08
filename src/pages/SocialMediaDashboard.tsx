@@ -12,10 +12,10 @@ import { toast } from "sonner";
 
 // Mock data
 const MOCK_CONNECTED_ACCOUNTS = [
-  { id: "fb", name: "Facebook", icon: <Facebook className="w-5 h-5 text-blue-600" />, connected: true, handle: "@startupdesk" },
-  { id: "tw", name: "Twitter", icon: <Twitter className="w-5 h-5 text-sky-500" />, connected: true, handle: "@startupdesk_ai" },
+  { id: "fb", name: "Facebook", icon: <Facebook className="w-5 h-5 text-blue-600" />, connected: true, handle: "@your_business" },
+  { id: "tw", name: "Twitter", icon: <Twitter className="w-5 h-5 text-sky-500" />, connected: true, handle: "@your_business" },
   { id: "in", name: "LinkedIn", icon: <Linkedin className="w-5 h-5 text-blue-700" />, connected: false, handle: "" },
-  { id: "ig", name: "Instagram", icon: <Instagram className="w-5 h-5 text-pink-600" />, connected: true, handle: "@startupdesk.official" }
+  { id: "ig", name: "Instagram", icon: <Instagram className="w-5 h-5 text-pink-600" />, connected: true, handle: "@your_business" }
 ];
 
 const MOCK_SCHEDULED_POSTS = [

@@ -42,8 +42,7 @@ If you're using Supabase Cloud (hosted), you need to set environment variables i
 
 Your Edge Functions are configured to use:
 
-- **Primary**: `LOVABLE_API_KEY` (if available)
-- **Fallback**: `OPENROUTER_API_KEY` (currently configured)
+- `OPENROUTER_API_KEY`
 
 The model being used is: `meta-llama/llama-3.1-8b-instruct`
 

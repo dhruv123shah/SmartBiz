@@ -23,7 +23,7 @@ const PrivacyPolicyPage = () => {
 
           <div className="bg-card border border-border rounded-xl p-8 shadow-sm space-y-2">
             <p className="text-muted-foreground mb-8 leading-relaxed">
-              StartupDesk ("we", "us", or "our") is committed to protecting your privacy. This Privacy
+              SmartBiz ("we", "us", or "our") is committed to protecting your privacy. This Privacy
               Policy explains how we collect, use, disclose, and safeguard your information when you use
               our platform. Please read this policy carefully.
             </p>
@@ -96,8 +96,8 @@ const PrivacyPolicyPage = () => {
               </ul>
               <p>
                 To exercise any of these rights, please contact us at{" "}
-                <a href="mailto:privacy@startupdesk.in" className="text-primary underline">
-                  privacy@startupdesk.in
+                <a href="https://github.com/dhruv123shah/SmartBiz/issues" className="text-primary underline">
+                  the GitHub issues page
                 </a>.
               </p>
             </Section>
@@ -112,7 +112,7 @@ const PrivacyPolicyPage = () => {
 
             <Section title="8. Children's Privacy">
               <p>
-                StartupDesk is not intended for use by individuals under the age of 13. We do not knowingly
+                SmartBiz is not intended for use by individuals under the age of 13. We do not knowingly
                 collect personal information from children. If we become aware that a child has provided us
                 with personal data, we will take steps to delete such information.
               </p>
@@ -129,8 +129,8 @@ const PrivacyPolicyPage = () => {
             <Section title="10. Contact Us">
               <p>If you have any questions or concerns about this Privacy Policy, please contact us:</p>
               <ul className="list-disc pl-6 space-y-1">
-                <li>Email: <a href="mailto:privacy@startupdesk.in" className="text-primary underline">privacy@startupdesk.in</a></li>
-                <li>Platform: StartupDesk — AI-Powered Startup Platform for Indian Entrepreneurs</li>
+                <li>Contact: <a href="https://github.com/dhruv123shah/SmartBiz/issues" className="text-primary underline">GitHub issues</a></li>
+                <li>Platform: SmartBiz — AI-Powered Startup Platform for Canadian Entrepreneurs</li>
               </ul>
             </Section>
           </div>
