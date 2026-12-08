@@ -113,17 +113,17 @@ function splitProductNames(productName?: string): string[] {
 /** Auto-suggest default search chips for any business type */
 function getDefaultChips(businessType: string, productName?: string): string[] {
     const bt = businessType.toLowerCase();
-    if (bt.includes("chai") || bt.includes("tea")) return ["Tea leaves", "Milk", "Sugar", "Cups", "Gas burner"];
-    if (bt.includes("bakery") || bt.includes("bread")) return ["Flour (Maida)", "Sugar", "Yeast", "Butter", "Packaging boxes"];
-    if (bt.includes("restaurant") || bt.includes("dhaba") || bt.includes("food")) return ["Rice", "Dal", "Vegetables", "LPG gas", "Packaging containers"];
-    if (bt.includes("cloth") || bt.includes("garment") || bt.includes("textile") || bt.includes("saree")) return ["Cotton fabric", "Polyester yarn", "Buttons", "Zippers", "Packaging poly bags"];
-    if (bt.includes("kirana") || bt.includes("grocery") || bt.includes("retail")) return ["Packaging bags", "POS billing machine", "Storage racks", "FMCG products", "Weighing scale"];
+    if (bt.includes("coffee") || bt.includes("cafe") || bt.includes("tea")) return ["Coffee beans", "Tea", "Milk", "Cups & lids", "Espresso machine"];
+    if (bt.includes("bakery") || bt.includes("bread")) return ["Flour", "Sugar", "Yeast", "Butter", "Packaging boxes"];
+    if (bt.includes("restaurant") || bt.includes("truck") || bt.includes("food")) return ["Meat & produce", "Cooking oil", "Propane", "Takeout containers", "Food-safe gloves"];
+    if (bt.includes("cloth") || bt.includes("garment") || bt.includes("textile")) return ["Cotton fabric", "Polyester yarn", "Buttons", "Zippers", "Packaging poly bags"];
+    if (bt.includes("grocery") || bt.includes("retail") || bt.includes("store")) return ["Shopping bags", "POS system", "Shelving", "Wholesale stock", "Weighing scale"];
     if (bt.includes("mobile") || bt.includes("electronic") || bt.includes("repair")) return ["LCD screens", "Phone batteries", "Soldering tools", "PCB boards", "Tools kit"];
-    if (bt.includes("beauty") || bt.includes("salon") || bt.includes("parlour")) return ["Hair products", "Face cream", "Wax", "Combs & scissors", "Chair & mirror"];
-    if (bt.includes("auto") || bt.includes("bike") || bt.includes("vehicle")) return ["Engine oil", "Air filter", "Brake pads", "Tyres", "Mechanic tools"];
-    if (bt.includes("sweet") || bt.includes("mithai") || bt.includes("cake")) return ["Milk powder", "Sugar", "Ghee", "Nuts & dry fruits", "Sweet boxes"];
+    if (bt.includes("beauty") || bt.includes("salon")) return ["Hair products", "Face cream", "Wax", "Combs & scissors", "Chair & mirror"];
+    if (bt.includes("auto") || bt.includes("bike") || bt.includes("vehicle")) return ["Engine oil", "Air filter", "Brake pads", "Tires", "Mechanic tools"];
+    if (bt.includes("sweet") || bt.includes("candy") || bt.includes("cake")) return ["Chocolate", "Sugar", "Butter", "Nuts & dried fruit", "Gift boxes"];
     if (bt.includes("digital") || bt.includes("marketing") || bt.includes("software") || bt.includes("tech")) return ["Desktop / Laptop", "Software licenses", "Web hosting", "Office furniture", "High-speed internet"];
-    if (bt.includes("printng") || bt.includes("print")) return ["A4 paper rolls", "Printer ink cartridge", "Lamination sheets", "Visiting card stock", "Banner vinyl"];
+    if (bt.includes("print")) return ["A4 paper rolls", "Printer ink cartridge", "Lamination sheets", "Business card stock", "Banner vinyl"];
     if (bt.includes("coaching") || bt.includes("tuition") || bt.includes("education")) return ["Whiteboard", "Stationery", "Study material printing", "Projector", "Chairs & desks"];
     const productChips = splitProductNames(productName);
     return [...(productChips.length ? productChips : [businessType]), "Office supplies", "Packaging material", "Equipment & tools", "Raw materials"];

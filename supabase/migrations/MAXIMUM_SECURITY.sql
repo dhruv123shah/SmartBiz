@@ -164,7 +164,7 @@ USING (auth.uid() = user_id);
 -- 6. SUPPLIERS - PUBLIC READ-ONLY
 -- =====================================================
 
--- Anyone can view suppliers (public MSME directory)
+-- Anyone can view suppliers (public supplier directory)
 DROP POLICY IF EXISTS "Anyone can view suppliers" ON public.suppliers;
 CREATE POLICY "Anyone can view suppliers"
 ON public.suppliers FOR SELECT

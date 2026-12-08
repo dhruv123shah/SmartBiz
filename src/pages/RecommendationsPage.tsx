@@ -153,7 +153,7 @@ const RecommendationsPage = () => {
             </h1>
             <p className="text-muted-foreground max-w-lg mx-auto">
               Based on your budget of $
-              {parseInt(userProfile.budget).toLocaleString("en-IN")}
+              {parseInt(userProfile.budget).toLocaleString("en-CA")}
               in {userProfile.city}, here are the top opportunities in{" "}
               {userProfile.interest}.
             </p>

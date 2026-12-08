@@ -36,9 +36,9 @@ const parseAmount = (str: string): number => {
 };
 
 const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat("en-IN", {
+  return new Intl.NumberFormat("en-CA", {
     style: "currency",
-    currency: "INR",
+    currency: "CAD",
     maximumFractionDigits: 0,
   }).format(amount);
 };

@@ -90,13 +90,13 @@ ON CONFLICT (name) DO NOTHING;
 
 -- 2. Insert Raw Materials
 INSERT INTO public.raw_materials (name, unit, avg_cost_per_unit, category) VALUES
-('Wheat Flour (Maida)', 'kg', 45.00, 'Grains'),
-('Sugar', 'kg', 42.00, 'Groceries'),
-('Butter', 'kg', 550.00, 'Dairy'),
-('Yeast', 'kg', 800.00, 'Additives'),
-('Cotton Fabric', 'meter', 120.00, 'Textiles'),
-('Sewing Thread', 'spool', 25.00, 'Textiles'),
-('Buttons', 'packet', 50.00, 'Accessories')
+('All-Purpose Flour', 'kg', 1.20, 'Grains'),
+('Sugar', 'kg', 1.50, 'Groceries'),
+('Butter', 'kg', 11.00, 'Dairy'),
+('Yeast', 'kg', 14.00, 'Additives'),
+('Cotton Fabric', 'meter', 8.00, 'Textiles'),
+('Sewing Thread', 'spool', 3.00, 'Textiles'),
+('Buttons', 'packet', 4.00, 'Accessories')
 ON CONFLICT (name) DO NOTHING;
 
 -- 3. Insert Products & Map to Materials (Need to fetch IDs first, using DO block for dynamic insertion)
@@ -124,7 +124,7 @@ BEGIN
     SELECT id INTO garment_id FROM public.business_definitions WHERE name = 'Garment Manufacturing';
     
     -- Get Material IDs
-    SELECT id INTO flour_id FROM public.raw_materials WHERE name = 'Wheat Flour (Maida)';
+    SELECT id INTO flour_id FROM public.raw_materials WHERE name = 'All-Purpose Flour';
     SELECT id INTO sugar_id FROM public.raw_materials WHERE name = 'Sugar';
     SELECT id INTO butter_id FROM public.raw_materials WHERE name = 'Butter';
     SELECT id INTO yeast_id FROM public.raw_materials WHERE name = 'Yeast';
@@ -171,13 +171,13 @@ BEGIN
     -- This part is tricky without knowing exact Supplier IDs. 
     -- We will try to link based on names from the known dummy data created in 20260213012000...
     
-    -- Link "Shree Krishna Food Products" -> Flour, Sugar
+    -- Link "Prairie Harvest Food Products" -> Flour, Sugar
     INSERT INTO public.supplier_materials (supplier_id, material_id)
-    SELECT id, flour_id FROM public.suppliers WHERE enterprise_name LIKE 'Shree Krishna%'
+    SELECT id, flour_id FROM public.suppliers WHERE enterprise_name LIKE 'Prairie Harvest%'
     ON CONFLICT DO NOTHING;
     
     INSERT INTO public.supplier_materials (supplier_id, material_id)
-    SELECT id, sugar_id FROM public.suppliers WHERE enterprise_name LIKE 'Shree Krishna%'
+    SELECT id, sugar_id FROM public.suppliers WHERE enterprise_name LIKE 'Prairie Harvest%'
     ON CONFLICT DO NOTHING;
     
     -- Link "Cotton Craft Textiles" -> Fabric

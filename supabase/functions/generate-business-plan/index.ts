@@ -105,7 +105,7 @@ serve(async (req) => {
         ${productMaterials
           .map((pm) =>
             pm.raw_materials
-              ? `- ${pm.raw_materials.name}: ${pm.quantity_required} ${pm.raw_materials.unit} per unit (Approx cost: ₹${pm.raw_materials.avg_cost_per_unit}/${pm.raw_materials.unit})`
+              ? `- ${pm.raw_materials.name}: ${pm.quantity_required} ${pm.raw_materials.unit} per unit (Approx cost: $${pm.raw_materials.avg_cost_per_unit}/${pm.raw_materials.unit})`
               : "",
           )
           .filter(Boolean)
@@ -117,7 +117,7 @@ serve(async (req) => {
             ? relevantSuppliers
                 .map((s) =>
                   s.suppliers
-                    ? `- ${s.suppliers.enterprise_name} (${s.suppliers.district}, ${s.suppliers.state}) - Contact: ${s.suppliers.contact_phone} ${s.price_offer ? `| Offer: ₹${s.price_offer}` : ""}`
+                    ? `- ${s.suppliers.enterprise_name} (${s.suppliers.district}, ${s.suppliers.state}) - Contact: ${s.suppliers.contact_phone} ${s.price_offer ? `| Offer: $${s.price_offer}` : ""}`
                     : "",
                 )
                 .filter(Boolean)
@@ -137,14 +137,14 @@ serve(async (req) => {
 
     console.log("Generating business plan for:", selectedBusiness.name);
 
-    const systemPrompt = `You are an expert business advisor specializing in small-scale businesses and startups in India.
+    const systemPrompt = `You are an expert business advisor specializing in small businesses and startups in Canada, especially Winnipeg and Manitoba.
 You create detailed, practical business plans for beginners with limited budgets.
 
 RULES:
-- Provide realistic, actionable advice based on Indian market conditions
+- Provide realistic, actionable advice based on Canadian market conditions
 - Avoid motivational or generic content
 - Use simple language for beginners
-- All costs and estimates should be in Indian Rupees (₹)
+- All costs and estimates should be in Canadian dollars (CAD, $)
 - Consider the specific city/region for location advice
 - Provide specific, practical tips
 - Focus on low-budget, high-impact strategies`;
@@ -156,7 +156,7 @@ If the user selected a specific product (e.g., "Custom lipsticks" or "Pani Puri"
 BUSINESS: ${selectedBusiness.name}
 PRODUCT FOCUS: ${selectedProduct ? selectedProduct.name : "General"}
 DESCRIPTION: ${selectedBusiness.description}
-BUDGET: ₹${parseInt(userProfile.budget).toLocaleString("en-IN")}
+BUDGET: $${parseInt(userProfile.budget).toLocaleString("en-CA")} CAD
 CITY: ${userProfile.city}
 INTEREST: ${userProfile.interest}
 EXPERIENCE: ${userProfile.experience}
@@ -169,15 +169,15 @@ Generate a complete business plan in the following JSON format:
     {
       "name": "Specific Material exactly for the PRODUCT FOCUS",
       "sourceType": "Where to source (local market/wholesale/online)",
-      "estimatedCost": "₹X,XXX - ₹X,XXX/month",
+      "estimatedCost": "$X,XXX - $X,XXX/month",
       "tips": "Practical sourcing tip"
     }
   ],
   "productionPlan": [
     {
-      "step": "Step Title (e.g., Making Masala, Wholesale Sourcing, Store Setup)",
+      "step": "Step Title (e.g., Recipe Testing, Wholesale Sourcing, Store Setup)",
       "description": "Detailed instructions on HOW to make the product. IF the business does NOT manufacture products (like a Phone Store or Tech Shop), use this section to explain EXACTLY how to source the items wholesale and how to set up the retail/hardware/software environment.",
-      "costVsTime": "Cost/Time tradeoff (e.g. Making yourself saves ₹XX OR Buying direct from distributor saves ₹XX)"
+      "costVsTime": "Cost/Time tradeoff (e.g. Making yourself saves $XX OR Buying direct from distributor saves $XX)"
     }
   ],
   "workforce": [
@@ -185,20 +185,20 @@ Generate a complete business plan in the following JSON format:
       "role": "Job Role",
       "skillLevel": "Required skill level",
       "count": 1,
-      "estimatedSalary": "₹X,XXX - ₹X,XXX/month"
+      "estimatedSalary": "$X,XXX - $X,XXX/month"
     }
   ],
   "location": {
     "areaType": "Type of area recommended",
     "shopSize": "Size recommendation",
-    "rentEstimate": "₹X,XXX - ₹X,XXX/month",
+    "rentEstimate": "$X,XXX - $X,XXX/month",
     "setupNeeds": ["List of setup requirements"]
   },
   "pricing": {
     "costComponents": ["List of cost breakdown items with percentages"],
-    "costPrice": "₹XX-XX per unit (average)",
-    "marketPriceRange": "₹XX-XX per unit",
-    "suggestedPrice": "₹XX-XX per unit",
+    "costPrice": "$XX-XX per unit (average)",
+    "marketPriceRange": "$XX-XX per unit",
+    "suggestedPrice": "$XX-XX per unit",
     "profitMargin": "XX-XX% after all expenses"
   },
   "marketing": {
@@ -219,7 +219,7 @@ REQUIREMENTS:
 - Provide at least 3 items in each array
 - Make all advice specific to ${userProfile.city} and the ${userProfile.interest} sector
 - Tailor complexity to ${userProfile.experience} experience level
-- Keep within the budget of ₹${parseInt(userProfile.budget).toLocaleString("en-IN")}
+- Keep within the budget of $${parseInt(userProfile.budget).toLocaleString("en-CA")} CAD
 - Return ONLY valid JSON, no additional text`;
 
     const response = await fetch(API_URL, {

@@ -27,7 +27,7 @@ type InventoryItem = {
     reorder_threshold: number;
 }
 
-export const KhataDashboard = () => {
+export const LedgerDashboard = () => {
     const { user } = useAuth();
     const [isLoading, setIsLoading] = useState(true);
 
@@ -76,7 +76,7 @@ export const KhataDashboard = () => {
             if (txRes.error) throw txRes.error;
             if (invRes.error) throw invRes.error;
 
-            // Merge khata transactions with cash_flow entries
+            // Merge ledger transactions with cash_flow entries
             const unified: Transaction[] = (txRes.data || []).map((tx) => ({
                 id: tx.id,
                 type: tx.type as 'Sale' | 'Expense',
@@ -86,7 +86,7 @@ export const KhataDashboard = () => {
                 created_at: tx.created_at,
             }));
 
-            // Normalize cash_flow entries into khata format
+            // Normalize cash_flow entries into ledger format
             if (!cashFlowRes.error && cashFlowRes.data) {
                 cashFlowRes.data.forEach((tx) => {
                     unified.push({
@@ -106,7 +106,7 @@ export const KhataDashboard = () => {
             setTransactions(unified.slice(0, 30));
             setInventory(invRes.data || []);
         } catch (error: any) {
-            console.error('Khata fetch error:', error);
+            console.error('Ledger fetch error:', error);
             toast.error(`Failed to load data: ${error?.message}`);
         } finally {
             setIsLoading(false);
@@ -287,7 +287,7 @@ export const KhataDashboard = () => {
                                         <div>
                                             <p className="font-medium text-sm">{tx.description}</p>
                                             <p className="text-xs text-muted-foreground">
-                                                {new Date(tx.transaction_date).toLocaleDateString('en-IN', {
+                                                {new Date(tx.transaction_date).toLocaleDateString('en-CA', {
                                                     day: '2-digit', month: 'short', year: 'numeric'
                                                 })}
                                             </p>

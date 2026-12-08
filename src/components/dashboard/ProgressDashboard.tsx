@@ -34,8 +34,8 @@ const generateTasks = (plan: BusinessPlan): ProgressTask[] => {
     // Setup tasks
     {
       id: "setup-1",
-      title: "Register business/GSTIN",
-      description: "Complete legal registration and obtain GST number",
+      title: "Register business & GST/HST",
+      description: "Register your business name and get a CRA Business Number and GST/HST account",
       category: "setup",
       completed: false,
     },

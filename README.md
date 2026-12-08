@@ -126,7 +126,7 @@ Research before you commit:
 - Market size in Canadian dollars
 - Best seasonal timing
 
-### 11. Digital Ledger (Kisan Khata ERP)
+### 11. Digital Ledger
 A micro-business accounting tool for small traders and entrepreneurs:
 - Track daily income and expenses
 - Manage inventory
@@ -240,7 +240,7 @@ smartbiz-ai/
 │   │   ├── CompliancePage.tsx    # Legal registration tracker
 │   │   ├── MarketInsightsPage.tsx # Market trends
 │   │   ├── CompetitorPage.tsx    # SWOT competitor analysis
-│   │   └── KhataErpPage.tsx      # Digital ledger / ERP
+│   │   └── LedgerPage.tsx        # Digital ledger / ERP
 │   ├── components/               # Reusable UI components
 │   │   ├── bi/                   # Business Intelligence widgets
 │   │   ├── dashboard/            # Dashboard widgets (cash flow, sales, ads)
@@ -263,7 +263,7 @@ smartbiz-ai/
 │   │   ├── competitor_service.py # SWOT analysis
 │   │   └── pitch_deck_service.py # Pitch deck PDF generation
 │   ├── data/
-│   │   └── msme_dummy_data.py    # Canadian SMB fallback data
+│   │   └── sample_supplier_data.py # Sample Canadian suppliers (fallback)
 │   └── requirements.txt          # Python dependencies
 │
 ├── supabase/
@@ -473,7 +473,7 @@ supabase db push
 - [x] Side-by-side supplier comparison
 - [x] Pitch deck PDF generation
 - [x] Community feed and mentor booking
-- [x] Digital ledger (Kisan Khata ERP)
+- [x] Digital ledger
 - [x] Gamification (points, leaderboard, milestones)
 - [x] Business plan PDF export
 - [x] Camera lock screen for financial sections (face match simulated)
@@ -499,7 +499,7 @@ supabase db push
 - [ ] **Mentor marketplace** — paid mentorship sessions with verified Canadian entrepreneurs and business advisors
 - [ ] **Investor matchmaking** — connect validated business plans with angel investors and VC firms active in Manitoba
 - [ ] **Business plan versioning** — track how your plan evolves over time with A/B scenario comparison
-- [ ] **AI-powered market entry analysis** — for entrepreneurs expanding from India, Philippines, Nigeria, and other immigrant-heavy communities in Winnipeg
+- [ ] **AI-powered market entry analysis** — for newcomers to Canada who want to start a business in Winnipeg
 - [ ] **Partnership with Economic Development Winnipeg** — official data integration for verified local business statistics
 
 ### Phase 4 — Intelligence Layer (12+ Months)

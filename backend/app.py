@@ -8,7 +8,7 @@ import requests
 import sys
 import uuid
 
-# Force UTF-8 for stdout/stderr on Windows (fixes ₹ and other Unicode in print/logging)
+# Force UTF-8 for stdout/stderr on Windows (fixes emoji and other Unicode in print/logging)
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 if hasattr(sys.stderr, 'reconfigure'):
@@ -19,7 +19,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from supabase_db import fetch_suppliers_from_db
 from supabase import create_client, Client
-from data.msme_dummy_data import MSME_DUMMY_DATA
+from data.sample_supplier_data import SAMPLE_SUPPLIER_DATA
 
 # Rate limiting — install with: pip install flask-limiter
 try:
@@ -118,7 +118,6 @@ if SUPABASE_URL and SUPABASE_SERVICE_KEY:
 else:
     logger.warning("Supabase credentials not found in environment")
 
-DATA_GOV_API_KEY = os.getenv("DATA_GOV_API_KEY")
 
 # ===== STEP FLOW =====
 STEP_FLOW = [
@@ -138,45 +137,22 @@ STEP_FLOW = [
     "DASHBOARD_MODE"
 ]
 
-# ===== GOVT DATA FETCH (data.gov.in) =====
-def fetch_food_processing_msme():
+# ===== SUPPLIER DATA =====
+def fetch_registered_suppliers():
     """
-    Dataset:
-    UDYAM Registration (MSME Registration) - List of MSME Registered Units
-    Ministry of Micro, Small and Medium Enterprises
-    
+    Returns supplier records for the marketplace and the AI agent.
+
     Priority:
-    1. Try Supabase database (if configured)
-    2. Try government API (if key available)
-    3. Fall back to dummy data
+    1. Supabase database (if configured)
+    2. Built-in sample data of Canadian suppliers
     """
-    
-    # PRIORITY 1: Try Supabase database first
     db_data = fetch_suppliers_from_db()
     if db_data:
         print("DEBUG: Using supplier data from Supabase database")
         return db_data
-    
-    # PRIORITY 2: Try real government API if key is available
-    if DATA_GOV_API_KEY and DATA_GOV_API_KEY != "your_api_key_here":
-        url = "https://api.data.gov.in/resource/2c1fd4a5-67c7-4672-a2c6-a0a76c2f00da"
-        params = {
-            "api-key": DATA_GOV_API_KEY,
-            "format": "json",
-            "limit": 50
-        }
-        try:
-            r = requests.get(url, params=params, timeout=6)
-            r.raise_for_status()
-            print("DEBUG: Using supplier data from government API")
-            return r.json()
-        except Exception as e:
-            print(f"DEBUG: Government API failed: {e}")
-            pass  # Fall through to dummy data
-    
-    # PRIORITY 3: Fall back to comprehensive dummy data
-    print("DEBUG: Using hardcoded dummy supplier data")
-    return MSME_DUMMY_DATA
+
+    print("DEBUG: Using built-in sample supplier data")
+    return SAMPLE_SUPPLIER_DATA
 
 
 # ===== AI AGENT PROMPT =====
@@ -312,7 +288,7 @@ def smartbiz_agent():
 
     # Fetch real-time data for advisory steps that need it
     if current_step in ["RAW_MATERIALS", "SUPPLIER_GUIDANCE", "SELLING_GUIDE"]:
-        real_time_data = fetch_food_processing_msme()
+        real_time_data = fetch_registered_suppliers()
         print(f"DEBUG: Fetched real_time_data for {current_step}")
 
     if MOCK_AI:
@@ -322,9 +298,9 @@ def smartbiz_agent():
             "ASK_IDEA": "That sounds like a great starting point! Before we dive in, what's your approximate budget for this business?",
             "ASK_BUDGET": "I see. Budgeting is crucial! Now, do you have a specific location or area in mind where you want to set things up?",
             "ASK_LOCATION_PREFERENCE": "Excellent! Location can make or break a business. Please tell me the exact city or area you're thinking of.",
-            "ASK_CUSTOM_LOCATION": "Got it. Anand is a vibrant area! Should we proceed with this location or would you like to consider somewhere else?",
+            "ASK_CUSTOM_LOCATION": "Got it. Winnipeg is a great place to start! Should we proceed with this location or would you like to consider somewhere else?",
             "GENERATE_RECOMMENDATIONS": "Based on what you've told me, I have some great business ideas for you. Would you like to see them?",
-            "SUPPLIER_GUIDANCE": "Great! I've found some officially registered suppliers from government data that might help you. These are verified MSME enterprises that could be potential suppliers or partners for your business.",
+            "SUPPLIER_GUIDANCE": "Great! I've found some officially registered suppliers from government data that might help you. These are registered Canadian businesses that could be potential suppliers or partners for your business.",
         }
         reply_text = mock_replies.get(current_step, f"I've noted that. Let's move to the next phase: {current_step}. Ready?")
         
@@ -338,8 +314,8 @@ def smartbiz_agent():
                     "id": "mock-1",
                     "name": "Organic Cafe",
                     "description": "A cozy cafe serving organic snacks and beverages.",
-                    "investmentRange": "₹4,00,000 - ₹6,00,000",
-                    "expectedRevenue": "₹80,000/month",
+                    "investmentRange": "$40,000 - $60,000 CAD",
+                    "expectedRevenue": "$12,000/month",
                     "profitMargin": "20-30%",
                     "riskLevel": "Medium",
                     "breakEvenTime": "8-12 months",
@@ -350,13 +326,13 @@ def smartbiz_agent():
         if current_step in ["RAW_MATERIALS", "SUPPLIER_GUIDANCE", "SELLING_GUIDE"]:
             mock_comparison_data = [
                 {
-                    "name": "Devani Reverence India",
-                    "location": "GHAZIABAD, UTTAR PRADESH",
+                    "name": "Prairie Harvest Foods",
+                    "location": "WINNIPEG, MANITOBA",
                     "type": "Micro",
                     "activity": "Manufacturing",
                     "status": "Active",
-                    "price": "Approx ₹55/kg",
-                    "contact": "Dist: GHAZIABAD"
+                    "price": "Approx $4/kg",
+                    "contact": "City: WINNIPEG"
                 }
             ]
         
@@ -485,67 +461,46 @@ REAL_TIME_DATA:
     })
 
 # ===== MARKETPLACE ENDPOINTS =====
-def map_nic_to_category(nic_code_2_digit):
+def map_naics_to_category(naics_code):
     """
-    Maps NIC 2 Digit Code to Frontend Categories.
-    Based on NIC 2008 Classification.
+    Maps a NAICS industry code (used in Canada) to a frontend category.
+    Reference: Statistics Canada, NAICS Canada.
     """
-    # Map of NIC 2-digit -> Category
-    # Reference: http://mospi.nic.in/classification/national-industrial-classification
-    
-    code = str(nic_code_2_digit).strip()
-    
-    # Food & Beverages: 10, 11, 12
-    if code in ["10", "11", "12"]: return "Food & Beverages"
-    
-    # Clothing & Textiles: 13, 14, 15
-    if code in ["13", "14", "15"]: return "Clothing & Textiles"
-    
-    # Electronics: 26, 27
-    if code in ["26", "27"]: return "Electronics"
-    
-    # Agriculture: 01, 02, 03
-    if code in ["01", "02", "03"]: return "Agriculture"
-    
-    # Industrial: 
-    # 16-18 (Wood, Paper)
-    # 19-23 (Petroleum, Chemicals, Pharma, Rubber, Plastic)
-    # 24-25 (Metals)
-    # 28 (Machinery)
-    # 29-30 (Transport)
-    # 33 (Repair), 35-39 (Utilities/Waste Management/Remediation) - Map to Industrial
-    if code in ["16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "28", "29", "30", "33", "35", "36", "37", "38", "39"]: return "Industrial"
-    
-    # Health & Beauty specific override if needed, but 20/21 cover chemicals/pharma which are often industrial.
-    # Let's map 21 (Pharma) to Health & Beauty
-    if code == "21": return "Health & Beauty"
-    
-    # Handicrafts: 31 (Furniture), 32 (Other manufacturing)
-    if code in ["31", "32"]: return "Handicrafts"
-    
-    # Services Range (45-99)
-    try:
-        code_int = int(code)
-        if code_int >= 45: return "Services"
-        if 10 <= code_int <= 33: return "Industrial" # Fallback for unmapped manufacturing
-    except:
-        pass
-    
+    code = re.sub(r"\D", "", str(naics_code))
+    if not code:
+        return "Other"
+
+    if code.startswith("11"):
+        return "Agriculture"
+    if code[:3] in ("311", "312"):
+        return "Food & Beverages"
+    if code[:3] in ("313", "314", "315", "316"):
+        return "Clothing & Textiles"
+    if code[:4] in ("3254", "3256"):  # pharmaceuticals, soaps and cosmetics
+        return "Health & Beauty"
+    if code[:3] in ("334", "335"):
+        return "Electronics"
+    if code[:3] in ("337", "339"):  # furniture and handmade goods
+        return "Handicrafts"
+    if code[:2] in ("31", "32", "33"):
+        return "Industrial"
+    if int(code[:2]) >= 41:  # wholesale, transport and services
+        return "Services"
     return "Other"
 
 @app.route("/api/marketplace/gov-listings", methods=["GET"])
 def get_gov_listings():
     """
-    Fetches verified MSME listings from government data and formats them
+    Fetches registered supplier records and formats them
     for the marketplace.
     """
     try:
-        data = fetch_food_processing_msme()
+        data = fetch_registered_suppliers()
         listings = []
         
         if data and "records" in data:
             for record in data["records"]:
-                # Map MSME record to Marketplace Listing format
+                # Map supplier record to Marketplace Listing format
                 # Generate a unique slugified ID from the Enterprise Name
                 import re
                 slug_name = re.sub(r'[^a-z0-9]', '-', record.get('EnterpriseName', 'enterprise').lower())
@@ -554,29 +509,9 @@ def get_gov_listings():
                 # Determine listing type based on activity
                 activity = record.get("MajorActivity", "Services").upper()
                 
-                # Fix: The API key is likely 'NIC5DigitCode' or similar. 
-                # We need to handle potential case variations and extraction.
-                # Example value might be "10712" or "10 - Food..." or "1) 77291"
-                raw_nic = str(record.get("NIC5DigitCode", record.get("nic_5_digit_code", ""))).strip()
-                
-                # Extract code using Regex
-                import re
-                # Try to find a 5-digit code first (e.g., 77291 from "1) 77291")
-                match = re.search(r'\b(\d{5})\b', raw_nic)
-                if match:
-                    nic_code_found: str = str(match.group(1))
-                    nic_2_digit: str = nic_code_found[0:2]  # type: ignore[index]
-                else:
-                    # Fallback: look for exactly 2 digits if 5 not found (e.g., "10")
-                    match_2 = re.search(r'\b(\d{2})\b', raw_nic)
-                    if match_2:
-                         nic_2_digit = match_2.group(1)
-                    else:
-                         nic_2_digit = "00"
-                
-                print(f"DEBUG: Enterprise={record.get('EnterpriseName')} | RawNIC={raw_nic} | 2Digit={nic_2_digit} | Act={activity}")
-                
-                mapped_category = map_nic_to_category(nic_2_digit)
+                # Industry code is a NAICS code (e.g. "311811" for bakeries)
+                raw_code = str(record.get("IndustryCode", record.get("naics_code", ""))).strip()
+                mapped_category = map_naics_to_category(raw_code)
                 
                 # STRICT LOGIC SPLIT based on mapped category
                 # 1. Raw Materials (buy): Agriculture, Industrial, Chemicals, Petroleum...
@@ -604,7 +539,7 @@ def get_gov_listings():
                     "id": listing_id,
                     "user_id": "gov_verified",
                     "title": f"{title_prefix}{record.get('EnterpriseName', 'Verified Enterprise')}",
-                    "description": f"{desc_text} Registered under {record.get('social_category', 'General')} category. Location: {record.get('District', '')}.",
+                    "description": f"{desc_text} Location: {record.get('District', '').title()}, {record.get('State', '').title()}.",
                     "category": category,
                     "listing_type": listing_type,
                     "price_range": "Contact for Quotes",
@@ -614,7 +549,7 @@ def get_gov_listings():
                     "status": "active",
                     "created_at": record.get("RegistrationDate", ""),
                     "is_gov_verified": True,
-                    "debug_nic": f"{raw_nic}|{nic_2_digit}"
+                    "debug_naics": raw_code
                 })
                 
         return jsonify(listings)
@@ -957,12 +892,12 @@ Provide response in JSON format:
     {{
       "name": "Material name",
       "specification": "Details and quantity",
-      "estimated_cost": "₹X,XXX - ₹X,XXX per unit"
+      "estimated_cost": "$X - $X CAD per unit"
     }}
   ]
 }}
 
-List 5-8 essential raw materials with realistic Indian market prices."""
+List 5-8 essential raw materials with realistic Canadian market prices in CAD."""
 
         chat_completion = client.chat.completions.create(
             messages=[
@@ -982,10 +917,10 @@ List 5-8 essential raw materials with realistic Indian market prices."""
             return jsonify({
                 "raw_materials": ai_data.get("raw_materials", []),
                 "supplier_platforms": [
-                    {"name": "IndiaMART", "url": "https://www.indiamart.com/", "type": "B2B Marketplace"},
-                    {"name": "TradeIndia", "url": "https://www.tradeindia.com/", "type": "B2B Marketplace"},
-                    {"name": "Alibaba India", "url": "https://www.alibaba.com/", "type": "International B2B"},
-                    {"name": "MSME Suppliers", "url": "/marketplace", "type": "Government Verified"}
+                    {"name": "Canadian Company Capabilities", "url": "https://ised-isde.canada.ca/site/canadian-company-capabilities/en", "type": "Government Directory"},
+                    {"name": "Thomasnet", "url": "https://www.thomasnet.com/", "type": "B2B Marketplace"},
+                    {"name": "Alibaba", "url": "https://www.alibaba.com/", "type": "International B2B"},
+                    {"name": "SmartBiz Marketplace", "url": "/marketplace", "type": "Registered Suppliers"}
                 ]
             })
         
@@ -1041,8 +976,8 @@ def generate_advertisements():
         })
     
     try:
-        system_prompt = """You are a social media marketing expert specializing in small business advertising in India.
-Create engaging, culturally relevant ad content that resonates with Indian audiences."""
+        system_prompt = """You are a social media marketing expert specializing in small business advertising in Canada.
+Create engaging, locally relevant ad content that resonates with Canadian audiences, especially in Winnipeg and Manitoba."""
 
         user_prompt = f"""Create 2-3 advertisement templates for this business:
 
@@ -1070,7 +1005,7 @@ Provide response in JSON format:
   }}
 }}
 
-Make captions engaging, use relevant emojis, and include Indian market context."""
+Make captions engaging, use relevant emojis, and include Canadian market context."""
 
         chat_completion = client.chat.completions.create(
             messages=[
@@ -1155,8 +1090,8 @@ def analyze_social_media():
         })
     
     try:
-        system_prompt = """You are a social media growth strategist specializing in Indian small businesses.
-Provide actionable, data-driven marketing strategies tailored to the Indian market."""
+        system_prompt = """You are a social media growth strategist specializing in Canadian small businesses.
+Provide actionable, data-driven marketing strategies tailored to the Canadian market."""
 
         user_prompt = f"""Analyze and provide marketing strategy for:
 
@@ -1184,7 +1119,7 @@ Provide response in JSON format:
   }}
 }}
 
-Focus on practical, achievable strategies for small businesses in India."""
+Focus on practical, achievable strategies for small businesses in Canada."""
 
         chat_completion = client.chat.completions.create(
             messages=[
@@ -1261,7 +1196,7 @@ def generate_business_names():
         })
     
     try:
-        system_prompt = """You are a creative branding expert specializing in Indian business naming.
+        system_prompt = """You are a creative branding expert specializing in Canadian business naming.
 Create memorable, unique business names that resonate with the target market.
 Consider cultural relevance, pronunciation, and brand potential."""
 
@@ -1286,7 +1221,7 @@ Requirements:
 - Names should be memorable and easy to pronounce
 - Mix different categories (Professional, Creative, Trendy, Premium)
 - Taglines should capture the essence of the business
-- Consider Indian market context
+- Consider Canadian market context (English and French speakers)
 - Avoid generic or overused names"""
 
         chat_completion = client.chat.completions.create(
@@ -1385,7 +1320,7 @@ def generate_ad_posts():
                     "headline": f"Grand Opening of {business_name}!",
                     "caption": f"We are excited to bring you the best {business_type} in town. Quality. Trust. Excellence.",
                     "cta": "Visit us today!",
-                    "hashtags": "#NewBusiness #StartupIndia #Quality",
+                    "hashtags": "#NewBusiness #ShopLocal #Winnipeg",
                     "suggested_time": "9:00 AM - 11:00 AM (Peak engagement)"
                 },
                 {
@@ -1408,7 +1343,7 @@ def generate_ad_posts():
         })
     
     try:
-        system_prompt = """You are a social media marketing expert. Create engaging, professional ad posts for small businesses in India.
+        system_prompt = """You are a social media marketing expert. Create engaging, professional ad posts for small businesses in Canada.
 Return ONLY a valid JSON array, no markdown formatting."""
         
         user_prompt = f"""Create 3 social media ad posts for:
@@ -1474,7 +1409,7 @@ Return ONLY valid JSON array of ads in this exact format:
                     "headline": f"Introducing {business_name}!",
                     "caption": f"Discover the best {business_type} experience. Quality meets affordability.",
                     "cta": "Visit us today!",
-                    "hashtags": "#NewBusiness #Quality #StartupIndia",
+                    "hashtags": "#NewBusiness #ShopLocal #Winnipeg",
                     "suggested_time": "9:00 AM - 11:00 AM"
                 },
                 {
@@ -1635,7 +1570,7 @@ def generate_success_guide():
         })
     
     try:
-        system_prompt = """You are a business mentor for Indian startups. Create practical, actionable success guides."""
+        system_prompt = """You are a business mentor for Canadian startups. Create practical, actionable success guides."""
         
         user_prompt = f"""Create a personalized success guide for:
 Business Type: {business_type}
@@ -1648,7 +1583,7 @@ Provide specific, actionable items for:
 4. growth_strategies (4-5 items)
 5. export_readiness (4-5 items)
 
-Make it specific to {business_type} businesses in India.
+Make it specific to {business_type} businesses in Canada.
 Return ONLY valid JSON."""
 
         chat_completion = client.chat.completions.create(

@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { KhataDashboard } from "@/components/khata/KhataDashboard";
+import { LedgerDashboard } from "@/components/ledger/LedgerDashboard";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { BookOpen } from "lucide-react";
 
-const KhataErpPage = () => {
+const LedgerPage = () => {
     const { user, isLoading } = useAuth();
     const navigate = useNavigate();
 
@@ -29,13 +29,13 @@ const KhataErpPage = () => {
                             <BookOpen className="w-8 h-8" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold tracking-tight">Kisan Khata ERP</h1>
+                            <h1 className="text-3xl font-bold tracking-tight">Digital Ledger</h1>
                             <p className="text-muted-foreground text-lg">Manage your digital ledger, inventory, and micro-business finances.</p>
                         </div>
                     </div>
 
                     <div className="mt-8">
-                        <KhataDashboard />
+                        <LedgerDashboard />
                     </div>
                 </div>
             </main>
@@ -45,4 +45,4 @@ const KhataErpPage = () => {
     );
 };
 
-export default KhataErpPage;
+export default LedgerPage;

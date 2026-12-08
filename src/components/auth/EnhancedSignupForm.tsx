@@ -243,7 +243,7 @@ export function EnhancedSignupForm() {
                 <Input
                   id="phone"
                   type="tel"
-                  placeholder="+91 98765 43210"
+                  placeholder="+1 204 555 0123"
                   value={formData.phone}
                   onChange={(e) => handleChange("phone", e.target.value)}
                 />

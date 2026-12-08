@@ -30,8 +30,8 @@ export const ComplianceTracker = () => {
     const [formData, setFormData] = useState({
         businessName: '',
         ownerName: '',
-        panNumber: '',
-        aadhaarNumber: '',
+        businessNumber: '',
+        provincialRegNumber: '',
         address: '',
         businessCategory: 'Manufacturing'
     });
@@ -76,7 +76,7 @@ export const ComplianceTracker = () => {
     };
 
     const handleSaveAndGenerate = async (licenseType: LicenseType) => {
-        if (!formData.businessName || !formData.ownerName || !formData.panNumber) {
+        if (!formData.businessName || !formData.ownerName || !formData.businessNumber) {
             toast({
                 title: "Missing Information",
                 description: "Please fill in all core business details first.",
@@ -173,7 +173,7 @@ export const ComplianceTracker = () => {
     const generateGovFormPDF = (type: string, data: any) => {
         // In a real app, this would call a backend service (like our pitch_deck_service)
         // For now, we simulate downloading a pre-filled PDF template
-        const content = `Type: ${type}\nBusiness: ${data.businessName}\nOwner: ${data.ownerName}\nPAN: ${data.panNumber}\nAddress: ${data.address}`;
+        const content = `Type: ${type}\nBusiness: ${data.businessName}\nOwner: ${data.ownerName}\nCRA Business Number: ${data.businessNumber}\nAddress: ${data.address}`;
         const blob = new Blob([content], { type: 'text/plain' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -215,11 +215,11 @@ export const ComplianceTracker = () => {
                         </div>
                         <div className="space-y-2">
                             <Label>CRA Business Number (BN)</Label>
-                            <Input name="panNumber" value={formData.panNumber} onChange={handleInputChange} className="uppercase" placeholder="123456789 RT 0001" />
+                            <Input name="businessNumber" value={formData.businessNumber} onChange={handleInputChange} className="uppercase" placeholder="123456789 RT 0001" />
                         </div>
                         <div className="space-y-2">
-                            <Label>Provincial ID / SIN (optional)</Label>
-                            <Input name="aadhaarNumber" value={formData.aadhaarNumber} onChange={handleInputChange} placeholder="e.g. 123-456-789" />
+                            <Label>Manitoba Business Registration # (optional)</Label>
+                            <Input name="provincialRegNumber" value={formData.provincialRegNumber} onChange={handleInputChange} placeholder="e.g. MB-1234567" />
                         </div>
                         <div className="space-y-2">
                             <Label>Business Category</Label>

@@ -61,7 +61,7 @@ Return ONLY valid JSON array, no other text.`;
           {
             role: "system",
             content:
-              "You are a business data API that returns realistic Indian supplier data in JSON format only.",
+              "You are a business data API that returns realistic Canadian supplier data in JSON format only.",
           },
           { role: "user", content: prompt },
         ],

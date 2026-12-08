@@ -62,7 +62,7 @@ export async function getProductIntelligence(
 export async function getEnrichedSuppliers(
     businessType: string,
     productName: string,
-    city = "India"
+    city = "Winnipeg"
 ): Promise<EnrichedSuppliersData | null> {
     const key = `suppliers:${businessType}:${productName}:${city}`;
     const cached = cacheGet<EnrichedSuppliersData>(key);

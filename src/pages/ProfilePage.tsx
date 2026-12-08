@@ -409,7 +409,7 @@ const ProfilePage = () => {
                                 <div className="min-w-0">
                                   <p className="font-semibold truncate">{plan.plan_name}</p>
                                   <p className="text-xs text-muted-foreground mt-0.5">
-                                    Created {new Date(plan.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                                    Created {new Date(plan.created_at).toLocaleDateString("en-CA", { day: "numeric", month: "short", year: "numeric" })}
                                   </p>
                                 </div>
                               </div>

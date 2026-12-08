@@ -2,13 +2,13 @@
 CREATE TABLE public.user_compliance (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
-    license_type TEXT NOT NULL, -- 'GST', 'MSME', 'FSSAI'
+    license_type TEXT NOT NULL, -- e.g. 'CRA_BN', 'GST_HST', 'MB_HEALTH_PERMIT'
     status TEXT DEFAULT 'Pending',
     form_data JSONB, -- Stores the auto-filled data mapping
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Feature 5: Khata / Mini ERP
+-- Feature 5: Digital Ledger / Mini ERP (tables keep the khata_ prefix for compatibility)
 CREATE TABLE public.khata_inventory (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,

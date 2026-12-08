@@ -465,7 +465,7 @@ export const CashFlowWidget = ({ planId, idea, pricing }: CashFlowWidgetProps = 
                         <div>
                           <p className="font-medium">{tx.category}</p>
                           <p className="text-sm text-muted-foreground">
-                            {new Date(tx.date).toLocaleDateString("en-IN", {
+                            {new Date(tx.date).toLocaleDateString("en-CA", {
                               day: "2-digit",
                               month: "short",
                               year: "numeric",

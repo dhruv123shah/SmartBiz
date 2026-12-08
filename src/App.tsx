@@ -20,7 +20,7 @@ const ProfilePage = React.lazy(() => import("./pages/ProfilePage"));
 const ScoreboardPage = React.lazy(() => import("./pages/ScoreboardPage"));
 const CompliancePage = React.lazy(() => import("./pages/CompliancePage"));
 const MarketInsightsPage = React.lazy(() => import("./pages/MarketInsightsPage"));
-const KhataErpPage = React.lazy(() => import("./pages/KhataErpPage"));
+const LedgerPage = React.lazy(() => import("./pages/LedgerPage"));
 const CommunityPage = React.lazy(() => import("./pages/CommunityPage"));
 const CompetitorPage = React.lazy(() => import("./pages/CompetitorPage"));
 const PrivacyPolicyPage = React.lazy(() => import("./pages/PrivacyPolicyPage"));
@@ -79,7 +79,7 @@ const App = () => {
                   <Route path="/scoreboard" element={<ScoreboardPage />} />
                   <Route path="/compliance" element={<CompliancePage />} />
                   <Route path="/insights" element={<MarketInsightsPage />} />
-                  <Route path="/khata" element={<KhataErpPage />} />
+                  <Route path="/ledger" element={<LedgerPage />} />
                   <Route path="/community" element={<CommunityPage />} />
                   <Route path="/competitor" element={<CompetitorPage />} />
                   <Route path="/privacy" element={<PrivacyPolicyPage />} />

@@ -71,7 +71,7 @@ export const CompetitorAnalyzerForm = () => {
                 <CardContent>
                     <form onSubmit={handleAnalyze} className="flex flex-col sm:flex-row gap-4">
                         <Input
-                            placeholder="Competitor Name or URL (e.g. Zomato, localbakery.com)"
+                            placeholder="Competitor Name or URL (e.g. Tim Hortons, localbakery.ca)"
                             value={competitorQuery}
                             onChange={(e) => setCompetitorQuery(e.target.value)}
                             className="flex-1 bg-background"

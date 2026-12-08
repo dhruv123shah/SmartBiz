@@ -109,7 +109,7 @@ def create_pitch_deck(business_plan):
 
 def create_bank_loan_pdf(business_plan):
     """
-    Generates a standardized Bank Loan Application format (e.g. MSME / MUDRA) as a PDF using ReportLab
+    Generates a small business loan application summary (for a bank, credit union or BDC) as a PDF using ReportLab
     Returns the binary content of the PDF file.
     """
     from reportlab.lib.pagesizes import letter
@@ -133,7 +133,7 @@ def create_bank_loan_pdf(business_plan):
     story = []
     
     # Header
-    story.append(Paragraph("MUDRA / MSME LOAN APPLICATION FORMAT", title_style))
+    story.append(Paragraph("SMALL BUSINESS LOAN APPLICATION SUMMARY", title_style))
     story.append(Spacer(1, 20))
     
     story.append(Paragraph(f"<b>Business Name:</b> {idea.get('name', 'Pending Registration')}", normal_style))

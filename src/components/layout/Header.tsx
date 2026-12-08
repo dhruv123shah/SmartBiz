@@ -188,10 +188,10 @@ export function Header() {
                     </DropdownMenuItem>
 
                     <DropdownMenuItem asChild className="cursor-pointer p-3 rounded-lg hover:bg-accent/50 focus:bg-accent/50 transition-all focus:outline-none">
-                      <Link to="/khata" className="flex items-start gap-3 w-full">
+                      <Link to="/ledger" className="flex items-start gap-3 w-full">
                         <div className="bg-green-500/10 p-2.5 rounded-md text-green-500 shrink-0"><BookOpen className="h-4 w-4" /></div>
                         <div className="flex flex-col justify-center">
-                          <span className="text-sm font-medium leading-none mb-1.5">Digital Khata & ERP</span>
+                          <span className="text-sm font-medium leading-none mb-1.5">Digital Ledger & ERP</span>
                           <span className="text-[11px] text-muted-foreground line-clamp-1">Mini ERP & finance management</span>
                         </div>
                       </Link>

@@ -25,7 +25,7 @@ export const CommunityFeed = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [posts, setPosts] = useState<Post[]>([]);
     const [newPostContent, setNewPostContent] = useState('');
-    const [userCity, setUserCity] = useState("India");
+    const [userCity, setUserCity] = useState("Winnipeg");
 
     useEffect(() => {
         const storedProfile = sessionStorage.getItem("userProfile");

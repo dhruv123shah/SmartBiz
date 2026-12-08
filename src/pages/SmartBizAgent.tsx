@@ -309,7 +309,7 @@ const SmartBizAgent = () => {
           name: m.trim(),
           sourceType: "Industrial Hubs",
           estimatedCost: "Market Price",
-          tips: "Search on IndiaMART or local mandis.",
+          tips: "Search Canadian Company Capabilities or local wholesalers.",
         }))
         .filter((m) => m.name.length > 0),
       workforce: [
@@ -674,7 +674,7 @@ const SmartBizAgent = () => {
               Supplier & Raw Material Comparison
             </DialogTitle>
             <DialogDescription>
-              Comparing top verified suppliers based on current MSME and
+              Comparing top registered Canadian suppliers based on current
               marketplace data.
             </DialogDescription>
           </DialogHeader>

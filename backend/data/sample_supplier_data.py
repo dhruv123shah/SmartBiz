@@ -1,11 +1,11 @@
 """
-Canadian SMB Dummy Supplier Data — Fallback for when Supabase DB and API are unavailable.
+Sample Canadian supplier data, used when the Supabase database is not available.
 
 This data represents realistic Canadian small and medium businesses in Manitoba and surrounding provinces.
-Used exclusively as a Priority 3 fallback.
+All companies and contact details are fictional sample data.
 """
 
-MSME_DUMMY_DATA = {
+SAMPLE_SUPPLIER_DATA = {
     "records": [
         # Food & Beverages Suppliers
         {
@@ -14,12 +14,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "10712",
+            "IndustryCode": "311811",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2021-04-10",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-0123",
-            "contact_email": "info@prairieharvest.ca"
+            "contact_email": "info.prairieharvest@example.com"
         },
         {
             "EnterpriseName": "Northern Spice & Herb Co.",
@@ -27,12 +26,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Micro",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "10751",
+            "IndustryCode": "311940",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2020-09-15",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-0456",
-            "contact_email": "sales@northernspice.ca"
+            "contact_email": "sales.northernspice@example.com"
         },
         {
             "EnterpriseName": "Manitoba Organic Foods Ltd.",
@@ -40,12 +38,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "10320",
+            "IndustryCode": "311420",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2022-03-20",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-0789",
-            "contact_email": "contact@manitobaorganic.ca"
+            "contact_email": "contact.manitobaorganic@example.com"
         },
         {
             "EnterpriseName": "Red River Flour Mills",
@@ -53,12 +50,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Medium",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "10611",
+            "IndustryCode": "311211",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2018-06-01",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-1011",
-            "contact_email": "info@redriver-flour.ca"
+            "contact_email": "info.redriver-flour@example.com"
         },
         {
             "EnterpriseName": "Prairies Fresh Dairy Ltd.",
@@ -66,12 +62,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "10501",
+            "IndustryCode": "311511",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2020-11-10",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-1213",
-            "contact_email": "orders@prairiesfresh.ca"
+            "contact_email": "orders.prairiesfresh@example.com"
         },
 
         # Textile & Clothing Suppliers
@@ -81,12 +76,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "13201",
+            "IndustryCode": "313210",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2019-08-14",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-1415",
-            "contact_email": "export@manitobathreads.ca"
+            "contact_email": "export.manitobathreads@example.com"
         },
         {
             "EnterpriseName": "Western Canada Cotton Co.",
@@ -94,12 +88,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Medium",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "13101",
+            "IndustryCode": "313110",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2017-05-18",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-1617",
-            "contact_email": "sales@westerncotton.ca"
+            "contact_email": "sales.westerncotton@example.com"
         },
         {
             "EnterpriseName": "Northern Style Garments",
@@ -107,12 +100,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "14101",
+            "IndustryCode": "315250",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2021-10-03",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-1819",
-            "contact_email": "info@northernstyle.ca"
+            "contact_email": "info.northernstyle@example.com"
         },
 
         # Electronics & Technology
@@ -122,12 +114,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "26401",
+            "IndustryCode": "334310",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2021-07-22",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-2021",
-            "contact_email": "contact@technorth.ca"
+            "contact_email": "contact.technorth@example.com"
         },
         {
             "EnterpriseName": "Prairies Smart Components",
@@ -135,12 +126,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Medium",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "26110",
+            "IndustryCode": "334413",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2019-03-30",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-2223",
-            "contact_email": "sales@prairiessmart.ca"
+            "contact_email": "sales.prairiessmart@example.com"
         },
 
         # Agriculture & Raw Materials
@@ -150,12 +140,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Micro",
             "MajorActivity": "Services",
-            "NIC5DigitCode": "01110",
+            "IndustryCode": "111140",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2022-05-12",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-2425",
-            "contact_email": "info@greenprairies.ca"
+            "contact_email": "info.greenprairies@example.com"
         },
         {
             "EnterpriseName": "Manitoba BioFertilizers Inc.",
@@ -163,12 +152,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "20121",
+            "IndustryCode": "325314",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2020-10-25",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-2627",
-            "contact_email": "sales@manitobabio.ca"
+            "contact_email": "sales.manitobabio@example.com"
         },
 
         # Packaging & Industrial
@@ -178,12 +166,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "17021",
+            "IndustryCode": "322211",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2022-02-14",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-2829",
-            "contact_email": "sales@ecopackcanada.ca"
+            "contact_email": "sales.ecopackcanada@example.com"
         },
         {
             "EnterpriseName": "Prairie Chemicals & Polymers",
@@ -191,12 +178,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Medium",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "20111",
+            "IndustryCode": "325199",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2018-12-05",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-3031",
-            "contact_email": "orders@prairiechem.ca"
+            "contact_email": "orders.prairiechem@example.com"
         },
 
         # Logistics & Export
@@ -206,12 +192,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Services",
-            "NIC5DigitCode": "52291",
+            "IndustryCode": "488510",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2019-09-20",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-3233",
-            "contact_email": "export@transcanada-logistics.ca"
+            "contact_email": "export.transcanada-logistics@example.com"
         },
         {
             "EnterpriseName": "Quality Assurance Manitoba",
@@ -219,12 +204,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Services",
-            "NIC5DigitCode": "74909",
+            "IndustryCode": "541990",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2021-06-08",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-3435",
-            "contact_email": "info@qamb.ca"
+            "contact_email": "info.qamb@example.com"
         },
 
         # Crafts & Artisan
@@ -234,12 +218,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Micro",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "32120",
+            "IndustryCode": "339910",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2021-04-15",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-3637",
-            "contact_email": "sales@northerncrafts.ca"
+            "contact_email": "sales.northerncrafts@example.com"
         },
         {
             "EnterpriseName": "Manitoba Artisan Collective",
@@ -247,12 +230,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "31091",
+            "IndustryCode": "337121",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2022-08-30",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-3839",
-            "contact_email": "info@manitobaartisan.ca"
+            "contact_email": "info.manitobaartisan@example.com"
         },
 
         # Health & Beauty
@@ -262,12 +244,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Small",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "21001",
+            "IndustryCode": "325410",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2020-01-15",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-4041",
-            "contact_email": "contact@prairiewellness.ca"
+            "contact_email": "contact.prairiewellness@example.com"
         },
         {
             "EnterpriseName": "Natural Beauty Canada",
@@ -275,12 +256,11 @@ MSME_DUMMY_DATA = {
             "State": "MANITOBA",
             "EnterpriseType": "Micro",
             "MajorActivity": "Manufacturing",
-            "NIC5DigitCode": "20423",
+            "IndustryCode": "325620",
             "WhetherProdCommenced": "YES",
             "RegistrationDate": "2023-02-20",
-            "social_category": "General",
             "contact_phone": "+1 (204) 555-4243",
-            "contact_email": "sales@naturalbeautyca.ca"
+            "contact_email": "sales.naturalbeautyca@example.com"
         }
     ]
 }

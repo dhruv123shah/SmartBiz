@@ -108,31 +108,20 @@ EXECUTE FUNCTION public.update_updated_at_column();
 -- Insert seed data for market research links
 INSERT INTO public.market_research_links (business_type, location, category, title, url, description, is_government) 
 SELECT * FROM (VALUES
-  -- Government Schemes
-  ('All', 'India', 'government_schemes', 'MSME - Ministry of Micro, Small and Medium Enterprises', 'https://msme.gov.in/', 'Official MSME portal for schemes, registration, and support', true),
-  ('All', 'India', 'government_schemes', 'Startup India', 'https://www.startupindia.gov.in/', 'Government of India initiative for startup ecosystem', true),
-  ('All', 'India', 'government_schemes', 'DGFT - Directorate General of Foreign Trade', 'https://dgft.gov.in/', 'Export-import policies and procedures', true),
-  ('All', 'India', 'government_schemes', 'GeM - Government e-Marketplace', 'https://gem.gov.in/', 'National public procurement portal', true),
-  ('All', 'India', 'government_schemes', 'Udyam Registration Portal', 'https://udyamregistration.gov.in/', 'Free MSME registration portal', true),
-  ('All', 'India', 'government_schemes', 'SIDBI - Small Industries Development Bank', 'https://www.sidbi.in/', 'Financial assistance for MSMEs', true),
-  ('All', 'India', 'government_schemes', 'NSIC - National Small Industries Corporation', 'https://www.nsic.co.in/', 'Marketing, technology, and financial support', true),
-  
-  -- Market Trends
-  ('All', 'India', 'market_trends', 'IBEF - India Brand Equity Foundation', 'https://www.ibef.org/', 'Industry reports and market research', true),
-  ('All', 'India', 'market_trends', 'NITI Aayog', 'https://www.niti.gov.in/', 'Policy think tank with industry insights', true),
-  ('Food & Beverages', 'India', 'market_trends', 'FSSAI - Food Safety Standards', 'https://www.fssai.gov.in/', 'Food business regulations and licensing', true),
-  ('Manufacturing', 'India', 'market_trends', 'Make in India', 'https://www.makeinindia.com/', 'Manufacturing sector opportunities', true),
-  
-  -- Product Research
-  ('All', 'India', 'product_research', 'CSIR - Council of Scientific & Industrial Research', 'https://www.csir.res.in/', 'Research and development resources', true),
-  ('Technology', 'India', 'product_research', 'STPI - Software Technology Parks', 'https://www.stpi.in/', 'IT/ITES sector support', true),
-  ('Agriculture', 'India', 'product_research', 'APEDA - Agricultural Export Development', 'https://apeda.gov.in/', 'Agricultural product export promotion', true),
-  
-  -- Industry Reports
-  ('All', 'India', 'industry_reports', 'Ministry of Commerce & Industry', 'https://commerce.gov.in/', 'Trade statistics and industry data', true),
-  ('All', 'India', 'industry_reports', 'RBI - Reserve Bank of India', 'https://www.rbi.org.in/', 'Economic data and financial reports', true),
-  ('Textile', 'India', 'industry_reports', 'Ministry of Textiles', 'https://texmin.nic.in/', 'Textile industry policies and schemes', true),
-  ('Electronics', 'India', 'industry_reports', 'MeitY - Ministry of Electronics & IT', 'https://www.meity.gov.in/', 'Electronics and IT sector initiatives', true)
+  ('All', 'Canada', 'government_schemes', 'Innovation Canada - Business Benefits Finder', 'https://innovation.ised-isde.canada.ca/', 'Find federal and provincial grants, loans and programs for your business', true),
+  ('All', 'Canada', 'government_schemes', 'Canada Small Business Financing Program', 'https://ised-isde.canada.ca/site/canada-small-business-financing-program/en', 'Government-backed loans through Canadian banks and credit unions', true),
+  ('All', 'Canada', 'government_schemes', 'BDC - Business Development Bank of Canada', 'https://www.bdc.ca/', 'Loans, advice and guides for Canadian entrepreneurs', true),
+  ('All', 'Canada', 'government_schemes', 'Futurpreneur Canada', 'https://www.futurpreneur.ca/', 'Startup financing and mentoring for founders aged 18-39', false),
+  ('All', 'Canada', 'government_schemes', 'BizPaL - Business Permits and Licences', 'https://bizpal-perle.ca/', 'Find the permits and licences your business needs, by location', true),
+  ('All', 'Canada', 'government_schemes', 'CRA - Registering Your Business', 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business.html', 'Get a Business Number and register for GST/HST', true),
+  ('All', 'Canada', 'market_trends', 'Statistics Canada', 'https://www.statcan.gc.ca/', 'Official data on population, spending and industries', true),
+  ('All', 'Canada', 'market_trends', 'Canadian Industry Statistics', 'https://ised-isde.canada.ca/site/canadian-industry-statistics/en', 'Industry size, revenue and benchmarks by NAICS code', true),
+  ('Food & Beverages', 'Canada', 'market_trends', 'CFIA - Canadian Food Inspection Agency', 'https://inspection.canada.ca/', 'Food safety rules and licences for food businesses', true),
+  ('Manufacturing', 'Canada', 'market_trends', 'Canadian Manufacturers & Exporters', 'https://cme-mec.ca/', 'Manufacturing sector news and support', false),
+  ('All', 'Canada', 'product_research', 'NRC IRAP - Industrial Research Assistance Program', 'https://nrc.canada.ca/en/support-technology-innovation', 'Advice and funding for product innovation', true),
+  ('All', 'Canada', 'product_research', 'Canadian Company Capabilities', 'https://ised-isde.canada.ca/site/canadian-company-capabilities/en', 'Search Canadian companies and suppliers by product', true),
+  ('All', 'Canada', 'industry_reports', 'Trade Data Online', 'https://ised-isde.canada.ca/site/trade-data-online/en', 'Canadian import and export statistics by product', true),
+  ('All', 'Canada', 'industry_reports', 'Bank of Canada', 'https://www.bankofcanada.ca/', 'Interest rates and economic outlook', true)
 ) AS v(business_type, location, category, title, url, description, is_government)
 WHERE NOT EXISTS (
     SELECT 1 FROM public.market_research_links WHERE title = v.title
@@ -180,30 +169,19 @@ EXECUTE FUNCTION public.update_updated_at_column();
 -- Insert seed data for export resources
 INSERT INTO public.export_resources (category, title, description, url, documents, industry)
 SELECT * FROM (VALUES
-  -- Registration
-  ('registration', 'IEC - Import Export Code', 'Mandatory code for export-import business', 'https://dgft.gov.in/', '["PAN Card", "Aadhaar Card", "Bank Certificate", "Cancelled Cheque"]'::jsonb, 'All'),
-  ('registration', 'RCMC - Registration Cum Membership Certificate', 'Certificate from Export Promotion Council', 'https://dgft.gov.in/', '["IEC", "Business Registration", "Bank Details"]'::jsonb, 'All'),
-  ('registration', 'GST Registration', 'Goods and Services Tax registration', 'https://www.gst.gov.in/', '["PAN Card", "Business Proof", "Address Proof"]'::jsonb, 'All'),
-  
-  -- Export Councils
-  ('councils', 'FIEO - Federation of Indian Export Organisations', 'Apex export promotion body', 'https://fieo.org/', '[]'::jsonb, 'All'),
-  ('councils', 'EEPC India - Engineering Export Promotion Council', 'Engineering goods export', 'https://eepcindia.org/', '[]'::jsonb, 'Engineering'),
-  ('councils', 'TEXPROCIL - Cotton Textiles Export Promotion Council', 'Cotton textile exports', 'https://texprocil.org/', '[]'::jsonb, 'Textile'),
-  ('councils', 'APEDA - Agricultural and Processed Food Products', 'Agricultural exports', 'https://apeda.gov.in/', '[]'::jsonb, 'Agriculture'),
-  
-  -- Schemes
-  ('schemes', 'RoDTEP - Remission of Duties and Taxes on Exported Products', 'Duty remission scheme', 'https://dgft.gov.in/', '[]'::jsonb, 'All'),
-  ('schemes', 'MEIS - Merchandise Exports from India Scheme', 'Export incentive scheme', 'https://dgft.gov.in/', '[]'::jsonb, 'All'),
-  ('schemes', 'EPCG - Export Promotion Capital Goods', 'Import capital goods at zero duty', 'https://dgft.gov.in/', '[]'::jsonb, 'Manufacturing'),
-  
-  -- Documentation
-  ('documentation', 'Export Documentation Checklist', 'Complete list of export documents', NULL, '["Commercial Invoice", "Packing List", "Bill of Lading", "Certificate of Origin", "Insurance Certificate", "Export License", "Shipping Bill"]'::jsonb, 'All'),
+  ('registration', 'CRA Business Number + Import-Export (RM) Account', 'Required to export commercial goods from Canada', 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/registering-your-business.html', '["Business Name Registration", "Owner ID", "Business Address", "Start Date"]'::jsonb, 'All'),
+  ('registration', 'GST/HST Registration', 'Register once your sales pass $30,000 CAD in four quarters', 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses.html', '["Business Number", "Business Details"]'::jsonb, 'All'),
+  ('registration', 'CBSA Export Reporting (CERS)', 'Report exports electronically before goods leave Canada', 'https://www.cbsa-asfc.gc.ca/', '["Business Number (RM)", "Commercial Invoice", "Export Permit if required"]'::jsonb, 'All'),
+  ('councils', 'Trade Commissioner Service', 'Free help finding buyers and partners in foreign markets', 'https://www.tradecommissioner.gc.ca/', '[]'::jsonb, 'All'),
+  ('councils', 'EDC - Export Development Canada', 'Export insurance, financing and market guides', 'https://www.edc.ca/', '[]'::jsonb, 'All'),
+  ('councils', 'Canadian Manufacturers & Exporters', 'Industry association for manufacturers and exporters', 'https://cme-mec.ca/', '[]'::jsonb, 'Manufacturing'),
+  ('councils', 'Canadian Agri-Food Trade Alliance', 'Voice for agri-food exporters', 'https://cafta.org/', '[]'::jsonb, 'Agriculture'),
+  ('schemes', 'CanExport SMEs', 'Funding to help small businesses enter new export markets', 'https://www.tradecommissioner.gc.ca/', '[]'::jsonb, 'All'),
+  ('schemes', 'CUSMA / Free Trade Agreements', 'Lower tariffs when exporting to the US, Mexico, EU and more', 'https://www.international.gc.ca/', '[]'::jsonb, 'All'),
+  ('documentation', 'Export Documentation Checklist', 'Complete list of export documents', NULL, '["Commercial Invoice", "Packing List", "Bill of Lading", "Certificate of Origin", "Insurance Certificate", "Export Permit (if required)", "Export Declaration"]'::jsonb, 'All'),
   ('documentation', 'Letter of Credit (LC) Guide', 'Understanding LC for exports', NULL, '["LC Application", "Proforma Invoice", "Bank Guarantee"]'::jsonb, 'All'),
-  
-  -- Databases
-  ('databases', 'India Trade Portal', 'Export-import statistics', 'https://www.indiatradeportal.in/', '[]'::jsonb, 'All'),
-  ('databases', 'Export Genius', 'Export data and buyer information', 'https://www.exportgenius.in/', '[]'::jsonb, 'All'),
-  ('databases', 'TradeIndia Exporters Directory', 'Verified exporters database', 'https://www.tradeindia.com/', '[]'::jsonb, 'All')
+  ('databases', 'Trade Data Online', 'Canadian export-import statistics', 'https://ised-isde.canada.ca/site/trade-data-online/en', '[]'::jsonb, 'All'),
+  ('databases', 'Canadian Company Capabilities', 'Directory of Canadian companies', 'https://ised-isde.canada.ca/site/canadian-company-capabilities/en', '[]'::jsonb, 'All')
 ) AS v(category, title, description, url, documents, industry)
 WHERE NOT EXISTS (
     SELECT 1 FROM public.export_resources WHERE title = v.title

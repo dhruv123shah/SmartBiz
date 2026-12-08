@@ -136,22 +136,22 @@ def _generate_fallback_products(business_name: str) -> dict:
     bn = business_name.lower()
     products = []
 
-    if any(k in bn for k in ["tea", "chai", "coffee", "cafe"]):
-        items = [("Masala Chai", 15), ("Cutting Chai", 10), ("Special Tea", 25), ("Cold Coffee", 60), ("Lemon Tea", 20)]
-    elif any(k in bn for k in ["bakery", "bread", "cake", "sweet", "mithai"]):
-        items = [("Fresh Bread Loaf", 35), ("Pav (6 pcs)", 20), ("Birthday Cake", 450), ("Kaju Katli (250g)", 180), ("Gulab Jamun (12 pcs)", 80)]
-    elif any(k in bn for k in ["restaurant", "dhaba", "food", "tiffin", "meal"]):
-        items = [("Thali (Full)", 120), ("Roti + Sabzi", 60), ("Dal Rice", 80), ("Paneer Dish", 150), ("Biryani Bowl", 130)]
-    elif any(k in bn for k in ["cloth", "garment", "fashion", "textile", "saree"]):
-        items = [("Cotton T-Shirt", 250), ("Formal Shirt", 450), ("Saree", 800), ("Kurta", 350), ("Jeans", 600)]
-    elif any(k in bn for k in ["vegetable", "fruit", "sabzi", "kirana", "grocery"]):
-        items = [("Mixed Vegetables (1kg)", 40), ("Tomatoes (1kg)", 35), ("Onions (1kg)", 30), ("Potatoes (1kg)", 25), ("Fresh Fruits Basket", 150)]
+    if any(k in bn for k in ["tea", "coffee", "cafe"]):
+        items = [("Drip Coffee", 3), ("Latte", 5), ("Chai Latte", 5), ("Iced Coffee", 5), ("Muffin", 4)]
+    elif any(k in bn for k in ["bakery", "bread", "cake", "sweet"]):
+        items = [("Sourdough Loaf", 8), ("Cinnamon Buns (6 pcs)", 15), ("Birthday Cake", 45), ("Butter Tarts (6 pcs)", 14), ("Bannock", 6)]
+    elif any(k in bn for k in ["restaurant", "truck", "food", "catering", "meal"]):
+        items = [("Burger Combo", 16), ("Perogies Plate", 14), ("Poutine", 12), ("Wrap + Side", 13), ("Daily Special", 17)]
+    elif any(k in bn for k in ["cloth", "garment", "fashion", "textile", "apparel"]):
+        items = [("Cotton T-Shirt", 25), ("Hoodie", 55), ("Flannel Shirt", 45), ("Toque", 20), ("Jeans", 70)]
+    elif any(k in bn for k in ["vegetable", "fruit", "produce", "grocery"]):
+        items = [("Mixed Vegetables (1kg)", 6), ("Tomatoes (1kg)", 5), ("Onions (1kg)", 3), ("Potatoes (5kg)", 7), ("Fresh Fruit Basket", 25)]
     elif any(k in bn for k in ["mobile", "phone", "electronic", "repair"]):
-        items = [("Screen Replacement", 800), ("Battery Replacement", 400), ("Phone Cover", 150), ("Charging Cable", 200), ("Earphones", 350)]
-    elif any(k in bn for k in ["beauty", "salon", "parlour", "hair"]):
-        items = [("Haircut (Men)", 100), ("Haircut (Women)", 250), ("Facial", 400), ("Hair Colour", 600), ("Manicure", 300)]
+        items = [("Screen Replacement", 150), ("Battery Replacement", 80), ("Phone Case", 25), ("Charging Cable", 20), ("Earbuds", 45)]
+    elif any(k in bn for k in ["beauty", "salon", "spa", "hair"]):
+        items = [("Haircut (Men)", 30), ("Haircut (Women)", 55), ("Facial", 80), ("Hair Colour", 110), ("Manicure", 40)]
     elif any(k in bn for k in ["auto", "bike", "vehicle", "service"]):
-        items = [("Oil Change", 300), ("Tyre Puncture", 50), ("Engine Wash", 200), ("Brake Service", 500), ("Full Service", 1500)]
+        items = [("Oil Change", 80), ("Tire Swap", 60), ("Car Wash", 25), ("Brake Service", 250), ("Full Inspection", 120)]
     else:
         items = [
             (f"{business_name} Basic Package", 500),

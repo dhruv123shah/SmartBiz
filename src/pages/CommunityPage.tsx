@@ -59,7 +59,7 @@ const CommunityPage = () => {
                                                 <h3 className="font-bold mb-4">Trending Topics</h3>
                                                 <div className="space-y-3 text-sm">
                                                     <div className="flex justify-between items-center text-primary cursor-pointer hover:underline">
-                                                        <span>#MSME_Grants_2024</span>
+                                                        <span>#SmallBusinessGrants</span>
                                                         <span className="text-xs text-muted-foreground bg-muted px-2 rounded-full">42 posts</span>
                                                     </div>
                                                     <div className="flex justify-between items-center text-primary cursor-pointer hover:underline">

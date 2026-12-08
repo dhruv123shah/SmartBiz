@@ -27,12 +27,12 @@ All endpoints added to `backend/app.py` with AI integration:
 2. **POST /api/market-research**
    - Returns categorized government and verified research links
    - Categories: Government Schemes, Market Trends, Product Research, Industry Reports
-   - Includes MSME, Startup India, DGFT, GeM, and other official portals
+   - Includes BDC, Innovation Canada, CRA, BizPaL and other official portals
 
 3. **POST /api/identify-raw-materials**
    - AI identifies required raw materials based on business type
    - Provides specifications and estimated costs
-   - Returns supplier platform recommendations (IndiaMART, TradeIndia, Alibaba)
+   - Returns supplier platform recommendations (Canadian Company Capabilities, Thomasnet, Alibaba)
 
 4. **POST /api/generate-advertisements**
    - Generates 2-3 ad templates with design concepts

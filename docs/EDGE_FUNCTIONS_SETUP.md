@@ -54,7 +54,7 @@ After setting up the environment variables, test the Edge Function:
 # Test locally
 curl -i --location --request POST 'http://localhost:54321/functions/v1/generate-business-plan' \
   --header 'Content-Type: application/json' \
-  --data '{"userProfile":{"budget":"100000","city":"Mumbai","interest":"Food","experience":"beginner"},"selectedBusiness":{"name":"Test Business","description":"Test","investmentRange":"1L-2L","expectedRevenue":"5L","profitMargin":"20%","riskLevel":"Low","breakEvenTime":"6 months","icon":"🍔"}}'
+  --data '{"userProfile":{"budget":"25000","city":"Winnipeg","interest":"Food","experience":"beginner"},"selectedBusiness":{"name":"Test Business","description":"Test","investmentRange":"$10k-$20k","expectedRevenue":"$5k/month","profitMargin":"20%","riskLevel":"Low","breakEvenTime":"6 months","icon":"🍔"}}'
 ```
 
 ## Alternative: Use Flask Backend Instead

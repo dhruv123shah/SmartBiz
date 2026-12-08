@@ -495,7 +495,7 @@ const BusinessPlanPage = () => {
 
               {/* ── Map ──────────────────────────────────────────────────── */}
               {(() => {
-                const rawCity = (userProfile?.city && userProfile.city.toLowerCase() !== "india")
+                const rawCity = (userProfile?.city && userProfile.city.toLowerCase() !== "canada")
                   ? `${userProfile.city}, Canada`
                   : "Winnipeg, Manitoba";
                 const city = encodeURIComponent(rawCity);

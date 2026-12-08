@@ -101,7 +101,7 @@ export function FinancialCharts({ idea, pricing, planId }: FinancialChartsProps)
   }, [user, planId]);
 
   // ============================================
-  // LOGIC FOR REAL DATA (From Khata + Cash Flow)
+  // LOGIC FOR REAL DATA (From Ledger + Cash Flow)
   // ============================================
   let cashFlowData: any[] = [];
   let costBreakdownData: any[] = [];

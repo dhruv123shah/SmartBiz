@@ -44,10 +44,9 @@ def fetch_suppliers_from_db():
                 "State": supplier.get('state'),
                 "EnterpriseType": supplier.get('enterprise_type'),
                 "MajorActivity": supplier.get('major_activity'),
-                "NIC5DigitCode": supplier.get('nic_code'),
+                "IndustryCode": supplier.get('nic_code'),  # column holds a NAICS code
                 "WhetherProdCommenced": "YES" if supplier.get('production_commenced') else "NO",
                 "RegistrationDate": str(supplier.get('registration_date', '')),
-                "social_category": supplier.get('social_category'),
                 "contact_phone": supplier.get('contact_phone'),
                 "contact_email": supplier.get('contact_email')
             })

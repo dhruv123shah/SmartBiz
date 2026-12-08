@@ -387,69 +387,69 @@ function SupplierCard({
 // ── Product → Raw Materials lookup (instant, no API needed) ─────────────────
 const PRODUCT_RAW_MATERIALS: Record<string, { name: string; sourceType: string; estimatedCost: string; tips: string }[]> = {
     "Candle": [
-        { name: "Paraffin Wax / Soy Wax", sourceType: "Wholesale Market", estimatedCost: "$80–150/kg", tips: "Buy in bulk from chemical dealers for best rates" },
-        { name: "Fragrance Oil", sourceType: "Chemical Supplier", estimatedCost: "$300–800/kg", tips: "Cosmetic-grade oils give best scent throw" },
-        { name: "Cotton Wicks", sourceType: "Craft Store / Online", estimatedCost: "$50–200/100 pcs", tips: "Match wick size to candle diameter" },
-        { name: "Candle Dye / Pigment", sourceType: "Chemical Supplier", estimatedCost: "$200–500/100g", tips: "Liquid dyes blend easier than chips" },
-        { name: "Packaging Material", sourceType: "Packaging Supplier", estimatedCost: "$5–30/unit", tips: "Kraft boxes add premium feel" },
+        { name: "Soy Wax / Paraffin Wax", sourceType: "Candle Supply Wholesaler", estimatedCost: "$6–12/kg", tips: "Buy 20 kg cases for the best per-kg price" },
+        { name: "Fragrance Oil", sourceType: "Candle Supply Wholesaler", estimatedCost: "$40–90/kg", tips: "Use phthalate-free oils made for candles" },
+        { name: "Cotton Wicks", sourceType: "Craft Store / Online", estimatedCost: "$8–20/100 pcs", tips: "Match wick size to candle diameter" },
+        { name: "Candle Dye", sourceType: "Candle Supply Wholesaler", estimatedCost: "$10–25/100g", tips: "Liquid dyes blend easier than chips" },
+        { name: "Jars & Packaging", sourceType: "Packaging Supplier", estimatedCost: "$1–4/unit", tips: "Add the required CCCR hazard warning label" },
     ],
     "Soap": [
-        { name: "Soap Base (SLS-free)", sourceType: "Chemical Supplier", estimatedCost: "$120–250/kg", tips: "Melt & pour base is easiest for beginners" },
-        { name: "Caustic Soda (NaOH)", sourceType: "Chemical Dealer", estimatedCost: "$40–80/kg", tips: "Store in cool dry place; handle with gloves" },
-        { name: "Fragrance / Essential Oil", sourceType: "Chemical Supplier", estimatedCost: "$300–800/kg", tips: "Use 2–3% max in cold-process soap" },
-        { name: "Color Pigments", sourceType: "Craft Store", estimatedCost: "$150–400/100g", tips: "Oxide pigments are stable in alkaline soap" },
-        { name: "Coconut Oil / Olive Oil", sourceType: "Grocery Wholesale", estimatedCost: "$120–200/L", tips: "Coconut oil adds lather; olive adds moisture" },
-        { name: "Packaging Material", sourceType: "Packaging Supplier", estimatedCost: "$5–25/unit", tips: "Shrink wrap or kraft paper work well" },
+        { name: "Melt & Pour Soap Base", sourceType: "Soap Supply Wholesaler", estimatedCost: "$10–18/kg", tips: "Easiest way to start; no lye handling" },
+        { name: "Lye (Sodium Hydroxide)", sourceType: "Chemical Supplier", estimatedCost: "$8–15/kg", tips: "Store cool and dry; always wear gloves and goggles" },
+        { name: "Essential / Fragrance Oil", sourceType: "Soap Supply Wholesaler", estimatedCost: "$40–90/kg", tips: "Stay within skin-safe usage rates" },
+        { name: "Colourants (Micas, Oxides)", sourceType: "Craft Store / Online", estimatedCost: "$8–20/100g", tips: "Oxides stay stable in cold-process soap" },
+        { name: "Coconut Oil / Olive Oil", sourceType: "Grocery Wholesale", estimatedCost: "$5–10/L", tips: "Coconut adds lather; olive adds moisture" },
+        { name: "Packaging & Labels", sourceType: "Packaging Supplier", estimatedCost: "$0.50–2/unit", tips: "Notify Health Canada before selling cosmetics" },
     ],
-    "Vada Pav": [
-        { name: "Potatoes", sourceType: "Vegetable Market", estimatedCost: "$15–30/kg", tips: "Buy fresh from local mandi for best price" },
-        { name: "Pav Bread", sourceType: "Bakery Wholesale", estimatedCost: "$6–10/piece", tips: "Fresh daily supply essential; tie up with local bakery" },
-        { name: "Besan (Gram Flour)", sourceType: "Grocery Wholesale", estimatedCost: "$60–90/kg", tips: "Buy in 25 kg bags for kitchen scale savings" },
-        { name: "Cooking Oil", sourceType: "Grocery Wholesale", estimatedCost: "$100–140/L", tips: "Sunflower or groundnut oil preferred" },
-        { name: "Spices & Masala", sourceType: "Spice Market", estimatedCost: "$200–500/kg", tips: "Pre-mix in bulk to save prep time" },
-        { name: "Packaging / Paper", sourceType: "Packaging Supplier", estimatedCost: "$300–600/1000 sheets", tips: "Food-grade greaseproof paper for wrapping" },
+    "Food Truck Burgers": [
+        { name: "Ground Beef", sourceType: "Meat Wholesaler", estimatedCost: "$10–14/kg", tips: "Order from a federally or provincially inspected supplier" },
+        { name: "Burger Buns", sourceType: "Bakery Wholesale", estimatedCost: "$0.40–0.80/bun", tips: "Set up a standing daily order with a local bakery" },
+        { name: "Potatoes (for fries)", sourceType: "Produce Wholesaler", estimatedCost: "$1–2/kg", tips: "Manitoba potatoes are cheapest in fall" },
+        { name: "Frying Oil", sourceType: "Restaurant Supply", estimatedCost: "$2.50–4/L", tips: "Canola oil is local and has a high smoke point" },
+        { name: "Propane", sourceType: "Propane Dealer", estimatedCost: "$1–1.50/L", tips: "Get your tanks inspected before the season" },
+        { name: "Takeout Packaging", sourceType: "Packaging Supplier", estimatedCost: "$0.15–0.50/unit", tips: "Compostable options help with city bylaws" },
     ],
     "Steel Fabrication": [
-        { name: "Steel Sheets / MS Plates", sourceType: "Steel Trader", estimatedCost: "$55–75/kg", tips: "Buy from certified ISI-marked suppliers" },
-        { name: "Iron Rods / TMT Bars", sourceType: "Steel Trader", estimatedCost: "$50–65/kg", tips: "Buy by weight from wholesale yards" },
-        { name: "Welding Rods / Wire", sourceType: "Industrial Supplier", estimatedCost: "$80–150/kg", tips: "Match rod grade to base metal" },
-        { name: "Grinding Wheels / Discs", sourceType: "Hardware Supplier", estimatedCost: "$30–100/piece", tips: "Norton or Bosch recommended for long life" },
-        { name: "Angle / Channel Section", sourceType: "Steel Trader", estimatedCost: "$52–70/kg", tips: "Standard 40×40 angle is most versatile" },
+        { name: "Steel Sheet / Plate", sourceType: "Metal Service Centre", estimatedCost: "$2–4/kg", tips: "Ask for mill test certificates" },
+        { name: "Rebar / Round Bar", sourceType: "Metal Service Centre", estimatedCost: "$1.80–3/kg", tips: "Buy by weight from wholesale yards" },
+        { name: "Welding Wire / Rods", sourceType: "Welding Supply Store", estimatedCost: "$8–20/kg", tips: "Match the wire grade to the base metal" },
+        { name: "Grinding & Cut-off Discs", sourceType: "Industrial Supplier", estimatedCost: "$3–10/piece", tips: "Bulk boxes are much cheaper per disc" },
+        { name: "Angle / Channel", sourceType: "Metal Service Centre", estimatedCost: "$2–3.50/kg", tips: "Standard 2×2 angle is the most versatile" },
     ],
     "Bakery": [
-        { name: "Wheat Flour (Maida)", sourceType: "Flour Mill / Wholesale", estimatedCost: "$30–45/kg", tips: "Strong flour (11%+ protein) for bread" },
-        { name: "Sugar", sourceType: "Grocery Wholesale", estimatedCost: "$38–48/kg", tips: "Buy in 50 kg bags" },
-        { name: "Butter / Shortening", sourceType: "Dairy Supplier", estimatedCost: "$350–500/kg", tips: "Amul and Britannia reliable for bulk" },
-        { name: "Yeast", sourceType: "Bakery Supplier", estimatedCost: "$200–400/kg", tips: "Instant dry yeast has longer shelf life" },
-        { name: "Eggs", sourceType: "Poultry Farm", estimatedCost: "$5–7/egg", tips: "Farm-direct daily supply reduces cost 20%" },
-        { name: "Packaging Boxes", sourceType: "Packaging Supplier", estimatedCost: "$8–30/box", tips: "Window patty boxes increase perceived value" },
+        { name: "All-Purpose / Bread Flour", sourceType: "Flour Mill / Wholesale", estimatedCost: "$1–1.60/kg", tips: "Prairie wheat flour is high in protein, great for bread" },
+        { name: "Sugar", sourceType: "Grocery Wholesale", estimatedCost: "$1.30–2/kg", tips: "Buy in 20 kg bags" },
+        { name: "Butter", sourceType: "Dairy Supplier", estimatedCost: "$9–13/kg", tips: "Prices change often; lock in monthly quotes" },
+        { name: "Yeast", sourceType: "Bakery Supplier", estimatedCost: "$10–18/kg", tips: "Instant dry yeast has a longer shelf life" },
+        { name: "Eggs", sourceType: "Egg Grader / Farm", estimatedCost: "$4–6/dozen", tips: "Buy direct from a local farm for fresher eggs" },
+        { name: "Packaging Boxes", sourceType: "Packaging Supplier", estimatedCost: "$0.50–2/box", tips: "Window boxes help products sell themselves" },
     ],
     "Clothing / Garments": [
-        { name: "Fabric (Cotton/Polyester)", sourceType: "Textile Market", estimatedCost: "$80–300/meter", tips: "Surat textile market offers best wholesale rates" },
-        { name: "Thread / Yarn", sourceType: "Textile Supplier", estimatedCost: "$50–150/spool", tips: "Match thread weight to fabric weight" },
-        { name: "Buttons / Zippers", sourceType: "Haberdashery Shop", estimatedCost: "$1–20/piece", tips: "Buy assorted packs for variety" },
-        { name: "Elastic Band", sourceType: "Textile Supplier", estimatedCost: "$20–60/meter", tips: "Braided elastic more durable than knitted" },
-        { name: "Packaging Bags", sourceType: "Packaging Supplier", estimatedCost: "$3–15/piece", tips: "Polybags with hang holes for retail display" },
+        { name: "Fabric (Cotton/Polyester)", sourceType: "Fabric Wholesaler", estimatedCost: "$6–20/meter", tips: "Ask Canadian wholesalers for end-of-roll deals" },
+        { name: "Thread", sourceType: "Sewing Supply Store", estimatedCost: "$3–8/spool", tips: "Match thread weight to fabric weight" },
+        { name: "Buttons / Zippers", sourceType: "Sewing Supply Store", estimatedCost: "$0.10–2/piece", tips: "Buy assorted packs for variety" },
+        { name: "Elastic", sourceType: "Sewing Supply Store", estimatedCost: "$1–3/meter", tips: "Braided elastic lasts longer than knitted" },
+        { name: "Labels & Bags", sourceType: "Packaging Supplier", estimatedCost: "$0.20–1/piece", tips: "Clothing sold in Canada needs fibre-content and care labels" },
     ],
     "Paper Bag": [
-        { name: "Kraft Paper", sourceType: "Paper Dealer", estimatedCost: "$60–100/kg", tips: "90–120 GSM for standard shopping bags" },
-        { name: "Paper Rope / Handle", sourceType: "Paper Dealer", estimatedCost: "$100–200/kg", tips: "Twisted paper rope most eco-friendly" },
-        { name: "Printing Ink", sourceType: "Printer Supplier", estimatedCost: "$400–800/kg", tips: "Water-based eco ink for food contact" },
-        { name: "Adhesive / Glue", sourceType: "Chemical Supplier", estimatedCost: "$80–200/L", tips: "PVA glue dries clear and strong" },
+        { name: "Kraft Paper", sourceType: "Paper Distributor", estimatedCost: "$2–4/kg", tips: "90–120 GSM works for standard shopping bags" },
+        { name: "Twisted Paper Handles", sourceType: "Paper Distributor", estimatedCost: "$5–9/kg", tips: "Twisted paper rope is the most eco-friendly" },
+        { name: "Printing Ink", sourceType: "Print Supply Store", estimatedCost: "$20–40/kg", tips: "Water-based ink is safer for food contact" },
+        { name: "Adhesive / Glue", sourceType: "Industrial Supplier", estimatedCost: "$5–12/L", tips: "PVA glue dries clear and strong" },
     ],
-    "Pickle": [
-        { name: "Raw Mangoes / Vegetables", sourceType: "Mandi / Farm", estimatedCost: "$20–60/kg", tips: "Seasonal buying reduces cost significantly" },
-        { name: "Mustard Oil", sourceType: "Oil Mill", estimatedCost: "$120–160/L", tips: "Cold-pressed kachi ghani best for authentic pickle" },
-        { name: "Spices (Methi, Fennel, Chilli)", sourceType: "Spice Market", estimatedCost: "$200–600/kg", tips: "Buy whole and grind fresh for better quality" },
-        { name: "Salt", sourceType: "Grocery Wholesale", estimatedCost: "$15–25/kg", tips: "Non-iodized rock salt preferred for pickling" },
-        { name: "Jars / Packaging", sourceType: "Packaging Supplier", estimatedCost: "$15–60/jar", tips: "Pet jars lighter than glass; glass preferred for premium" },
+    "Jams & Preserves": [
+        { name: "Fresh Berries / Fruit", sourceType: "Farmers' Market / U-Pick", estimatedCost: "$4–9/kg", tips: "Saskatoon berries and haskaps are local favourites" },
+        { name: "Sugar", sourceType: "Grocery Wholesale", estimatedCost: "$1.30–2/kg", tips: "Buy in bulk before summer canning season" },
+        { name: "Pectin", sourceType: "Baking Supply Store", estimatedCost: "$20–40/kg", tips: "Low-sugar pectin lets you sell a lighter product" },
+        { name: "Glass Jars & Lids", sourceType: "Packaging Supplier", estimatedCost: "$0.80–2/jar", tips: "Use new lids every batch for a safe seal" },
+        { name: "Labels", sourceType: "Print Shop", estimatedCost: "$0.10–0.40/label", tips: "Follow CFIA labelling rules, including French" },
     ],
-    "Agarbatti (Incense)": [
-        { name: "Bamboo Sticks", sourceType: "Bamboo Dealer", estimatedCost: "$50–120/kg", tips: "8–11 inch length most common" },
-        { name: "Charcoal / Sawdust Paste", sourceType: "Chemical Supplier", estimatedCost: "$30–60/kg", tips: "Mix ratio critical for burn time" },
-        { name: "Fragrance Oil / Dhoop", sourceType: "Fragrance Supplier", estimatedCost: "$300–800/kg", tips: "Jasmine and sandalwood best sellers" },
-        { name: "Jigit / Binding Powder", sourceType: "Chemical Supplier", estimatedCost: "$40–80/kg", tips: "Controls moisture absorption" },
-        { name: "Packaging Box", sourceType: "Packaging Supplier", estimatedCost: "$3–15/box", tips: "Combo packs (10+1 free) move faster in retail" },
+    "Beeswax Wraps": [
+        { name: "Beeswax", sourceType: "Local Beekeeper", estimatedCost: "$15–25/kg", tips: "Buy direct from Manitoba beekeepers" },
+        { name: "Cotton Fabric", sourceType: "Fabric Wholesaler", estimatedCost: "$6–12/meter", tips: "Use tightly woven 100% cotton" },
+        { name: "Pine Resin", sourceType: "Craft Supplier", estimatedCost: "$20–35/kg", tips: "Adds the cling that makes wraps work" },
+        { name: "Jojoba Oil", sourceType: "Soap Supply Wholesaler", estimatedCost: "$25–45/L", tips: "A little keeps the wraps soft" },
+        { name: "Packaging", sourceType: "Packaging Supplier", estimatedCost: "$0.30–1/unit", tips: "Plastic-free packaging matches the product" },
     ],
 };
 
@@ -757,7 +757,7 @@ export function RawMaterialSupplierDiscovery({
                         <>
                             <div className="flex gap-2">
                                 <Input
-                                    placeholder="e.g. Candle, Soap, Steel Fabrication, Vada Pav…"
+                                    placeholder="e.g. Candle, Soap, Steel Fabrication, Jams & Preserves…"
                                     value={productInput}
                                     onChange={(e) => setProductInput(e.target.value)}
                                     onKeyDown={(e) => { if (e.key === "Enter") handleProductSearch(); }}
