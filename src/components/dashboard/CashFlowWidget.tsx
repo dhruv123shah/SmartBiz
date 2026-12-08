@@ -153,7 +153,6 @@ export const CashFlowWidget = ({ planId, idea, pricing }: CashFlowWidgetProps = 
         .eq("user_id", user?.id)
         .order("date", { ascending: false });
 
-      console.log(`[CashFlowWidget] Loading for planId: "${planId}"`);
       if (error) {
         console.warn("Cash flow load error:", error.message);
         setDbError(error.message);
@@ -172,7 +171,6 @@ export const CashFlowWidget = ({ planId, idea, pricing }: CashFlowWidgetProps = 
         return !tx.plan_id;
       });
 
-      console.log(`[CashFlowWidget] Found ${data.length} total, showing ${filtered.length} for this view.`);
 
       const loaded: Transaction[] = filtered.map((tx: any) => ({
         id: tx.id,

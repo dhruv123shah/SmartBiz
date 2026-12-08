@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, TrendingUp, AlertCircle, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
+import { API_URL } from "@/lib/api";
 
 interface BudgetPredictionProps {
   onComplete: (data: {
@@ -42,7 +43,7 @@ export const BudgetPredictionFlow = ({ onComplete }: BudgetPredictionProps) => {
 
     setIsLoading(true);
     try {
-      const response = await fetch("http://127.0.0.1:5000/api/predict-budget", {
+      const response = await fetch(`${API_URL}/api/predict-budget`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idea: businessIdea }),
@@ -72,7 +73,7 @@ export const BudgetPredictionFlow = ({ onComplete }: BudgetPredictionProps) => {
 
     setIsLoading(true);
     try {
-      const response = await fetch("http://127.0.0.1:5000/api/predict-budget", {
+      const response = await fetch(`${API_URL}/api/predict-budget`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

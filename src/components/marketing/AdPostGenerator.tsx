@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { toast } from "sonner";
 import { Sparkles, Download, Save, Loader2, Trash2, Star, RefreshCw, Info, Eye, X } from "lucide-react";
 import html2canvas from "html2canvas";
+import { API_URL } from "@/lib/api";
 
 // ─────────────────────────────────────────────────────────────────────────────
 interface AdPost {
@@ -479,7 +480,7 @@ export function AdPostGenerator({
 
   const toggleSel = (i: number) => {
     const s = new Set(selectedAds);
-    s.has(i) ? s.delete(i) : s.add(i);
+    if (s.has(i)) s.delete(i); else s.add(i);
     setSelectedAds(s);
   };
 
@@ -487,7 +488,7 @@ export function AdPostGenerator({
 
   const loadExistingAds = async () => {
     try {
-      const res = await fetch(`http://127.0.0.1:5000/api/get-plan-ads/${planId}?user_id=${userId}`);
+      const res = await fetch(`${API_URL}/api/get-plan-ads/${planId}?user_id=${userId}`);
       const data = await res.json();
       if (data.success) setExistingAds(data.ads || []);
     } catch { /* silent */ }
@@ -499,7 +500,7 @@ export function AdPostGenerator({
     }
     setIsGenerating(true);
     try {
-      const res = await fetch("http://127.0.0.1:5000/api/generate-ad-posts", {
+      const res = await fetch(`${API_URL}/api/generate-ad-posts`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
@@ -557,7 +558,7 @@ export function AdPostGenerator({
         if (blob) { fd.append(`image_${imgCount}`, blob, `ad_${imgCount}.png`); imgCount++; }
       }
 
-      const res = await fetch("http://127.0.0.1:5000/api/save-plan-ads", { method: "POST", body: fd });
+      const res = await fetch(`${API_URL}/api/save-plan-ads`, { method: "POST", body: fd });
       const data = await res.json();
       if (data.success) {
         toast.success("Ads saved!");
@@ -570,14 +571,14 @@ export function AdPostGenerator({
 
   const handleDelete = async (adId: string) => {
     try {
-      await fetch(`http://127.0.0.1:5000/api/delete-plan-ad/${adId}?user_id=${userId}`, { method: "DELETE" });
+      await fetch(`${API_URL}/api/delete-plan-ad/${adId}?user_id=${userId}`, { method: "DELETE" });
       toast.success("Deleted"); await loadExistingAds();
     } catch { toast.error("Failed to delete"); }
   };
 
   const handleFave = async (adId: string) => {
     try {
-      await fetch(`http://127.0.0.1:5000/api/toggle-favorite-ad/${adId}?user_id=${userId}`, { method: "PATCH" });
+      await fetch(`${API_URL}/api/toggle-favorite-ad/${adId}?user_id=${userId}`, { method: "PATCH" });
       await loadExistingAds();
     } catch { toast.error("Failed"); }
   };

@@ -56,3 +56,4 @@ verify_split.txt
 secrets.txt
 backend_debug.log
 backend/*.log
+supabase/.temp/

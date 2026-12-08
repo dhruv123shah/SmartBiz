@@ -9,7 +9,7 @@ import type { ProductMaterialsData, RecipeBreakdown, RecipeIngredient, RecipeSte
 import { RawMaterial } from "@/types/business";
 import {
     Package, Thermometer, Clock, Lightbulb, DollarSign,
-    ChefHat, ListOrdered, DollarSign, Sparkles, RefreshCw, Info,
+    ChefHat, ListOrdered, Sparkles, RefreshCw, Info,
 } from "lucide-react";
 
 interface RawMaterialsEnrichedProps {
@@ -107,7 +107,7 @@ export function RawMaterialsEnriched({ materials, businessType, lang = "en" }: R
             try {
                 localStorage.removeItem(`bi:materials:${businessType}:${selectedMaterial}`);
                 localStorage.removeItem(`bi:recipe:${businessType}:${selectedMaterial}`);
-            } catch { }
+            } catch { /* storage unavailable: ignore */ }
         }
         setLoading(true);
         const [mat, recipe] = await Promise.all([

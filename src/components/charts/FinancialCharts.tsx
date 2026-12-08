@@ -56,7 +56,6 @@ export function FinancialCharts({ idea, pricing, planId }: FinancialChartsProps)
       }
 
       try {
-        console.log(`[FinancialCharts] Fetching for planId: "${planId}"`);
         const { data, error } = await supabase
           .from("cash_flow")
           .select("*")
@@ -79,7 +78,6 @@ export function FinancialCharts({ idea, pricing, planId }: FinancialChartsProps)
           return !tx.plan_id;
         });
 
-        console.log(`[FinancialCharts] Found ${data.length} total, ${filtered.length} for this plan.`);
 
         if (filtered.length > 0) {
           const normalized = filtered.map((tx: any) => ({
@@ -225,7 +223,7 @@ export function FinancialCharts({ idea, pricing, planId }: FinancialChartsProps)
         const percentage = match ? parseFloat(match[1]) : 0;
         totalPercentage += percentage;
         let name = comp;
-        if (match) name = name.replace(match[0], "").replace(/[:\-]+/g, "").trim();
+        if (match) name = name.replace(match[0], "").replace(/[:-]+/g, "").trim();
         return {
           name: name.substring(0, 25) + (name.length > 25 ? "..." : "") || `Component ${index + 1}`,
           value: percentage,

@@ -13,6 +13,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Sparkles, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
+import { API_URL } from "@/lib/api";
 
 interface BusinessNameStepProps {
   businessIdea?: string;
@@ -42,7 +43,7 @@ export const BusinessNameStep = ({
     setIsLoading(true);
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/generate-business-names",
+        `${API_URL}/api/generate-business-names`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

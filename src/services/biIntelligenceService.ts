@@ -7,8 +7,9 @@ import type {
     ProductMaterialsData,
     RecipeBreakdown,
 } from "@/types/productIntelligence";
+import { API_URL } from "@/lib/api";
 
-const BASE = "http://127.0.0.1:5000/api/bi";
+const BASE = `${API_URL}/api/bi`;
 const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 // ── localStorage cache helpers ────────────────────────────────────────────────

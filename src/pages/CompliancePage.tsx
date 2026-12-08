@@ -7,16 +7,16 @@ import { useNavigate } from "react-router-dom";
 import { FileCheck } from "lucide-react";
 
 const CompliancePage = () => {
-    const { user, loading } = useAuth();
+    const { user, isLoading } = useAuth();
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (!loading && !user) {
+        if (!isLoading && !user) {
             navigate("/auth");
         }
-    }, [user, loading, navigate]);
+    }, [user, isLoading, navigate]);
 
-    if (loading) return null;
+    if (isLoading) return null;
 
     return (
         <div className="min-h-screen bg-background flex flex-col pt-16">

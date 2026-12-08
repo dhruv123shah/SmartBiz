@@ -15,6 +15,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { API_URL } from "@/lib/api";
 
 interface ProductSelectorProps {
   open: boolean;
@@ -23,7 +24,7 @@ interface ProductSelectorProps {
   onSelectProduct: (products: Product[]) => void;
 }
 
-const FLASK_BASE = "http://127.0.0.1:5000/api/bi";
+const FLASK_BASE = `${API_URL}/api/bi`;
 
 export const ProductSelector = ({
   open,
@@ -79,7 +80,7 @@ export const ProductSelector = ({
       }
     } catch (err) {
       console.error("Product fetch error:", err);
-      setError("Could not connect to Flask backend. Is it running on port 5000?");
+      setError("Could not connect to the backend. Is the Flask server running?");
       setProducts([]);
     } finally {
       setLoading(false);

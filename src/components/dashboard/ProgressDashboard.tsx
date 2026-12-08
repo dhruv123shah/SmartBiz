@@ -421,7 +421,7 @@ export const ProgressDashboard = ({ plan }: ProgressDashboardProps) => {
           </div>
         );
 
-      case "timeline":
+      case "timeline": {
         const phases = [
           { name: "Week 1: Setup", categories: ["setup"] },
           {
@@ -475,6 +475,7 @@ export const ProgressDashboard = ({ plan }: ProgressDashboardProps) => {
           </div>
         );
 
+      }
       case "metrics":
         return (
           <div className="space-y-6">

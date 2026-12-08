@@ -15,6 +15,7 @@ import {
 import { ProductSelector } from "@/components/recommendations/ProductSelector";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { API_URL } from "@/lib/api";
 
 const RecommendationsPage = () => {
   const navigate = useNavigate();
@@ -48,10 +49,8 @@ const RecommendationsPage = () => {
     setError(null);
 
     try {
-      // TEMPORARY: Using backend endpoint instead of Supabase Edge Function
-      // TODO: Switch back to Edge Function once deployed
       const response = await fetch(
-        "http://localhost:5000/api/recommendations",
+        `${API_URL}/api/recommendations`,
         {
           method: "POST",
           headers: {

@@ -46,6 +46,7 @@ import {
   Copy,
   CheckCheck,
 } from "lucide-react";
+import { API_URL } from "@/lib/api";
 
 interface Listing {
   id: string;
@@ -124,7 +125,7 @@ const MarketplacePage = () => {
       // 2. Fetch government listings from Flask backend
       try {
         const response = await fetch(
-          "http://127.0.0.1:5000/api/marketplace/gov-listings",
+          `${API_URL}/api/marketplace/gov-listings`,
         );
         if (response.ok) {
           const govData = await response.json();

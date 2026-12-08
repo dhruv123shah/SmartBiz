@@ -8,7 +8,7 @@ const counters = [
 ];
 
 function animateCount(el: HTMLElement, to: number, suffix = "") {
-  let start = 0;
+  const start = 0;
   const duration = 1200;
   const startTime = performance.now();
   function tick(now: number) {

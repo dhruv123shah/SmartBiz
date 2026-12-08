@@ -48,6 +48,7 @@ import { BusinessCard } from "@/components/recommendations/BusinessCard";
 import { BusinessIdea, Product } from "@/types/business";
 import { ProductSelector } from "@/components/recommendations/ProductSelector";
 import { VoiceInputBtn } from "@/components/voice/VoiceInputBtn";
+import { API_URL } from "@/lib/api";
 
 const SmartBizAgent = () => {
   const navigate = useNavigate();
@@ -206,7 +207,7 @@ const SmartBizAgent = () => {
         return;
       }
 
-      const response = await fetch("http://127.0.0.1:5000/api/smartbiz-agent", {
+      const response = await fetch(`${API_URL}/api/smartbiz-agent`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

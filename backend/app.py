@@ -8,6 +8,12 @@ import requests
 import sys
 import uuid
 
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO").upper(),
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
+logger = logging.getLogger("smartbiz")
+
 # Force UTF-8 for stdout/stderr on Windows (fixes emoji and other Unicode in print/logging)
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -28,17 +34,16 @@ try:
     _limiter_available = True
 except ImportError:
     _limiter_available = False
-    print("WARNING: flask-limiter not installed. Rate limiting is DISABLED.")
-    print("  Run: pip install flask-limiter   to enable it.")
+    logger.warning("flask-limiter is not installed, so rate limiting is off. Run: pip install flask-limiter")
 
 # ===== CONFIG =====
 # Load environment variables explicitly from parent directory
 dotenv_path = os.path.join(os.path.dirname(os.path.dirname((__file__))), '.env')
 if os.path.exists(dotenv_path):
-    print(f"Loading .env from: {dotenv_path}")
+    logger.info("Loading .env from %s", dotenv_path)
     load_dotenv(dotenv_path, override=True)
 else:
-    print("WARNING: .env file not found in parent directory")
+    logger.warning(".env file not found in the project folder")
     load_dotenv() # Fallback to default behavior
 
 app = Flask(__name__)
@@ -72,13 +77,13 @@ try:
     sys.path.insert(0, os.path.dirname(__file__))
     from routes.bi_routes import bi_bp
     app.register_blueprint(bi_bp)
-    print("BI Blueprint registered at /api/bi/*")
+    logger.info("BI routes registered at /api/bi/*")
 except Exception as _bi_err:
-    print(f"WARNING: BI Blueprint failed to load (non-critical): {_bi_err}")
+    logger.warning("BI routes failed to load (non-critical): %s", _bi_err)
 
 # --- QUOTA PROTECTION: Mock Mode for testing ---
 MOCK_AI = os.getenv("MOCK_AI", "False").lower() == "true"
-print(f"DEBUG: MOCK_AI MODE: {MOCK_AI} (from env: {os.getenv('MOCK_AI')})")
+logger.info("Mock AI mode: %s", MOCK_AI)
 
 # Groq Configuration (replaces OpenRouter — fast, free, OpenAI-compatible)
 groq_api_key = os.getenv("GROQ_API_KEY")
@@ -95,17 +100,7 @@ use_low_reasoning(client)
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY")
 
-# Configure logging
-import logging
-logging.basicConfig(
-    level=logging.DEBUG,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler("backend_debug.log", encoding='utf-8'),
-        logging.StreamHandler(sys.stdout)
-    ]
-)
-logger = logging.getLogger(__name__)
+# Logging: set LOG_LEVEL=DEBUG in .env to see detailed logs
 
 # Initialize Supabase client
 supabase_client: "Client | None" = None
@@ -148,10 +143,10 @@ def fetch_registered_suppliers():
     """
     db_data = fetch_suppliers_from_db()
     if db_data:
-        print("DEBUG: Using supplier data from Supabase database")
+        logger.debug("Using supplier data from Supabase database")
         return db_data
 
-    print("DEBUG: Using built-in sample supplier data")
+    logger.debug("Using built-in sample supplier data")
     return SAMPLE_SUPPLIER_DATA
 
 
@@ -178,7 +173,7 @@ OPERATING PREFERENCE: FREE-FLOWING CONVERSATION
 
 - If the user asks a question, **answer it directly**.
 - Do NOT end your response by forcing them back to the `CURRENT_STEP` (like "Now, what is your budget?").
-- Treat this as a normal, free-flowing AI conversation (like ChatGPT).
+- Treat this as a normal, free-flowing conversation.
 - Only ask data-collection questions if the user explicitly asks for help building a business plan step-by-step.
 
 Response Structure MUST logically follow this flow when explaining concepts:
@@ -289,11 +284,11 @@ def smartbiz_agent():
     # Fetch real-time data for advisory steps that need it
     if current_step in ["RAW_MATERIALS", "SUPPLIER_GUIDANCE", "SELLING_GUIDE"]:
         real_time_data = fetch_registered_suppliers()
-        print(f"DEBUG: Fetched real_time_data for {current_step}")
+        logger.debug(f"Fetched real_time_data for {current_step}")
 
     if MOCK_AI:
         # Simulated mentor response for testing UI/Flow
-        print("--- RUNNING IN MOCK MODE (NO API COST) ---")
+        logger.info("Running in mock mode (no API cost)")
         mock_replies = {
             "ASK_IDEA": "That sounds like a great starting point! Before we dive in, what's your approximate budget for this business?",
             "ASK_BUDGET": "I see. Budgeting is crucial! Now, do you have a specific location or area in mind where you want to set things up?",
@@ -389,7 +384,7 @@ REAL_TIME_DATA:
         
         if json_match:
             ai_data = json.loads(json_match.group(0))
-            print(f"DEBUG: AI Output JSON for {current_step}: {ai_data}")
+            logger.debug(f"AI Output JSON for {current_step}: {ai_data}")
             reply_text = ai_data.get("reply", "")
             extracted_info = ai_data.get("extracted_info", {})
             comparison_data = ai_data.get("comparison_data", [])
@@ -447,7 +442,7 @@ REAL_TIME_DATA:
             state_step_index = min(state_step_index + 1, len(STEP_FLOW) - 1)
 
     except Exception as e:
-        print(f"ERROR in smartbiz_agent: {str(e)}")
+        logger.error(f"smartbiz_agent: {str(e)}")
         # Check if it was a rate limit error to provide better feedback
         if "rate_limit" in str(e).lower():
             reply_text = "I've been talking a bit too much today and hit my daily limit! I need a short break. Please try again soon or switch to Mock Mode in settings."
@@ -554,7 +549,7 @@ def get_gov_listings():
                 
         return jsonify(listings)
     except Exception as e:
-        print(f"Error fetching gov listings: {e}")
+        logger.error(f"Error fetching supplier listings: {e}")
         return jsonify([])
 
 # ===== RECOMMENDATIONS ENDPOINT (Workaround for Supabase Edge Function) =====
@@ -576,7 +571,7 @@ def generate_recommendations():
         return jsonify({"ideas": ideas})
         
     except Exception as e:
-        print(f"ERROR in generate_recommendations: {str(e)}")
+        logger.error(f"generate_recommendations: {str(e)}")
         import traceback
         traceback.print_exc()
         return jsonify({"error": str(e)}), 500
@@ -647,7 +642,7 @@ IMPORTANT:
     )
     
     content = chat_completion.choices[0].message.content.strip()
-    print(f"DEBUG: AI response for recommendations: {content}")
+    logger.debug(f"AI response for recommendations: {content}")
     
     # Parse the JSON from the response
     import json
@@ -796,7 +791,7 @@ Be realistic and consider Winnipeg, Manitoba Canadian market conditions."""
         return jsonify({"error": "Failed to parse AI response"}), 500
         
     except Exception as e:
-        print(f"ERROR in predict_budget: {str(e)}")
+        logger.error(f"predict_budget: {str(e)}")
         return jsonify({"error": "Budget prediction failed"}), 500
 
 
@@ -927,7 +922,7 @@ List 5-8 essential raw materials with realistic Canadian market prices in CAD.""
         return jsonify({"error": "Failed to parse AI response"}), 500
         
     except Exception as e:
-        print(f"ERROR in identify_raw_materials: {str(e)}")
+        logger.error(f"identify_raw_materials: {str(e)}")
         return jsonify({"error": "Raw material identification failed"}), 500
 
 
@@ -1027,7 +1022,7 @@ Make captions engaging, use relevant emojis, and include Canadian market context
         return jsonify({"error": "Failed to parse AI response"}), 500
         
     except Exception as e:
-        print(f"ERROR in generate_advertisements: {str(e)}")
+        logger.error(f"generate_advertisements: {str(e)}")
         return jsonify({"error": "Advertisement generation failed"}), 500
 
 
@@ -1141,7 +1136,7 @@ Focus on practical, achievable strategies for small businesses in Canada."""
         return jsonify({"error": "Failed to parse AI response"}), 500
         
     except Exception as e:
-        print(f"ERROR in analyze_social_media: {str(e)}")
+        logger.error(f"analyze_social_media: {str(e)}")
         return jsonify({"error": "Social media analysis failed"}), 500
 
 
@@ -1244,7 +1239,7 @@ Requirements:
         return jsonify({"error": "Failed to parse AI response"}), 500
         
     except Exception as e:
-        print(f"ERROR in generate_business_names: {str(e)}")
+        logger.error(f"generate_business_names: {str(e)}")
         return jsonify({"error": "Business name generation failed"}), 500
 
 
@@ -1293,7 +1288,7 @@ Return ONLY the title, nothing else. Examples:
         return jsonify({"title": title})
         
     except Exception as e:
-        print(f"ERROR in generate_chat_title: {str(e)}")
+        logger.error(f"generate_chat_title: {str(e)}")
         return jsonify({"title": "New Conversation"})
 
 
@@ -1377,7 +1372,7 @@ Return ONLY valid JSON array of ads in this exact format:
         )
         
         content = chat_completion.choices[0].message.content
-        print(f"DEBUG: AI Response for ads: {content[:200]}...")
+        logger.debug(f"AI Response for ads: {content[:200]}...")
         
         # Clean up the response - remove markdown code blocks if present
         content = content.strip()
@@ -1399,8 +1394,8 @@ Return ONLY valid JSON array of ads in this exact format:
         return jsonify({"ads": ads})
         
     except json.JSONDecodeError as e:
-        print(f"JSON ERROR in generate_ad_posts: {str(e)}")
-        print(f"Content was: {content}")
+        logger.error(f"generate_ad_posts: {str(e)}")
+        logger.debug(f"Content was: {content}")
         # Return fallback ads
         return jsonify({
             "ads": [
@@ -1431,7 +1426,7 @@ Return ONLY valid JSON array of ads in this exact format:
             ]
         })
     except Exception as e:
-        print(f"ERROR in generate_ad_posts: {str(e)}")
+        logger.error(f"generate_ad_posts: {str(e)}")
         import traceback
         traceback.print_exc()
         return jsonify({"error": f"Failed to generate ad posts: {str(e)}"}), 500
@@ -1467,7 +1462,7 @@ def award_points_endpoint():
         return jsonify({"success": True, "points_awarded": points})
         
     except Exception as e:
-        print(f"ERROR in award_points: {str(e)}")
+        logger.error(f"award_points: {str(e)}")
         return jsonify({"error": "Failed to award points"}), 500
 
 
@@ -1521,7 +1516,7 @@ def get_leaderboard():
         return jsonify({"leaderboard": points_data})
         
     except Exception as e:
-        print(f"ERROR in get_leaderboard: {str(e)}")
+        logger.error(f"get_leaderboard: {str(e)}")
         return jsonify({"error": f"Failed to fetch leaderboard: {str(e)}"}), 500
 
 
@@ -1600,7 +1595,7 @@ Return ONLY valid JSON."""
         return jsonify(guide)
         
     except Exception as e:
-        print(f"ERROR in generate_success_guide: {str(e)}")
+        logger.error(f"generate_success_guide: {str(e)}")
         return jsonify({"error": "Failed to generate success guide"}), 500
 
 
@@ -1628,7 +1623,7 @@ def get_user_progress():
         return jsonify({"progress": response.data})
         
     except Exception as e:
-        print(f"ERROR in get_user_progress: {str(e)}")
+        logger.error(f"get_user_progress: {str(e)}")
         return jsonify({"error": "Failed to fetch progress"}), 500
 
 
@@ -1721,7 +1716,7 @@ def save_plan_ads():
                             if isinstance(public_url_response, str):
                                 image_url = public_url_response
                             elif isinstance(public_url_response, dict) and 'publicURL' in public_url_response: # Older versions
-                                print(f"Public URL dict key found: {public_url_response}") # Debugging
+                                logger.debug(f"Public URL response: {public_url_response}")
                                 image_url = public_url_response['publicURL'] 
                             else: # Newer versions might return just the URL string
                                 image_url = str(public_url_response)
@@ -1794,7 +1789,7 @@ def get_plan_ads(plan_id):
     """
     # Check if Supabase client is available
     if not supabase_client:
-        print("ERROR: Supabase client not initialized")
+        logger.error("Supabase client not initialized")
         return jsonify({"error": "Database connection not available"}), 500
     
     user_id = request.args.get("user_id")
@@ -1815,7 +1810,7 @@ def get_plan_ads(plan_id):
         response = query.order("created_at", desc=True).execute()
         
         # Log successful fetch
-        print(f"Fetched {len(response.data) if response.data else 0} ads for user {user_id}")
+        logger.debug(f"Fetched {len(response.data) if response.data else 0} ads for user {user_id}")
         
         return jsonify({
             "success": True,
@@ -1824,7 +1819,7 @@ def get_plan_ads(plan_id):
         })
         
     except Exception as e:
-        print(f"CRITICAL ERROR in get_plan_ads: {str(e)}")
+        logger.error(f"get_plan_ads: {str(e)}")
         import traceback
         traceback.print_exc()
         # Return the actual error to the frontend for debugging
@@ -1862,7 +1857,7 @@ def delete_plan_ad(ad_id):
             return jsonify({"error": "Ad not found"}), 404
         
     except Exception as e:
-        print(f"ERROR in delete_plan_ad: {str(e)}")
+        logger.error(f"delete_plan_ad: {str(e)}")
         return jsonify({"error": "Failed to delete ad"}), 500
 
 
@@ -1908,7 +1903,7 @@ def toggle_favorite_ad(ad_id):
         })
         
     except Exception as e:
-        print(f"ERROR in toggle_favorite_ad: {str(e)}")
+        logger.error(f"toggle_favorite_ad: {str(e)}")
         return jsonify({"error": "Failed to toggle favorite"}), 500
 
 

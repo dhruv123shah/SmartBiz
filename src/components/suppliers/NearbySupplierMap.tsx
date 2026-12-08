@@ -364,7 +364,7 @@ export function NearbySupplierMap({ businessType, productName, materials, lang =
             const all: EnrichedSupplier[] = [];
             for (const mat of materialNames.slice(0, 4)) {
                 if (force) {
-                    try { localStorage.removeItem(`bi:suppliers:${businessType}:${mat}:${cityName}`); } catch { }
+                    try { localStorage.removeItem(`bi:suppliers:${businessType}:${mat}:${cityName}`); } catch { /* storage unavailable: ignore */ }
                 }
                 const data = await getEnrichedSuppliers(businessType, mat, cityName);
                 const sups = (data?.suppliers || []).map((s) => ({ ...s, _materialLabel: mat }));
@@ -374,7 +374,7 @@ export function NearbySupplierMap({ businessType, productName, materials, lang =
         }
         // Fallback: search by product/business name
         if (force) {
-            try { localStorage.removeItem(`bi:suppliers:${businessType}:${productName || businessType}:${cityName}`); } catch { }
+            try { localStorage.removeItem(`bi:suppliers:${businessType}:${productName || businessType}:${cityName}`); } catch { /* storage unavailable: ignore */ }
         }
         const data = await getEnrichedSuppliers(businessType, productName || businessType, cityName);
         return data?.suppliers || [];

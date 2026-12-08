@@ -77,7 +77,7 @@ export function ProductIntelligencePanel({ businessType, productName = "", lang 
         setLoading(true);
         if (force) {
             // Clear cache for fresh fetch
-            try { localStorage.removeItem(`bi:product:${businessType}:${productName}`); } catch { }
+            try { localStorage.removeItem(`bi:product:${businessType}:${productName}`); } catch { /* storage unavailable: ignore */ }
         }
         const result = await getProductIntelligence(businessType, productName);
         setData(result);

@@ -5,6 +5,7 @@ import { Loader2, Crosshair, TrendingDown, TrendingUp, ShieldAlert, Zap, Search 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { API_URL } from "@/lib/api";
 
 type SwotAnalysis = {
     name: string;
@@ -31,7 +32,7 @@ export const CompetitorAnalyzerForm = () => {
         setAnalysis(null);
 
         try {
-            const response = await fetch('http://127.0.0.1:5000/api/analyze-competitor', {
+            const response = await fetch(`${API_URL}/api/analyze-competitor`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

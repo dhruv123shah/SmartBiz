@@ -10,6 +10,7 @@
 [![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask)](https://flask.palletsprojects.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
 [![Groq](https://img.shields.io/badge/Groq-GPT--OSS_20B-F55036?style=flat-square)](https://groq.com/)
+[![CI](https://github.com/dhruv123shah/SmartBiz/actions/workflows/ci.yml/badge.svg)](https://github.com/dhruv123shah/SmartBiz/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square)](LICENSE)
 
 Made for Winnipeg, Manitoba, and built to grow across Canada.
@@ -173,41 +174,30 @@ cd SmartBiz
 
 ### Step 2 — Configure Environment Variables
 
-Create a `.env` file in the project root:
+Copy the example file and fill in your own keys:
 
-```env
-# Supabase (required)
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
-SUPABASE_URL=your_supabase_project_url
-SUPABASE_SERVICE_KEY=your_supabase_service_role_key
-
-# AI — Groq (required, free at console.groq.com)
-GROQ_API_KEY=your_groq_api_key
-
-# CompanyLens — Canadian company data (required for supplier features)
-COMPANYLENS_API_KEY=your_companylens_api_key
-
-# Optional — additional AI providers
-GEMINI_API_KEY=your_google_gemini_key
-OPENROUTER_API_KEY=your_openrouter_key
-
-# Optional — for competitor research
-SERPAPI_KEY=your_serpapi_key
-
-# Development setting
-MOCK_AI=False
+```bash
+cp .env.example .env
 ```
+
+| Key | Needed for |
+|---|---|
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Login and saving your data |
+| `GROQ_API_KEY` | All AI features (free at [console.groq.com](https://console.groq.com)) |
+| `COMPANYLENS_API_KEY` | Real Canadian supplier search |
+| `VITE_API_URL` | Only if the Flask backend runs somewhere other than `http://127.0.0.1:5000` |
+| `SERPAPI_KEY` | Optional: competitor research |
+| `MOCK_AI=True` | Optional: try the app with sample AI answers and no API cost |
 
 ---
 
 ### Step 3 — Install Frontend Dependencies
 
 ```bash
-npm install --legacy-peer-deps
+npm install
 ```
 
-> `--legacy-peer-deps` is required because `react-leaflet@5` declares a peer dependency on React 19, while this project uses React 18.
+> The included `.npmrc` turns on `legacy-peer-deps`, because `react-leaflet@5` asks for React 19 while this project uses React 18.
 
 ---
 
@@ -248,6 +238,18 @@ npm run dev
 ```
 
 Open **http://localhost:8080** in your browser.
+
+---
+
+### Run the tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests run in mock mode, so they need no API keys or database. The same checks (lint, type-check, build and tests) run automatically on GitHub for every push.
 
 ---
 

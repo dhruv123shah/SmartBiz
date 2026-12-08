@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import { Loader2, TrendingUp, TrendingDown, Target, Zap, AlertCircle } from "lucide-react";
+import { API_URL } from "@/lib/api";
 
 interface TrendItem {
     name: string;
@@ -42,7 +43,7 @@ export const MarketTrendsBoard = () => {
         setIsLoading(true);
         setError(null);
         try {
-            const response = await fetch(`http://127.0.0.1:5000/api/market-trends?city=${encodeURIComponent(cityName)}`);
+            const response = await fetch(`${API_URL}/api/market-trends?city=${encodeURIComponent(cityName)}`);
             if (!response.ok) throw new Error("Failed to fetch trends");
 
             const result = await response.json();

@@ -3,8 +3,11 @@ Supabase Database Helper for Backend
 Fetches supplier data from Supabase database
 """
 
+import logging
 import os
 from supabase import create_client, Client
+
+logger = logging.getLogger("smartbiz.db")
 
 # Initialize Supabase client
 SUPABASE_URL = os.getenv("SUPABASE_URL", "")
@@ -15,9 +18,9 @@ supabase_client: Client = None
 if SUPABASE_URL and SUPABASE_KEY:
     try:
         supabase_client = create_client(SUPABASE_URL, SUPABASE_KEY)
-        print("DEBUG: Supabase client initialized successfully")
+        logger.debug("Supabase client initialized successfully")
     except Exception as e:
-        print(f"ERROR: Failed to initialize Supabase client: {e}")
+        logger.error("Failed to initialize Supabase client: %s", e)
 
 
 def fetch_suppliers_from_db():
@@ -26,7 +29,7 @@ def fetch_suppliers_from_db():
     Returns data in format compatible with existing AI agent
     """
     if not supabase_client:
-        print("DEBUG: Supabase client not available, using dummy data")
+        logger.debug("Supabase client not available, using dummy data")
         return None
     
     try:
@@ -51,9 +54,9 @@ def fetch_suppliers_from_db():
                 "contact_email": supplier.get('contact_email')
             })
         
-        print(f"DEBUG: Fetched {len(records)} suppliers from database")
+        logger.debug(f"Fetched {len(records)} suppliers from database")
         return {"records": records}
         
     except Exception as e:
-        print(f"ERROR: Failed to fetch suppliers from database: {e}")
+        logger.error("Failed to fetch suppliers from database: %s", e)
         return None

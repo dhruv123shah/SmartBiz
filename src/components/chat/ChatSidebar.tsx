@@ -15,6 +15,7 @@ import { ChatSession } from "@/services/chatService";
 import { MessageSquare, Plus, Trash2, Pencil, Sparkles } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { toast } from "sonner";
+import { API_URL } from "@/lib/api";
 
 interface ChatSidebarProps {
   sessions: ChatSession[];
@@ -83,7 +84,7 @@ export function ChatSidebar({
         .join(" ");
 
       const response = await fetch(
-        "http://127.0.0.1:5000/api/generate-chat-title",
+        `${API_URL}/api/generate-chat-title`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

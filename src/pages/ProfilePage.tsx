@@ -40,6 +40,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { SavedAdsSection } from "@/components/profile/SavedAdsSection";
+import { API_URL } from "@/lib/api";
 
 interface UserProfile {
   full_name: string;
@@ -169,7 +170,7 @@ const ProfilePage = () => {
     if (!user || !editedProfile) return;
     setIsSaving(true);
     try {
-      const response = await fetch("http://127.0.0.1:5000/api/update-user-profile", {
+      const response = await fetch(`${API_URL}/api/update-user-profile`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

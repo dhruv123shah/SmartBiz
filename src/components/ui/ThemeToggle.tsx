@@ -43,7 +43,7 @@ export default function ThemeToggle() {
     const next = theme === "dark" ? "light" : "dark";
     try {
       localStorage.setItem("theme", next);
-    } catch {}
+    } catch { /* storage unavailable: ignore */ }
     setTheme(next);
   };
 

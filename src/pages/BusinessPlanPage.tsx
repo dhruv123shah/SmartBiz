@@ -52,6 +52,7 @@ import {
   LayoutDashboard,
 } from "lucide-react";
 import type { ProductionStep } from "@/types/business";
+import { API_URL } from "@/lib/api";
 
 // ── Product-selector + RecipeFlow for the Raw Materials tab ──────────────────
 function ProductMaterialsView({
@@ -167,7 +168,7 @@ const BusinessPlanPage = () => {
 
     try {
       // TEMPORARY: Using backend endpoint instead of Supabase Edge Function due to 401 API Gateway Error
-      const res = await fetch("http://127.0.0.1:5000/api/bi/generate-business-plan", {
+      const res = await fetch(`${API_URL}/api/bi/generate-business-plan`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

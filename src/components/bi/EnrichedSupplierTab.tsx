@@ -171,7 +171,7 @@ export function EnrichedSupplierTab({ materials, businessType, productName, prod
         if (!query.trim() || !businessType) return;
         setActiveSearch(query.trim());
         if (force) {
-            try { localStorage.removeItem(`bi:suppliers:${businessType}:${query}:${city}`); } catch { }
+            try { localStorage.removeItem(`bi:suppliers:${businessType}:${query}:${city}`); } catch { /* storage unavailable: ignore */ }
         }
         setLoading(true);
         setHasLoaded(false);

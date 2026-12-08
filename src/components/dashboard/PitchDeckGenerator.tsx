@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Download, FileText, Presentation, Loader2 } from 'lucide-react';
 import { BusinessPlan } from '@/types/business';
 import { useToast } from '@/hooks/use-toast';
+import { API_URL } from "@/lib/api";
 
 interface PitchDeckGeneratorProps {
     businessPlan: BusinessPlan;
@@ -17,7 +18,7 @@ export const PitchDeckGenerator: React.FC<PitchDeckGeneratorProps> = ({ business
         setIsGenerating(true);
         try {
             // Direct call to Flask backend using full URL during dev (or relative if proxied)
-            const response = await fetch('http://127.0.0.1:5000/api/generate-pitch-deck', {
+            const response = await fetch(`${API_URL}/api/generate-pitch-deck`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -34,11 +35,11 @@ export const PitchDeckGenerator: React.FC<PitchDeckGeneratorProps> = ({ business
             if (data.success) {
                 // Download PPTX
                 const pptxBlob = b64toBlob(data.pptx_base64, 'application/vnd.openxmlformats-officedocument.presentationml.presentation');
-                downloadBlob(pptxBlob, `${businessPlan.name || 'Startup'}_PitchDeck.pptx`);
+                downloadBlob(pptxBlob, `${businessPlan.idea?.name || 'Startup'}_PitchDeck.pptx`);
 
                 // Download PDF
                 const pdfBlob = b64toBlob(data.pdf_base64, 'application/pdf');
-                downloadBlob(pdfBlob, `${businessPlan.name || 'Startup'}_BankLoanFmt.pdf`);
+                downloadBlob(pdfBlob, `${businessPlan.idea?.name || 'Startup'}_LoanSummary.pdf`);
 
                 toast({
                     title: "Download Complete",
