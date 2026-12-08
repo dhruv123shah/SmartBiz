@@ -13,7 +13,7 @@
 
 **Focused on Winnipeg, Manitoba, Canada** — Built for local entrepreneurs, powered by real Canadian business data.
 
-[Live Demo](#) · [Report Bug](https://github.com/dhruv123shah/SmartBiz/issues) · [Request Feature](https://github.com/dhruv123shah/SmartBiz/issues)
+[Report Bug](https://github.com/dhruv123shah/SmartBiz/issues) · [Request Feature](https://github.com/dhruv123shah/SmartBiz/issues)
 
 </div>
 
@@ -34,7 +34,7 @@ Here is what most first-time founders face:
 | **Marketing Strategy** | No budget for an agency, no idea how to write ad copy or reach their target audience |
 | **Business Plan Writing** | Generic templates that don't account for their specific product, budget, or city |
 
-> **The result?** 60% of small businesses in Canada fail within the first 3 years — mostly due to poor planning, lack of resources, and information overload.
+> **The result?** Many new businesses close in their first few years, often because of poor planning, too little money set aside, and too much information to sort through.
 
 **SmartBiz AI exists to change that.**
 
@@ -44,9 +44,9 @@ Here is what most first-time founders face:
 
 SmartBiz AI is a **full-stack, AI-powered business intelligence platform** that acts as your personal co-founder. You tell it your budget, city, and interests — it builds a complete, data-driven, hyper-local business plan in minutes.
 
-It is not a form generator or a chatbot. It is a living, intelligent advisor that combines:
+Under the hood it brings together:
 
-- **Generative AI** (Groq LLaMA 3.1) for business plans, supplier analysis, and ad copy
+- **Generative AI** (the open-source GPT-OSS 20B model, run on Groq) for business plans, supplier analysis, and ad copy
 - **Real company registry data** (CompanyLens + Corporations Canada) for verified Canadian suppliers
 - **Live market intelligence** (Google Trends API) for hyper-local demand signals
 - **Financial forecasting** with dynamic cash flow recalculation
@@ -81,7 +81,7 @@ Once you select an idea and your specific product focus, the AI generates a comp
 - **Growth Roadmap** — 1-3 month foundation, 4-6 month scaling, expansion ideas, mistakes to avoid
 
 ### 4. Verified Canadian Supplier Discovery (Powered by CompanyLens)
-This is where SmartBiz AI is different from every other tool. Supplier recommendations are not AI hallucinations — they are **real, government-verified Canadian companies** pulled directly from the Corporations Canada registry via the CompanyLens API, enriched with AI-estimated pricing, MOQ, and delivery details.
+The AI doesn't make up suppliers. The company names come from the **official Corporations Canada registry** (through the CompanyLens API). The AI then adds *estimates* for pricing, minimum order and delivery, which you should confirm with the supplier.
 
 - Every supplier includes their official **Corporations Canada registration number**
 - Side-by-side comparison of up to 3 suppliers
@@ -92,17 +92,17 @@ This is where SmartBiz AI is different from every other tool. Supplier recommend
 - Log actual expenses in real time
 - AI automatically recalculates your 12-month revenue trajectory based on real data
 - Interactive charts: revenue forecast, profit margin trends, break-even analysis, ROI projections
-- Face authentication guard for sensitive financial sections
+- A camera lock screen before the sensitive cash-flow pages (demo: the face match itself is simulated)
 
 ### 6. AI Ad Campaign Generator
-Stop guessing what to post. Input your target audience and budget — get:
+Tell it who you want to reach and your budget, and you get:
 - Platform-specific ad copy (Instagram, Facebook, LinkedIn)
 - Visual direction and creative concepts
 - Hashtag suggestions and CTAs
 - Projected ROI estimates
 
 ### 7. Compliance & Registration Tracker
-Never miss a required business registration again:
+A checklist of the registrations a new Manitoba business usually needs:
 - **CRA Business Number (BN)** — federal business registration
 - **GST/HST Registration** — required above $30,000 CAD revenue
 - **Manitoba Health Permit** — food & beverage businesses
@@ -110,7 +110,7 @@ Never miss a required business registration again:
 - Auto-fill forms with your business details saved once, reused everywhere
 
 ### 8. Market Trends Intelligence
-Real-time hyper-local market trends powered by Google Trends API:
+Local search-interest trends from Google Trends (through the `pytrends` library). If Google Trends is unavailable, the app shows sample data instead:
 - Demand level, competition, and growth % for key business categories
 - City-specific signals (Winnipeg by default)
 - Insights like: *"Food Truck is the #1 trending category in Winnipeg with +38% growth"*
@@ -134,7 +134,7 @@ A micro-business accounting tool for small traders and entrepreneurs:
 - Built for non-accountants
 
 ### 12. Pitch Deck Generator
-Convert your business plan directly into a professionally formatted investor pitch deck, exportable as a PDF — ready to present to banks, angels, or accelerators.
+Turn your business plan into an investor pitch deck. Download it as a PowerPoint file (.pptx) or as a bank-loan style PDF.
 
 ### 13. Community & Gamification
 - Community feed to connect with other Winnipeg entrepreneurs
@@ -169,7 +169,7 @@ Convert your business plan directly into a professionally formatted investor pit
     ┌────┴──────────────────────────────────────────┐
     │              EXTERNAL AI & DATA               │
     │                                               │
-    │  Groq API (LLaMA 3.1 8B) — Fast free AI      │
+    │  Groq API (GPT-OSS 20B) — Fast free AI       │
     │  CompanyLens API — 1.5M Canadian companies   │
     │  Google Trends API — Live market signals     │
     │  Google Gemini API — Multimodal analysis     │
@@ -190,7 +190,7 @@ Convert your business plan directly into a professionally formatted investor pit
 ### Frontend Stack
 | Technology | Purpose |
 |---|---|
-| React 18 + Vite | UI framework + lightning-fast build tool |
+| React 18 + Vite | UI framework + build tool |
 | TypeScript | End-to-end type safety |
 | Tailwind CSS + shadcn/ui | Design system (Radix UI primitives) |
 | Recharts | Financial data visualisation |
@@ -199,7 +199,7 @@ Convert your business plan directly into a professionally formatted investor pit
 | Leaflet + React-Leaflet | Supplier location maps |
 | Framer Motion | Smooth animations |
 | html2canvas + jsPDF | PDF export (business plans, pitch decks) |
-| react-webcam | Face authentication capture |
+| react-webcam | Camera capture for the cash-flow lock screen |
 | Zod | Schema validation |
 | Supabase JS | Database + auth client |
 
@@ -218,8 +218,8 @@ Convert your business plan directly into a professionally formatted investor pit
 ### AI Models
 | Model | Provider | Used For |
 |---|---|---|
-| LLaMA 3.1 8B Instant | Groq (free, fast) | Business plans, recommendations, supplier analysis |
-| LLaMA 3.1 8B | OpenRouter | Edge functions (fallback) |
+| GPT-OSS 20B (`openai/gpt-oss-20b`) | Groq (free, fast) | Business plans, recommendations, supplier analysis |
+| LLaMA 3.1 8B Instruct | OpenRouter | Supabase Edge Functions |
 | Gemini | Google | Multimodal / image analysis |
 
 ---
@@ -290,7 +290,7 @@ smartbiz-ai/
 - **Python** 3.9+
 - **Git**
 - A [Supabase](https://supabase.com) account (free tier works)
-- A [Groq](https://console.groq.com) account for the free LLaMA API key
+- A [Groq](https://console.groq.com) account for a free API key
 - A [CompanyLens](https://companylens.io) account for Canadian company data
 
 ---
@@ -476,7 +476,7 @@ supabase db push
 - [x] Digital ledger (Kisan Khata ERP)
 - [x] Gamification (points, leaderboard, milestones)
 - [x] Business plan PDF export
-- [x] Face authentication for financial sections
+- [x] Camera lock screen for financial sections (face match simulated)
 
 ---
 
