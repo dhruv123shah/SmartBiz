@@ -1,150 +1,65 @@
 <div align="center">
 
-# SmartBiz AI — Your AI-Powered Business Co-Founder
+# 🏢 SmartBiz AI
 
-### *From Idea to Action Plan in Minutes*
+### An AI co-founder for people starting their first business in Canada
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat&logo=typescript)](https://typescriptlang.org/)
-[![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat&logo=python)](https://python.org/)
-[![Flask](https://img.shields.io/badge/Flask-3.1-000000?style=flat&logo=flask)](https://flask.palletsprojects.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=flat&logo=supabase)](https://supabase.com/)
-[![License](https://img.shields.io/badge/License-MIT-brightgreen)](LICENSE)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask)](https://flask.palletsprojects.com/)
+[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
+[![Groq](https://img.shields.io/badge/Groq-GPT--OSS_20B-F55036?style=flat-square)](https://groq.com/)
+[![License](https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square)](LICENSE)
 
-**Focused on Winnipeg, Manitoba, Canada** — Built for local entrepreneurs, powered by real Canadian business data.
-
-[Report Bug](https://github.com/dhruv123shah/SmartBiz/issues) · [Request Feature](https://github.com/dhruv123shah/SmartBiz/issues)
+Made for Winnipeg, Manitoba, and built to grow across Canada.
 
 </div>
 
 ---
 
-## The Problem We Are Solving
+## Why I built it
 
-Every year, thousands of aspiring entrepreneurs in Canada abandon their business dreams — not because their ideas are bad, but because starting a business is overwhelmingly complex.
+Starting a business is confusing, especially the first time. You have an idea and some savings, but then come the questions: *How much money do I really need? Where do I buy supplies? Which registrations does the government want? How do I find customers?*
 
-Here is what most first-time founders face:
+Most first-time founders either pay for advice they can't afford or guess and hope. Many new businesses close in their first few years because of poor planning or running out of money.
 
-| Challenge | Reality |
-|---|---|
-| **Market Research** | No idea what products are in demand locally, what competitors exist, or whether there is a real market gap |
-| **Financial Planning** | No clue how much capital is actually needed, what expenses to expect, or when they will break even |
-| **Finding Suppliers** | No way to find verified, trusted Canadian suppliers without spending weeks cold-calling |
-| **Regulatory Compliance** | Confused by CRA business numbers, GST/HST registration, provincial licenses, and industry permits |
-| **Marketing Strategy** | No budget for an agency, no idea how to write ad copy or reach their target audience |
-| **Business Plan Writing** | Generic templates that don't account for their specific product, budget, or city |
+**SmartBiz AI** walks you from "I have an idea" to "I have a plan": tell it your budget, city and interests, and it builds a plan around your real situation, in Canadian dollars.
 
-> **The result?** Many new businesses close in their first few years, often because of poor planning, too little money set aside, and too much information to sort through.
+## What you can do
 
-**SmartBiz AI exists to change that.**
+| | Feature | In plain words |
+|---|---|---|
+| 💬 | **AI business advisor** | Chat about your idea, ask follow-up questions and change direction. Your chats are saved. |
+| 💡 | **Business ideas** | Enter your budget, city and interests and get 3–5 ideas with cost, expected revenue, risk and break-even time. |
+| 📝 | **Full business plan** | Materials, production steps, staff, location, pricing, marketing and a growth roadmap for the product you choose. |
+| 🏭 | **Real Canadian suppliers** | Supplier names come from the **official Corporations Canada registry** (through the CompanyLens API), not made up by the AI. Prices and delivery times are AI estimates to confirm with the supplier. |
+| 💰 | **Cash flow forecast** | Log real expenses and see a 12-month forecast, profit margins and break-even charts update. |
+| 📣 | **Ad campaigns** | Ready-to-use ad text for Instagram, Facebook and LinkedIn, with hashtags and ideas for images. |
+| ✅ | **Registration checklist** | The usual steps for a new Manitoba business: CRA Business Number, GST/HST, health permit and provincial licence. |
+| 📈 | **Local trends** | What people in your city are searching for (Google Trends). If Google Trends is unavailable, sample data is shown instead. |
+| 🥊 | **Competitor analysis** | A SWOT (strengths, weaknesses, opportunities, threats) for any competitor and how to stand out. |
+| 📒 | **Digital ledger** | A simple income, expense and inventory tracker for people who aren't accountants. |
+| 🎤 | **Pitch deck** | Turn your plan into an investor deck (.pptx) or a bank-loan style PDF. |
+| 🤝 | **Community** | A local founder feed, mentor booking, and points and milestones to keep you going. |
 
----
+## Good to know (what's real and what isn't)
 
-## What Is SmartBiz AI?
+- Supplier **names** are real registered companies. Their **prices, minimum orders and delivery times are AI estimates.**
+- The camera lock on the cash-flow pages **captures a photo, but the face match is simulated** for now.
+- If no Groq key is set, you can run the backend with `MOCK_AI=True` to see sample answers.
+- The sample data in the database (demo suppliers, listings and exporters) is **fictional** and only there so the app isn't empty.
 
-SmartBiz AI is a **full-stack, AI-powered business intelligence platform** that acts as your personal co-founder. You tell it your budget, city, and interests — it builds a complete, data-driven, hyper-local business plan in minutes.
+## How it works
 
-Under the hood it brings together:
+1. The **React** website (TypeScript, Tailwind, shadcn/ui) is what you see and click.
+2. A **Python Flask** backend handles the heavy work: business plans, supplier search, trends and competitor research.
+3. **Supabase Edge Functions** handle a few quick AI tasks, like suggesting ideas.
+4. The AI text comes from **Groq** (`openai/gpt-oss-20b`) and, for some edge functions, models through **OpenRouter**.
+5. Everything you save (profile, plans, cash flow, ledger, chats) lives in **Supabase** (Postgres), and each user can only see their own data.
 
-- **Generative AI** (the open-source GPT-OSS 20B model, run on Groq) for business plans, supplier analysis, and ad copy
-- **Real company registry data** (CompanyLens + Corporations Canada) for verified Canadian suppliers
-- **Live market intelligence** (Google Trends API) for hyper-local demand signals
-- **Financial forecasting** with dynamic cash flow recalculation
-- **Compliance automation** for legal registration requirements
-- **Community and gamification** for ongoing entrepreneur support
-
-Whether you are a student with $5,000 CAD or a professional with $50,000 CAD, SmartBiz AI meets you where you are and builds a plan around your exact reality.
-
----
-
-## Core Features
-
-### 1. Conversational AI Business Advisor (SmartBiz Agent)
-A multi-turn conversational AI mentor — not a rigid chatbot, but a real dialogue partner. Tell it your idea, get guided through refining it, ask follow-up questions, and pivot on demand. Your entire chat history is saved so you can resume any conversation.
-
-### 2. AI-Generated Business Ideas
-Input your budget, city (Winnipeg-focused), interest area, and experience level. The AI returns 3-5 tailored business ideas with:
-- Investment ranges in CAD
-- Projected monthly revenue
-- Profit margins and risk level
-- Break-even timeline
-- Why this idea is right for your market *right now*
-
-### 3. Comprehensive Business Plan Generation
-Once you select an idea and your specific product focus, the AI generates a complete plan including:
-- **Raw Materials** — exactly what you need to source, where to get it in Winnipeg/Canada, and estimated monthly cost
-- **Production Plan** — step-by-step manufacturing or service delivery workflow
-- **Workforce** — required roles, skill levels, and realistic Canadian wage estimates
-- **Location** — recommended Winnipeg neighbourhood, shop size, estimated rent, setup checklist
-- **Pricing Strategy** — cost components, market price range, suggested retail price, profit margin
-- **Marketing** — 30-day launch plan, online/offline strategies, low-budget ideas
-- **Growth Roadmap** — 1-3 month foundation, 4-6 month scaling, expansion ideas, mistakes to avoid
-
-### 4. Verified Canadian Supplier Discovery (Powered by CompanyLens)
-The AI doesn't make up suppliers. The company names come from the **official Corporations Canada registry** (through the CompanyLens API). The AI then adds *estimates* for pricing, minimum order and delivery, which you should confirm with the supplier.
-
-- Every supplier includes their official **Corporations Canada registration number**
-- Side-by-side comparison of up to 3 suppliers
-- Pros/cons breakdown per supplier
-- Direct link to source data
-
-### 5. Financial Dashboard & Cash Flow Forecasting
-- Log actual expenses in real time
-- AI automatically recalculates your 12-month revenue trajectory based on real data
-- Interactive charts: revenue forecast, profit margin trends, break-even analysis, ROI projections
-- A camera lock screen before the sensitive cash-flow pages (demo: the face match itself is simulated)
-
-### 6. AI Ad Campaign Generator
-Tell it who you want to reach and your budget, and you get:
-- Platform-specific ad copy (Instagram, Facebook, LinkedIn)
-- Visual direction and creative concepts
-- Hashtag suggestions and CTAs
-- Projected ROI estimates
-
-### 7. Compliance & Registration Tracker
-A checklist of the registrations a new Manitoba business usually needs:
-- **CRA Business Number (BN)** — federal business registration
-- **GST/HST Registration** — required above $30,000 CAD revenue
-- **Manitoba Health Permit** — food & beverage businesses
-- **Provincial Business License** — Province of Manitoba
-- Auto-fill forms with your business details saved once, reused everywhere
-
-### 8. Market Trends Intelligence
-Local search-interest trends from Google Trends (through the `pytrends` library). If Google Trends is unavailable, the app shows sample data instead:
-- Demand level, competition, and growth % for key business categories
-- City-specific signals (Winnipeg by default)
-- Insights like: *"Food Truck is the #1 trending category in Winnipeg with +38% growth"*
-
-### 9. Competitor Analysis (SWOT)
-Enter a competitor's name, get a full SWOT breakdown (Strengths, Weaknesses, Opportunities, Threats) with a differentiation strategy tailored to your business.
-
-### 10. Product Intelligence Panel
-Research before you commit:
-- Demand level and trend direction for your product
-- Estimated profit margin range
-- Investment range and risk score
-- Market size in Canadian dollars
-- Best seasonal timing
-
-### 11. Digital Ledger
-A micro-business accounting tool for small traders and entrepreneurs:
-- Track daily income and expenses
-- Manage inventory
-- Monitor cash position in real time
-- Built for non-accountants
-
-### 12. Pitch Deck Generator
-Turn your business plan into an investor pitch deck. Download it as a PowerPoint file (.pptx) or as a bank-loan style PDF.
-
-### 13. Community & Gamification
-- Community feed to connect with other Winnipeg entrepreneurs
-- Mentor booking with calendar scheduling
-- Points and leaderboard system (earn points for creating plans, generating campaigns, reaching milestones)
-- Progress tracker with visual milestone timeline
-
----
-
-## Technology Architecture
+<details>
+<summary><b>Architecture diagram</b></summary>
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -172,7 +87,7 @@ Turn your business plan into an investor pitch deck. Download it as a PowerPoint
     │  Groq API (GPT-OSS 20B) — Fast free AI       │
     │  CompanyLens API — 1.5M Canadian companies   │
     │  Google Trends API — Live market signals     │
-    │  Google Gemini API — Multimodal analysis     │
+    │  Gemini 2.5 Flash (via OpenRouter)           │
     │  OpenRouter — LLM model gateway              │
     │  SerpAPI — Google search intelligence        │
     └──────────────────────────────────────────────┘
@@ -187,7 +102,13 @@ Turn your business plan into an investor pitch deck. Download it as a PowerPoint
 └────────────────────────────────────────────────────┘
 ```
 
-### Frontend Stack
+</details>
+
+<details>
+<summary><b>Full tech stack</b></summary>
+
+#### Frontend
+
 | Technology | Purpose |
 |---|---|
 | React 18 + Vite | UI framework + build tool |
@@ -203,7 +124,8 @@ Turn your business plan into an investor pitch deck. Download it as a PowerPoint
 | Zod | Schema validation |
 | Supabase JS | Database + auth client |
 
-### Backend Stack
+#### Backend
+
 | Technology | Purpose |
 |---|---|
 | Python 3.14 + Flask | REST API server |
@@ -213,77 +135,22 @@ Turn your business plan into an investor pitch deck. Download it as a PowerPoint
 | Supabase Python | Database access |
 | Requests | HTTP calls to external APIs |
 | python-pptx | Pitch deck generation |
-| google-generativeai | Google Gemini integration |
 
-### AI Models
-| Model | Provider | Used For |
+
+#### AI models
+
+| Model | Provider | Used for |
 |---|---|---|
-| GPT-OSS 20B (`openai/gpt-oss-20b`) | Groq (free, fast) | Business plans, recommendations, supplier analysis |
-| LLaMA 3.1 8B Instruct | OpenRouter | Supabase Edge Functions |
-| Gemini | Google | Multimodal / image analysis |
+| GPT-OSS 20B (`openai/gpt-oss-20b`) | Groq | Business plans, recommendations, supplier analysis |
+| LLaMA 3.1 8B Instruct | OpenRouter | Idea, plan, product and supplier edge functions |
+| Gemini 2.5 Flash | OpenRouter | Recommendations edge function |
 
----
+</details>
 
-## Project Structure
+## Run it yourself
 
-```
-smartbiz-ai/
-├── src/                          # React frontend
-│   ├── pages/                    # 24 application pages
-│   │   ├── Index.tsx             # Landing page
-│   │   ├── StartPage.tsx         # User onboarding questionnaire
-│   │   ├── RecommendationsPage.tsx # AI business idea recommendations
-│   │   ├── BusinessPlanPage.tsx  # Full business plan dashboard
-│   │   ├── DashboardPage.tsx     # Main command center (9 tabs)
-│   │   ├── SmartBizAgent.tsx     # Conversational AI advisor
-│   │   ├── MarketplacePage.tsx   # Supplier marketplace
-│   │   ├── CompliancePage.tsx    # Legal registration tracker
-│   │   ├── MarketInsightsPage.tsx # Market trends
-│   │   ├── CompetitorPage.tsx    # SWOT competitor analysis
-│   │   └── LedgerPage.tsx        # Digital ledger / ERP
-│   ├── components/               # Reusable UI components
-│   │   ├── bi/                   # Business Intelligence widgets
-│   │   ├── dashboard/            # Dashboard widgets (cash flow, sales, ads)
-│   │   ├── suppliers/            # Supplier discovery + map
-│   │   ├── charts/               # Financial visualisations
-│   │   ├── compliance/           # Compliance tracker
-│   │   ├── community/            # Feed + mentor booking
-│   │   └── ui/                   # shadcn/ui base components
-│   └── services/                 # Frontend API service layer
-│
-├── backend/                      # Python Flask API
-│   ├── app.py                    # Main Flask app + all core routes
-│   ├── routes/
-│   │   └── bi_routes.py          # /api/bi/* blueprint (9 endpoints)
-│   ├── services/
-│   │   ├── bi_service.py         # Product research, supplier enrichment
-│   │   ├── plan_service.py       # Business plan generation
-│   │   ├── companylens_service.py # Real Canadian company data
-│   │   ├── trends_service.py     # Google Trends integration
-│   │   ├── competitor_service.py # SWOT analysis
-│   │   └── pitch_deck_service.py # Pitch deck PDF generation
-│   ├── data/
-│   │   └── sample_supplier_data.py # Sample Canadian suppliers (fallback)
-│   └── requirements.txt          # Python dependencies
-│
-├── supabase/
-│   ├── functions/                # Deno Edge Functions
-│   │   ├── generate-business-plan/
-│   │   ├── suggest-ideas/
-│   │   ├── get-suppliers/
-│   │   └── generate-recommendations/
-│   └── migrations/               # PostgreSQL schema + seed data
-│
-├── public/                       # Static assets
-├── index.html                    # App entry point
-├── package.json                  # Node.js dependencies
-├── vite.config.ts                # Vite configuration
-└── tailwind.config.ts            # Tailwind CSS configuration
-```
-
----
-
-## Local Setup Guide
+<details>
+<summary><b>Step-by-step setup</b></summary>
 
 ### Prerequisites
 - **Node.js** v18+ and npm
@@ -405,9 +272,70 @@ supabase functions deploy generate-recommendations
 supabase db push
 ```
 
----
+</details>
 
-## API Endpoints Reference
+<details>
+<summary><b>Project structure</b></summary>
+
+```
+smartbiz-ai/
+├── src/                          # React frontend
+│   ├── pages/                    # 24 application pages
+│   │   ├── Index.tsx             # Landing page
+│   │   ├── StartPage.tsx         # User onboarding questionnaire
+│   │   ├── RecommendationsPage.tsx # AI business idea recommendations
+│   │   ├── BusinessPlanPage.tsx  # Full business plan dashboard
+│   │   ├── DashboardPage.tsx     # Main command center (9 tabs)
+│   │   ├── SmartBizAgent.tsx     # Conversational AI advisor
+│   │   ├── MarketplacePage.tsx   # Supplier marketplace
+│   │   ├── CompliancePage.tsx    # Legal registration tracker
+│   │   ├── MarketInsightsPage.tsx # Market trends
+│   │   ├── CompetitorPage.tsx    # SWOT competitor analysis
+│   │   └── LedgerPage.tsx        # Digital ledger / ERP
+│   ├── components/               # Reusable UI components
+│   │   ├── bi/                   # Business Intelligence widgets
+│   │   ├── dashboard/            # Dashboard widgets (cash flow, sales, ads)
+│   │   ├── suppliers/            # Supplier discovery + map
+│   │   ├── charts/               # Financial visualisations
+│   │   ├── compliance/           # Compliance tracker
+│   │   ├── community/            # Feed + mentor booking
+│   │   └── ui/                   # shadcn/ui base components
+│   └── services/                 # Frontend API service layer
+│
+├── backend/                      # Python Flask API
+│   ├── app.py                    # Main Flask app + all core routes
+│   ├── routes/
+│   │   └── bi_routes.py          # /api/bi/* blueprint (9 endpoints)
+│   ├── services/
+│   │   ├── bi_service.py         # Product research, supplier enrichment
+│   │   ├── plan_service.py       # Business plan generation
+│   │   ├── companylens_service.py # Real Canadian company data
+│   │   ├── trends_service.py     # Google Trends integration
+│   │   ├── competitor_service.py # SWOT analysis
+│   │   └── pitch_deck_service.py # Pitch deck PDF generation
+│   ├── data/
+│   │   └── sample_supplier_data.py # Sample Canadian suppliers (fallback)
+│   └── requirements.txt          # Python dependencies
+│
+├── supabase/
+│   ├── functions/                # Deno Edge Functions
+│   │   ├── generate-business-plan/
+│   │   ├── suggest-ideas/
+│   │   ├── get-suppliers/
+│   │   └── generate-recommendations/
+│   └── migrations/               # PostgreSQL schema + seed data
+│
+├── public/                       # Static assets
+├── index.html                    # App entry point
+├── package.json                  # Node.js dependencies
+├── vite.config.ts                # Vite configuration
+└── tailwind.config.ts            # Tailwind CSS configuration
+```
+
+</details>
+
+<details>
+<summary><b>API endpoints</b></summary>
 
 ### Flask Backend (`http://127.0.0.1:5000`)
 
@@ -434,9 +362,10 @@ supabase db push
 | `/api/bi/company-search` | POST | Search verified Canadian companies (CompanyLens) |
 | `/api/bi/exporters` | POST | Find Canadian exporters for a product |
 
----
+</details>
 
-## Database Schema Overview
+<details>
+<summary><b>Database tables</b></summary>
 
 | Table | Purpose |
 |---|---|
@@ -454,111 +383,41 @@ supabase db push
 | `community_posts` | Community feed entries |
 | `mentor_bookings` | Mentor session reservations |
 
----
+</details>
 
-## Current Features vs. Roadmap
+<details>
+<summary><b>Moving an existing database from the old sample data</b></summary>
 
-### What Works Today
+If your Supabase database was set up with an older version of this project, run `supabase/migrations/RESEED_CANADA.sql` once in the Supabase SQL Editor. It swaps the old sample rows for the Canadian ones and leaves your own data alone.
 
-- [x] AI business idea recommendations (budget + city + interest)
-- [x] Full product-specific business plan generation
-- [x] Verified Canadian supplier discovery (CompanyLens + AI enrichment)
-- [x] Real-time market trends (Google Trends, Winnipeg-focused)
-- [x] Financial dashboard with 12-month cash flow forecasting
-- [x] AI ad campaign generator (Instagram, Facebook, LinkedIn)
-- [x] Compliance tracker (CRA BN, GST/HST, Manitoba Health, Provincial License)
-- [x] Conversational AI advisor (SmartBiz Agent)
-- [x] Competitor SWOT analysis
-- [x] Product intelligence panel (demand, margins, competition)
-- [x] Side-by-side supplier comparison
-- [x] Pitch deck PDF generation
-- [x] Community feed and mentor booking
-- [x] Digital ledger
-- [x] Gamification (points, leaderboard, milestones)
-- [x] Business plan PDF export
-- [x] Camera lock screen for financial sections (face match simulated)
+</details>
 
----
+## What's next
 
-## Future Plans & Roadmap
-
-### Phase 1 — Enhanced Data Intelligence (Next 3 Months)
-- [ ] **Live pricing integration** — connect to real Canadian wholesale price feeds so cost estimates are live, not AI-estimated
-- [ ] **Manitoba government grant finder** — scrape and match BDC, ISED, and Province of Manitoba grants to user's business profile automatically
-- [ ] **Real-time competitor monitoring** — track competitor websites, review changes, and alert users of market shifts
-- [ ] **Bank/lender matching** — based on business plan data, match users to suitable Canadian lenders (BDC, credit unions, Manitoba banks)
-
-### Phase 2 — Platform Expansion (3–6 Months)
-- [ ] **Mobile app** (React Native) — full feature parity on iOS and Android
-- [ ] **Multi-city support** — expand beyond Winnipeg to Brandon, Saskatoon, Regina, and all Prairie cities with localised data
-- [ ] **Real supplier order placement** — allow users to contact or place sample orders directly through the platform (B2B marketplace)
-- [ ] **Accountant integration** — export financial data to QuickBooks or Wave in one click
-- [ ] **CRA tax filing assistant** — guided Canadian tax preparation for small business owners
-
-### Phase 3 — Community & Scale (6–12 Months)
-- [ ] **Mentor marketplace** — paid mentorship sessions with verified Canadian entrepreneurs and business advisors
-- [ ] **Investor matchmaking** — connect validated business plans with angel investors and VC firms active in Manitoba
-- [ ] **Business plan versioning** — track how your plan evolves over time with A/B scenario comparison
-- [ ] **AI-powered market entry analysis** — for newcomers to Canada who want to start a business in Winnipeg
-- [ ] **Partnership with Economic Development Winnipeg** — official data integration for verified local business statistics
-
-### Phase 4 — Intelligence Layer (12+ Months)
-- [ ] **Predictive failure detection** — AI flags early warning signs in your cash flow before they become crises
-- [ ] **Supply chain risk monitoring** — alerts when key suppliers face disruptions (weather, regulatory, etc.)
-- [ ] **Cohort benchmarking** — compare your business KPIs against similar businesses in Winnipeg anonymously
-- [ ] **Automated government reporting** — pre-fill annual provincial business filings
-
----
+- 🌐 **Put it online** with a live demo
+- 🏦 **Grant finder**: match each business with BDC, federal and Manitoba programs
+- 📍 **More cities**: Brandon, Saskatoon, Regina and the rest of the Prairies
+- 💵 **Live prices** from Canadian wholesalers instead of AI estimates
+- 📱 **Mobile app** with React Native
+- 🔐 **Real face matching** for the cash-flow lock
 
 ## Why Winnipeg?
 
-Winnipeg is a city of 800,000+ people with a **thriving entrepreneurial ecosystem** that is often underserved by tech tools built for Toronto or Vancouver:
+Winnipeg has a large, diverse community of newcomers and small business owners, real government support (BDC, Economic Development Winnipeg, Manitoba programs), and lower costs than Toronto or Vancouver, which makes food, retail and service businesses more doable. Most business tools are built with the biggest cities in mind, so SmartBiz starts here.
 
-- **Diverse immigrant population** — large Filipino, South Asian, and African communities with strong entrepreneurial drive but limited access to business planning resources
-- **Growing tech sector** — Peg City Cat Café, Skip the Dishes, Neo Financial all started here
-- **Lower cost of living** — makes physical retail and food businesses more viable than in Vancouver or Toronto
-- **Strong government support** — BDC, Manitoba Chambers of Commerce, Economic Development Winnipeg all provide grants and resources that are currently hard to navigate
-- **Underserved market** — no AI-powered business planning tool exists specifically for Winnipeg entrepreneurs
+## Security
 
-SmartBiz AI is built *for* Winnipeg first, then scaling across the Prairies and all of Canada.
-
----
-
-## Contributing
-
-Contributions are welcome. To contribute:
-
-1. Fork this repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m "Add your feature"`
-4. Push to the branch: `git push origin feature/your-feature`
-5. Open a Pull Request
-
-Please ensure your code follows the existing TypeScript and Python style conventions.
-
----
-
-## Security Notes
-
-- **Never commit your `.env` file** — it is listed in `.gitignore`
-- The `.env` file should contain all API keys (Supabase, Groq, CompanyLens, etc.)
-- The `backend/venv/` directory is excluded from version control
-- All Supabase tables use Row Level Security (RLS) — users can only access their own data
-
----
+- Never commit your `.env` file. It's listed in `.gitignore`.
+- All Supabase tables use Row Level Security, so users can only read and change their own data.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). Build freely; credit appreciated.
+[MIT](LICENSE)
 
 ---
 
 <div align="center">
 
-Built with purpose for Winnipeg entrepreneurs.
-
-**Dhruv Shah** — [GitHub](https://github.com/dhruv123shah)
-
-*"The best time to start a business was yesterday. The second best time is right now — with the right tools."*
+Built by **Dhruv Shah** · [GitHub](https://github.com/dhruv123shah) · [LinkedIn](https://www.linkedin.com/in/dhruv-shah-10ad/)
 
 </div>

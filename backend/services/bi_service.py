@@ -49,7 +49,7 @@ def _get_ai_client() -> OpenAI:
 MODEL = MODEL_NAME
 
 def _call_ai(prompt: str, context: str = "") -> dict:
-    """Call AI via Groq (OpenAI-compatible, free llama models)."""
+    """Call AI via Groq (OpenAI-compatible API)."""
     try:
         client = _get_ai_client()
         messages = []
