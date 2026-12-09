@@ -42,8 +42,9 @@ backend_output.log
 # Test files
 api_dump.txt
 api_response.json
-test_*.py
-test_*.json
+# Scratch scripts in the project root (real tests live in backend/tests/)
+/test_*.py
+/test_*.json
 verify_split.txt
 
 # VS Code extensions
