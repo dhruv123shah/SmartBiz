@@ -15,6 +15,10 @@
 
 Made for Winnipeg, Manitoba, and built to grow across Canada.
 
+**[🚀 Try the live app](https://dhruv-smartbiz.vercel.app)**
+
+<sub>Runs on free hosting. The first AI answer after a quiet period can take about a minute while the server wakes up.</sub>
+
 </div>
 
 ---
