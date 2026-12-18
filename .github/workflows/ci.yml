@@ -34,4 +34,6 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements*.txt
       - run: pip install -r requirements-dev.txt
+      - name: Lint (catches undefined names, unused code and syntax errors)
+        run: ruff check --select F,E9 .
       - run: pytest -q

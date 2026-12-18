@@ -155,8 +155,8 @@ def _generate_fallback_products(business_name: str) -> dict:
             (f"{business_name} Basic Package", 500),
             (f"{business_name} Premium Package", 1200),
             (f"{business_name} Standard Service", 800),
-            (f"Custom Order", 1500),
-            (f"Monthly Plan", 2000),
+            ("Custom Order", 1500),
+            ("Monthly Plan", 2000),
         ]
 
     products = [
