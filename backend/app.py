@@ -97,7 +97,7 @@ except Exception as _bi_err:
 MOCK_AI = os.getenv("MOCK_AI", "False").lower() == "true"
 logger.info("Mock AI mode: %s", MOCK_AI)
 
-# Groq Configuration (replaces OpenRouter — fast, free, OpenAI-compatible)
+# Groq configuration (fast, free tier, OpenAI-compatible API)
 groq_api_key = os.getenv("GROQ_API_KEY")
 client = OpenAI(
   base_url="https://api.groq.com/openai/v1",
@@ -558,13 +558,12 @@ def get_gov_listings():
         logger.error(f"Error fetching supplier listings: {e}")
         return jsonify([])
 
-# ===== RECOMMENDATIONS ENDPOINT (Workaround for Supabase Edge Function) =====
+# ===== RECOMMENDATIONS ENDPOINT =====
 @app.route("/api/recommendations", methods=["POST"])
 @rate_limit("10 per minute")  # type: ignore[operator]
 def generate_recommendations():
     """
     Generate business recommendations based on user profile.
-    This is a temporary workaround while Supabase Edge Functions are being deployed.
     """
     try:
         data = request.json or {}
@@ -637,7 +636,7 @@ IMPORTANT:
 - Adjust complexity based on experience level ({experience})
 - Return ONLY valid JSON, no additional text"""
 
-    # Call OpenRouter AI
+    # Ask the AI (Groq)
     chat_completion = client.chat.completions.create(
         messages=[
             {"role": "system", "content": system_prompt},

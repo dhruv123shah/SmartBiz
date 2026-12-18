@@ -167,7 +167,7 @@ const BusinessPlanPage = () => {
     setError(null);
 
     try {
-      // TEMPORARY: Using backend endpoint instead of Supabase Edge Function due to 401 API Gateway Error
+      // Generate the plan on the Flask backend
       const res = await fetch(`${API_URL}/api/bi/generate-business-plan`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

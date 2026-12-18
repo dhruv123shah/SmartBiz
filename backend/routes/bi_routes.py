@@ -118,7 +118,7 @@ def recipe_breakdown():
 
 @bi_bp.route("/product-list", methods=["POST", "OPTIONS"])
 def product_list():
-    """Return business-specific products — replaces broken Supabase edge function."""
+    """Return business-specific products."""
     if request.method == "OPTIONS":
         return jsonify({}), 200
     try:
@@ -129,7 +129,7 @@ def product_list():
             return jsonify({"success": False, "error": "businessName is required"}), 400
 
         result = get_business_products(business_name)
-        # Return in the same format the frontend expects from the old edge function
+        # Return in the format the frontend expects
         return jsonify({"success": True, "products": result.get("products", []), "data": result})
 
     except Exception as e:
@@ -139,7 +139,7 @@ def product_list():
 
 @bi_bp.route("/generate-business-plan", methods=["POST", "OPTIONS"])
 def complete_business_plan():
-    """Generate a full business plan using the local backend to bypass Edge Function API Key issues."""
+    """Generate a full business plan."""
     if request.method == "OPTIONS":
         return jsonify({}), 200
         

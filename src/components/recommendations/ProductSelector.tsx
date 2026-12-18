@@ -53,7 +53,7 @@ export const ProductSelector = ({
     setIsFallback(false);
 
     try {
-      // Call Flask backend — bypasses broken Supabase edge function (401/CORS issues)
+      // Ask the Flask backend for product ideas
       const res = await fetch(`${FLASK_BASE}/product-list`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

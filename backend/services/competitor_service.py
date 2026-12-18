@@ -7,8 +7,8 @@ from services.ai_model import MODEL_NAME, use_low_reasoning
 
 logger = logging.getLogger(__name__)
 
-# Initialize OpenAI client using Groq (matching existing app.py setup)
-api_key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("GROQ_API_KEY")
+# OpenAI-compatible client pointed at Groq (same setup as app.py)
+api_key = os.environ.get("GROQ_API_KEY")
 client = use_low_reasoning(OpenAI(
     base_url="https://api.groq.com/openai/v1",
     api_key=api_key

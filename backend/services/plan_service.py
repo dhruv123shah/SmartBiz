@@ -4,7 +4,7 @@ from .bi_service import _call_ai
 logger = logging.getLogger(__name__)
 
 def generate_business_plan(user_profile: dict, business: dict, product: dict = None) -> dict:
-    """Generate a complete business plan using the AI service. Replaces the broken Edge Function."""
+    """Generate a complete business plan using the AI service."""
     
     system_prompt = '''You are an expert business advisor specializing in small-scale businesses and startups in Winnipeg, Manitoba, Canada.
 You create detailed, practical business plans for beginners with limited budgets.

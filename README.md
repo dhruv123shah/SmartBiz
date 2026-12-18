@@ -60,47 +60,41 @@ Most first-time founders either pay for advice they can't afford or guess and ho
 ## How it works
 
 1. The **React** website (TypeScript, Tailwind, shadcn/ui) is what you see and click.
-2. A **Python Flask** backend handles the heavy work: business plans, supplier search, trends and competitor research.
-3. **Supabase Edge Functions** handle a few quick AI tasks, like suggesting ideas.
-4. The AI text comes from **Groq** (`openai/gpt-oss-20b`) and, for some edge functions, models through **OpenRouter**.
-5. Everything you save (profile, plans, cash flow, ledger, chats) lives in **Supabase** (Postgres), and each user can only see their own data.
+2. A **Python Flask** backend handles the AI work: business plans, idea recommendations, supplier search, trends, competitor research and pitch decks.
+3. The AI text comes from **Groq** (`openai/gpt-oss-20b`).
+4. Everything you save (profile, plans, cash flow, ledger, chats) lives in **Supabase** (Postgres), and each user can only see their own data.
 
 <details>
 <summary><b>Architecture diagram</b></summary>
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    FRONTEND (React + Vite)                   │
+│           FRONTEND (React + Vite, hosted on Vercel)          │
 │  TypeScript · Tailwind CSS · shadcn/ui · Recharts · Leaflet │
 │  React Query · Framer Motion · jsPDF · react-webcam         │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ HTTP / REST
-         ┌─────────────────┴──────────────────┐
-         │                                    │
-┌────────▼───────────┐            ┌───────────▼──────────────┐
-│  Python Flask API  │            │  Supabase Edge Functions  │
-│  (localhost:5000)  │            │  (Deno Runtime)           │
-│                    │            │                           │
-│  ├─ BI Service     │            │  ├─ generate-business-plan│
-│  ├─ Plan Service   │            │  ├─ suggest-ideas         │
-│  ├─ Trends Service │            │  ├─ get-suppliers         │
-│  ├─ CompanyLens    │            │  └─ generate-recommendations│
-│  └─ Competitor Svc │            └───────────────────────────┘
-└────────┬───────────┘
-         │
-    ┌────┴──────────────────────────────────────────┐
-    │              EXTERNAL AI & DATA               │
-    │                                               │
-    │  Groq API (GPT-OSS 20B) — Fast free AI       │
-    │  CompanyLens API — 1.5M Canadian companies   │
-    │  Google Trends API — Live market signals     │
-    │  Gemini 2.5 Flash (via OpenRouter)           │
-    │  OpenRouter — LLM model gateway              │
-    │  SerpAPI — Google search intelligence        │
-    └──────────────────────────────────────────────┘
-         │
-┌────────▼──────────────────────────────────────────┐
-│              Supabase (PostgreSQL)                 │
+└───────────────┬─────────────────────────────┬───────────────┘
+                │ REST (JSON)                 │ Auth + data
+┌───────────────▼───────────────┐             │
+│  Python Flask API (Render)    │             │
+│                               │             │
+│  ├─ Chat advisor + plans      │             │
+│  ├─ BI Service                │             │
+│  ├─ Trends Service            │             │
+│  ├─ CompanyLens Service       │             │
+│  ├─ Competitor Service        │             │
+│  └─ Pitch deck + loan PDF     │             │
+└───────┬───────────────────────┘             │
+        │                                     │
+┌───────▼──────────────────────────────┐      │
+│         EXTERNAL AI & DATA           │      │
+│  Groq API (GPT-OSS 20B)              │      │
+│  CompanyLens: Canadian company data  │      │
+│  Google Trends: market signals       │      │
+│  SerpAPI: web search (optional)      │      │
+└──────────────────────────────────────┘      │
+                                              │
+┌─────────────────────────────────────────────▼─────┐
+│              Supabase (PostgreSQL + Auth)          │
 │                                                    │
 │  profiles · business_ideas · saved_business_plans │
 │  cash_flow · suppliers · raw_materials · products  │
@@ -135,22 +129,21 @@ Most first-time founders either pay for advice they can't afford or guess and ho
 
 | Technology | Purpose |
 |---|---|
-| Python 3.14 + Flask | REST API server |
+| Python 3.12 + Flask | REST API server |
+| gunicorn | Production web server |
 | Flask-CORS | Cross-origin request handling |
 | Flask-Limiter | Rate limiting per endpoint |
 | OpenAI SDK | Groq LLM client (OpenAI-compatible) |
 | Supabase Python | Database access |
 | Requests | HTTP calls to external APIs |
-| python-pptx | Pitch deck generation |
+| python-pptx + ReportLab | Pitch deck and loan summary files |
 
 
 #### AI models
 
 | Model | Provider | Used for |
 |---|---|---|
-| GPT-OSS 20B (`openai/gpt-oss-20b`) | Groq | Business plans, recommendations, supplier analysis |
-| LLaMA 3.1 8B Instruct | OpenRouter | Idea, plan, product and supplier edge functions |
-| Gemini 2.5 Flash | OpenRouter | Recommendations edge function |
+| GPT-OSS 20B (`openai/gpt-oss-20b`) | Groq | Chat advisor, business plans, recommendations, supplier analysis |
 
 </details>
 
@@ -267,24 +260,11 @@ The tests run in mock mode, so they need no API keys or database. The same check
 
 The free Render plan sleeps after 15 minutes without visitors, so the first AI request after a break can take about a minute.
 
-### Step 6 — (Optional) Deploy Supabase Edge Functions
-
-If you are setting up a fresh Supabase project:
+### Step 6 — Set up the database (fresh Supabase project only)
 
 ```bash
-# Install Supabase CLI
 npm install -g supabase
-
-# Link your project
 supabase link --project-ref your_project_ref
-
-# Deploy edge functions
-supabase functions deploy generate-business-plan
-supabase functions deploy suggest-ideas
-supabase functions deploy get-suppliers
-supabase functions deploy generate-recommendations
-
-# Run database migrations
 supabase db push
 ```
 
@@ -334,11 +314,6 @@ smartbiz-ai/
 │   └── requirements.txt          # Python dependencies
 │
 ├── supabase/
-│   ├── functions/                # Deno Edge Functions
-│   │   ├── generate-business-plan/
-│   │   ├── suggest-ideas/
-│   │   ├── get-suppliers/
-│   │   └── generate-recommendations/
 │   └── migrations/               # PostgreSQL schema + seed data
 │
 ├── public/                       # Static assets

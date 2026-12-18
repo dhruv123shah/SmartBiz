@@ -66,7 +66,7 @@ _These are the detailed instructions for the individual "workers" within the sys
 
 ### 2. Business Plan Generator
 
-**Logic Location:** `supabase/functions/generate-business-plan`
+**Logic Location:** `backend/services/plan_service.py` (`/api/bi/generate-business-plan`)
 **System Prompt:**
 
 > "You are an expert business advisor specializing in small-scale businesses... Create detailed, practical business plans for beginners... Include sections for: rawMaterials, workforce, location, pricing, marketing, growth. All costs in CAD."
@@ -94,10 +94,10 @@ _These are the detailed instructions for the individual "workers" within the sys
 
 ### 6. Supplier & Sourcing Engine
 
-**Logic Location:** `supabase/functions/get-suppliers`
+**Logic Location:** `backend/services/bi_service.py` and `backend/services/companylens_service.py` (`/api/bi/enriched-suppliers`)
 **System Prompt:**
 
-> "You are a business data API... Return a JSON array of 5 realistic suppliers for [Material] in [City]... Include: Name, Location, Price Range, Delivery Time, Verdict (Pros/Cons)."
+> Supplier **names** come from real Canadian company records (CompanyLens). The AI only adds estimates for price, minimum order and delivery time, and the app labels these as estimates.
 
 ---
 
@@ -107,7 +107,7 @@ _These are the detailed instructions for the individual "workers" within the sys
 
 1.  **User (Entrepreneur)** - The person starting the business.
 2.  **SmartBiz System** - The main application.
-3.  **External AI (LLM)** - The intelligence provider (OpenRouter).
+3.  **External AI (LLM)** - The intelligence provider (Groq, GPT-OSS 20B).
 4.  **Govt Database** - The source of truth for compliance/suppliers.
 
 **Main Use Cases:**

@@ -36,13 +36,13 @@ try:
     
     print("\n⚠️  IMPORTANT: Supabase Python client cannot run raw SQL migrations.")
     print("\n📝 Please follow these steps:")
-    print("1. Go to your Supabase Dashboard: https://supabase.com/dashboard/project/omtgpcjbhefrrebkucko")
+    print("1. Open your project in the Supabase Dashboard: https://supabase.com/dashboard")
     print("2. Click on 'SQL Editor' in the left sidebar")
     print("3. Click 'New Query'")
     print("4. Copy the content from: supabase/migrations/20260213012000_add_suppliers_table.sql")
     print("5. Paste it into the SQL Editor")
     print("6. Click 'Run' button")
-    print("\n✅ After running the migration, your suppliers table will be created with 20 dummy suppliers!")
+    print("\n✅ After running the migration, the suppliers table is created with fictional sample suppliers.")
     
     # Alternative: Insert data directly using Python (if table already exists)
     print("\n\n🔄 Alternatively, I can insert the data directly if you run the table creation SQL first...")
