@@ -252,10 +252,8 @@ const SmartBizAgent = () => {
       }
     } catch (error) {
       console.error("Error calling AI agent:", error);
-      const errorMessage =
-        error instanceof Error ? error.message : "Connection failed";
       toast.error(
-        `AI Agent Error: ${errorMessage}. Please check if the backend is running and the API key is valid.`,
+        "Couldn't reach the AI server. It may still be starting up. Please wait a moment and send your message again.",
       );
     } finally {
       setIsLoading(false);
