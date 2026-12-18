@@ -10,11 +10,16 @@ export async function generateBusinessPlanPDF(
   const contentWidth = pageWidth - margin * 2;
   let y = 20;
 
+  // The AI sometimes leaves a field out. jsPDF throws on undefined text,
+  // so every value goes through this first.
+  const asText = (value: unknown, fallback = "Not provided") =>
+    value === undefined || value === null || value === "" ? fallback : String(value);
+
   const addTitle = (text: string, size = 16) => {
     doc.setFontSize(size);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(20, 100, 100);
-    doc.text(text, margin, y);
+    doc.text(asText(text, ""), margin, y);
     y += size * 0.5 + 4;
   };
 
@@ -22,7 +27,7 @@ export async function generateBusinessPlanPDF(
     doc.setFontSize(12);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(60, 60, 60);
-    doc.text(text, margin, y);
+    doc.text(asText(text, ""), margin, y);
     y += 8;
   };
 
@@ -30,7 +35,7 @@ export async function generateBusinessPlanPDF(
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(80, 80, 80);
-    const lines = doc.splitTextToSize(text, contentWidth - indent);
+    const lines = doc.splitTextToSize(asText(text, ""), contentWidth - indent);
     doc.text(lines, margin + indent, y);
     y += lines.length * 5 + 2;
   };
@@ -39,7 +44,7 @@ export async function generateBusinessPlanPDF(
     addText(`• ${text}`, 5);
   };
 
-  const addKeyValue = (key: string, value: string) => {
+  const addKeyValue = (key: string, value: string | number | undefined) => {
     doc.setFontSize(10);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(60, 60, 60);
@@ -47,8 +52,10 @@ export async function generateBusinessPlanPDF(
     const keyWidth = doc.getTextWidth(`${key}: `);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(80, 80, 80);
-    doc.text(value, margin + keyWidth, y);
-    y += 6;
+    // Long values wrap onto the next lines instead of running off the page.
+    const lines = doc.splitTextToSize(asText(value), contentWidth - keyWidth);
+    doc.text(lines, margin + keyWidth, y);
+    y += Math.max(lines.length, 1) * 5 + 1;
   };
 
   const checkPageBreak = (neededSpace = 40) => {
@@ -70,17 +77,17 @@ export async function generateBusinessPlanPDF(
   y += 5;
 
   // Business Overview
-  addTitle(plan.idea.name, 16);
-  addText(plan.idea.description);
+  addTitle(asText(plan.idea?.name, "Business Idea"), 16);
+  addText(asText(plan.idea?.description, ""));
   y += 5;
 
   // Key Metrics
   addSubtitle("Key Metrics");
-  addKeyValue("Investment Range", plan.idea.investmentRange);
-  addKeyValue("Expected Revenue", plan.idea.expectedRevenue);
-  addKeyValue("Profit Margin", plan.idea.profitMargin);
-  addKeyValue("Risk Level", plan.idea.riskLevel);
-  addKeyValue("Break-even Time", plan.idea.breakEvenTime);
+  addKeyValue("Investment Range", plan.idea?.investmentRange);
+  addKeyValue("Expected Revenue", plan.idea?.expectedRevenue);
+  addKeyValue("Profit Margin", plan.idea?.profitMargin);
+  addKeyValue("Risk Level", plan.idea?.riskLevel);
+  addKeyValue("Break-even Time", plan.idea?.breakEvenTime);
 
   addSectionDivider();
   checkPageBreak();
@@ -92,7 +99,7 @@ export async function generateBusinessPlanPDF(
     addSubtitle(material.name);
     addKeyValue("Source", material.sourceType);
     addKeyValue("Estimated Cost", material.estimatedCost);
-    addText(`Tip: ${material.tips}`);
+    if (material.tips) addText(`Tip: ${material.tips}`);
     y += 3;
   });
 
@@ -105,7 +112,7 @@ export async function generateBusinessPlanPDF(
     checkPageBreak(20);
     addKeyValue("Role", worker.role);
     addKeyValue("Skill Level", worker.skillLevel);
-    addKeyValue("Count", worker.count.toString());
+    addKeyValue("Count", asText(worker.count));
     addKeyValue("Salary", worker.estimatedSalary);
     y += 3;
   });
@@ -234,6 +241,7 @@ export async function generateBusinessPlanPDF(
   }
 
   // Save the PDF
-  const fileName = `${plan.idea.name.replace(/\s+/g, "_")}_Business_Plan.pdf`;
+  const safeName = asText(plan.idea?.name, "SmartBiz").replace(/[^A-Za-z0-9]+/g, "_");
+  const fileName = `${safeName}_Business_Plan.pdf`;
   doc.save(fileName);
 }
