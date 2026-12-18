@@ -1,4 +1,3 @@
-import json
 import logging
 from .bi_service import _call_ai
 

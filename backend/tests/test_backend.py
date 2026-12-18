@@ -89,3 +89,19 @@ def test_pitch_deck_and_loan_pdf_are_valid_files():
     pdf = create_bank_loan_pdf(SAMPLE_PLAN)
     assert pptx[:2] == b"PK"  # .pptx files are zip archives
     assert pdf[:4] == b"%PDF"
+
+
+@pytest.mark.parametrize("as_text", [False, True])
+def test_agent_keeps_conversation_state(client, as_text):
+    """The chat must move to the next step whether state arrives as an object or as JSON text."""
+    import json
+
+    state = {"step_index": 1, "answers": {"ASK_IDEA": "a bakery"}}
+    res = client.post(
+        "/api/smartbiz-agent",
+        json={"message": "$20,000", "state": json.dumps(state) if as_text else state},
+    )
+    assert res.status_code == 200
+    out = res.get_json()["state"]
+    assert out["step_index"] == 2
+    assert out["answers"]["ASK_IDEA"] == "a bakery"

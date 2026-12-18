@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import React, { Suspense } from "react";
+import { isSupabaseConfigured } from "@/integrations/supabase/client";
 const Index = React.lazy(() => import("./pages/Index"));
 const StartPage = React.lazy(() => import("./pages/StartPage"));
 const RecommendationsPage = React.lazy(() => import("./pages/RecommendationsPage"));
@@ -25,7 +26,6 @@ const CommunityPage = React.lazy(() => import("./pages/CommunityPage"));
 const CompetitorPage = React.lazy(() => import("./pages/CompetitorPage"));
 const PrivacyPolicyPage = React.lazy(() => import("./pages/PrivacyPolicyPage"));
 const AboutPage = React.lazy(() => import("./pages/AboutPage"));
-const CareersPage = React.lazy(() => import("./pages/CareersPage"));
 const ContactPage = React.lazy(() => import("./pages/ContactPage"));
 const SocialMediaDashboard = React.lazy(() => import("./pages/SocialMediaDashboard"));
 const NotFound = React.lazy(() => import("./pages/NotFound"));
@@ -44,6 +44,11 @@ const queryClient = new QueryClient({
 const App = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      {!isSupabaseConfigured && (
+        <div className="fixed bottom-0 inset-x-0 z-[100] bg-amber-500 text-black text-sm text-center py-2 px-4">
+          Supabase keys are missing, so sign-in and saving are turned off. Add them to <code>.env</code> (see <code>.env.example</code>).
+        </div>
+      )}
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <TooltipProvider>
@@ -84,7 +89,6 @@ const App = () => {
                   <Route path="/competitor" element={<CompetitorPage />} />
                   <Route path="/privacy" element={<PrivacyPolicyPage />} />
                   <Route path="/about" element={<AboutPage />} />
-                  <Route path="/careers" element={<CareersPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/social" element={<SocialMediaDashboard />} />
                   <Route path="*" element={<NotFound />} />

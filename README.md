@@ -49,6 +49,8 @@ Most first-time founders either pay for advice they can't afford or guess and ho
 - Supplier **names** are real registered companies. Their **prices, minimum orders and delivery times are AI estimates.**
 - The camera lock on the cash-flow pages **captures a photo, but the face match is simulated** for now.
 - If no Groq key is set, you can run the backend with `MOCK_AI=True` to see sample answers.
+- If the Supabase keys are missing, the website still opens and shows a yellow notice; only sign-in and saving are turned off.
+- The contact form has no mail server behind it, so it opens your email app with the message filled in.
 - The sample data in the database (demo suppliers, listings and exporters) is **fictional** and only there so the app isn't empty.
 
 ## How it works

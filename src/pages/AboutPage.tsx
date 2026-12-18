@@ -67,7 +67,7 @@ export default function AboutPage() {
               Founded in 2026, SmartBiz was built out of the frustration of seeing brilliant ideas fail due to a lack of strategic planning and execution. We realized that while anyone can have a great idea, creating a viable business plan, generating marketing collateral, and understanding legal compliance require specialized knowledge that is often too expensive for early-stage founders.
             </p>
             <p className="text-lg text-muted-foreground">
-              By harnessing the power of the latest Large Language Models, we've built a unified workspace that acts as a Chief Operating Officer for solo founders. Today, SmartBiz helps thousands of businesses go from zero to one.
+              By harnessing the power of the latest Large Language Models, we've built a unified workspace that acts as a Chief Operating Officer for solo founders. SmartBiz is a personal project by Dhruv Shah, built to help first-time founders go from idea to a working plan.
             </p>
           </div>
         </section>

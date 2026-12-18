@@ -61,8 +61,8 @@ export function HeroSection() {
     },
     {
       icon: Clock,
-      label: "24/7 Support",
-      value: "Always Here",
+      label: "AI Advisor",
+      value: "Ask Anytime",
       color: "text-secondary",
     },
   ];
@@ -142,8 +142,8 @@ export function HeroSection() {
             className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground animate-slide-up text-center"
             style={{ animationDelay: "0.2s" }}
           >
-            Get AI-powered, personalized guidance from idea to execution. Join
-            thousands of entrepreneurs building successful businesses today.
+            Get AI-powered, personalized guidance from idea to execution. Built
+            for first-time business owners in Canada.
           </p>
 
           {/* CTA Buttons */}

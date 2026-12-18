@@ -15,9 +15,7 @@ from openai import OpenAI
 from services.ai_model import MODEL_NAME, use_low_reasoning
 from services.companylens_service import (
     get_suppliers_for_product,
-    get_exporters_for_product,
     format_for_supplier_prompt,
-    _parse_city_from_address,
 )
 
 logger = logging.getLogger(__name__)

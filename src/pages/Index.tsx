@@ -5,8 +5,6 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { FeaturesSection } from "@/components/home/FeaturesSection";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { CTASection } from "@/components/home/CTASection";
-import { StatsSection } from "@/components/home/StatsSection";
-import { Testimonials } from "@/components/home/Testimonials";
 
 const Index = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -28,8 +26,6 @@ const Index = () => {
       >
         <HeroSection />
         <FeaturesSection />
-        <StatsSection />
-        <Testimonials />
         <HowItWorks />
         <CTASection />
       </main>

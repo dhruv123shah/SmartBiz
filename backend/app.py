@@ -3,8 +3,6 @@ import re
 import json
 import base64
 import logging
-import traceback
-import requests
 import sys
 import uuid
 
@@ -376,8 +374,6 @@ REAL_TIME_DATA:
         )
         content = chat_completion.choices[0].message.content.strip()
         
-        import json
-        import re
         json_match = re.search(r'\{.*\}', content, re.DOTALL)
         
         recommendations = []
@@ -497,12 +493,8 @@ def get_gov_listings():
             for record in data["records"]:
                 # Map supplier record to Marketplace Listing format
                 # Generate a unique slugified ID from the Enterprise Name
-                import re
                 slug_name = re.sub(r'[^a-z0-9]', '-', record.get('EnterpriseName', 'enterprise').lower())
                 listing_id = f"gov-{slug_name}"
-                
-                # Determine listing type based on activity
-                activity = record.get("MajorActivity", "Services").upper()
                 
                 # Industry code is a NAICS code (e.g. "311811" for bakeries)
                 raw_code = str(record.get("IndustryCode", record.get("naics_code", ""))).strip()
@@ -645,8 +637,6 @@ IMPORTANT:
     logger.debug(f"AI response for recommendations: {content}")
     
     # Parse the JSON from the response
-    import json
-    import re
     json_match = re.search(r'\{[\s\S]*\}', content)
     if not json_match:
         raise ValueError("Failed to parse AI response as JSON")
@@ -738,7 +728,6 @@ Be realistic and consider Winnipeg, Manitoba Canadian market conditions."""
         )
         
         content = chat_completion.choices[0].message.content.strip()
-        import json, re
         json_match = re.search(r'\{[\s\S]*\}', content)
         
         if json_match:
@@ -799,13 +788,8 @@ Be realistic and consider Winnipeg, Manitoba Canadian market conditions."""
 @app.route("/api/market-research", methods=["POST"])
 def get_market_research():
     """
-    Returns categorized market research links based on business type and location.
-    Data comes from the database (seeded during migration).
+    Returns a fixed list of useful Canadian market research links, grouped by category.
     """
-    data = request.json or {}
-    business_type = data.get("business_type", "All")
-    location = data.get("location", "Winnipeg, Manitoba")
-
     return jsonify({
         "links": [
             {
@@ -904,7 +888,6 @@ List 5-8 essential raw materials with realistic Canadian market prices in CAD.""
         )
         
         content = chat_completion.choices[0].message.content.strip()
-        import json, re
         json_match = re.search(r'\{[\s\S]*\}', content)
         
         if json_match:
@@ -1012,7 +995,6 @@ Make captions engaging, use relevant emojis, and include Canadian market context
         )
         
         content = chat_completion.choices[0].message.content.strip()
-        import json, re
         json_match = re.search(r'\{[\s\S]*\}', content)
         
         if json_match:
@@ -1126,7 +1108,6 @@ Focus on practical, achievable strategies for small businesses in Canada."""
         )
         
         content = chat_completion.choices[0].message.content.strip()
-        import json, re
         json_match = re.search(r'\{[\s\S]*\}', content)
         
         if json_match:
@@ -1229,7 +1210,6 @@ Requirements:
         )
         
         content = chat_completion.choices[0].message.content.strip()
-        import json, re
         json_match = re.search(r'\{[\s\S]*\}', content)
         
         if json_match:
@@ -1649,7 +1629,6 @@ def save_plan_ads():
         plan_id = None
         plan_name = None
         ads = []
-        replace_existing = False
         
         # Determine if request is JSON or Multipart
         if request.is_json:
@@ -1659,7 +1638,6 @@ def save_plan_ads():
             plan_id = data.get("plan_id")
             plan_name = data.get("plan_name")
             ads = data.get("ads", [])
-            replace_existing = data.get("replace_existing", False)
         else:
             logger.info("Processing Multipart request")
             user_id = request.form.get("user_id")
@@ -1699,7 +1677,7 @@ def save_plan_ads():
                             # Upload to Supabase Storage
                             # Initialize storage client if separate, or use supabase_client.storage
                             # Note: Supabase Python client syntax for storage:
-                            storage_response = supabase_client.storage.from_("ad-creatives").upload(
+                            supabase_client.storage.from_("ad-creatives").upload(
                                 path=file_path,
                                 file=file_content,
                                 file_options={"content-type": f"image/{file_ext}"}
@@ -1890,7 +1868,7 @@ def toggle_favorite_ad(ad_id):
         # Toggle the status
         new_status = not current.data.get("is_favorite", False)
         
-        response = supabase_client.table("plan_ads") \
+        supabase_client.table("plan_ads") \
             .update({"is_favorite": new_status}) \
             .eq("id", ad_id) \
             .eq("user_id", user_id) \
@@ -1988,7 +1966,6 @@ def update_user_profile():
 # ADVANCED FEATURES EXTENSIONS (NON-BREAKING)
 # ==========================================
 
-import base64
 from services.pitch_deck_service import create_pitch_deck, create_bank_loan_pdf
 from services.trends_service import get_market_trends
 

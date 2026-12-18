@@ -42,9 +42,6 @@ export function Footer() {
                 <Link to="/about" className="hover:text-primary transition-colors">About</Link>
               </li>
               <li>
-                <Link to="/careers" className="hover:text-primary transition-colors">Careers</Link>
-              </li>
-              <li>
                 <Link to="/contact" className="hover:text-primary transition-colors">Contact</Link>
               </li>
             </ul>

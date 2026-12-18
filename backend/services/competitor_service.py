@@ -1,7 +1,7 @@
 import os
 import json
 import logging
-from openai import AsyncOpenAI, OpenAI
+from openai import OpenAI
 
 from services.ai_model import MODEL_NAME, use_low_reasoning
 

@@ -1,6 +1,4 @@
 from pptx import Presentation
-from pptx.util import Inches, Pt
-from pptx.dml.color import RGBColor
 import io
 
 def create_pitch_deck(business_plan):
@@ -15,7 +13,6 @@ def create_pitch_deck(business_plan):
     location = business_plan.get('location', {})
     pricing = business_plan.get('pricing', {})
     marketing = business_plan.get('marketing', {})
-    financials = business_plan.get('financials', {})
     growth = business_plan.get('growth', {})
 
     
@@ -114,7 +111,7 @@ def create_bank_loan_pdf(business_plan):
     """
     from reportlab.lib.pagesizes import letter
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
-    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.styles import getSampleStyleSheet
     from reportlab.lib import colors
 
     idea = business_plan.get('idea', {})

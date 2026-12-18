@@ -7,7 +7,20 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
+const CONTACT_EMAIL = "shahdhruv47048@gmail.com";
+
 export default function ContactPage() {
+  // There is no mail server behind this demo, so the form opens the
+  // visitor's own email app with the message already filled in.
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    const name = `${form.get("firstName") ?? ""} ${form.get("lastName") ?? ""}`.trim();
+    const subject = String(form.get("subject") || "SmartBiz question");
+    const body = `${form.get("message") ?? ""}\n\n— ${name || "A SmartBiz user"} (${form.get("email") ?? ""})`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
     <div className="min-h-screen flex flex-col pt-16">
       <Header />
@@ -17,7 +30,7 @@ export default function ContactPage() {
         <section className="py-16 text-center px-4 max-w-3xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-6">Get in Touch</h1>
           <p className="text-xl text-muted-foreground">
-            Whether you have a question about features, pricing, or need technical support, our team is ready to answer all your questions.
+            Have a question, found a bug, or want to share feedback? Reach out below.
           </p>
         </section>
 
@@ -32,8 +45,8 @@ export default function ContactPage() {
                   <MessageSquare className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">Chat Support</h3>
-                  <p className="text-sm text-muted-foreground mb-3">Our friendly team is here to help.</p>
+                  <h3 className="font-semibold text-lg mb-1">Report a Bug</h3>
+                  <p className="text-sm text-muted-foreground mb-3">Found something broken? Let me know.</p>
                   <a href="https://github.com/dhruv123shah/SmartBiz/issues" className="text-sm font-medium text-primary hover:underline">Open a GitHub issue</a>
                 </div>
               </CardContent>
@@ -46,7 +59,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-semibold text-lg mb-1">Partnerships</h3>
-                  <p className="text-sm text-muted-foreground mb-3">Interested in partnering with us?</p>
+                  <p className="text-sm text-muted-foreground mb-3">Want to collaborate or chat about the project?</p>
                   <a href="https://github.com/dhruv123shah" className="text-sm font-medium text-primary hover:underline">github.com/dhruv123shah</a>
                 </div>
               </CardContent>
@@ -58,11 +71,9 @@ export default function ContactPage() {
                   <MapPin className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-lg mb-1">Headquarters</h3>
+                  <h3 className="font-semibold text-lg mb-1">Based In</h3>
                   <p className="text-sm text-muted-foreground">
-                    123 Innovation Drive<br />
-                    Suite 500<br />
-                    San Francisco, CA 94105
+                    Winnipeg, Manitoba, Canada
                   </p>
                 </div>
               </CardContent>
@@ -73,41 +84,43 @@ export default function ContactPage() {
           <Card className="lg:col-span-2 shadow-lg border-primary/10">
             <CardHeader>
               <CardTitle>Send us a message</CardTitle>
-              <CardDescription>Fill out the form below and we'll get back to you within 24 hours.</CardDescription>
+              <CardDescription>Fill out the form and your email app will open with the message ready to send.</CardDescription>
             </CardHeader>
             <CardContent>
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="first-name">First name</Label>
-                    <Input id="first-name" placeholder="John" />
+                    <Input id="first-name" name="firstName" placeholder="John" />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="last-name">Last name</Label>
-                    <Input id="last-name" placeholder="Doe" />
+                    <Input id="last-name" name="lastName" placeholder="Doe" />
                   </div>
                 </div>
                 
                 <div className="space-y-2">
                   <Label htmlFor="email">Email address</Label>
-                  <Input id="email" type="email" placeholder="john@company.com" />
+                  <Input id="email" name="email" type="email" placeholder="john@company.com" required />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="subject">Subject</Label>
-                  <Input id="subject" placeholder="How can we help?" />
+                  <Input id="subject" name="subject" placeholder="How can we help?" />
                 </div>
                 
                 <div className="space-y-2">
                   <Label htmlFor="message">Message</Label>
                   <Textarea 
-                    id="message" 
+                    id="message"
+                    name="message"
+                    required
                     placeholder="Tell us a little bit about your project or issue..." 
                     className="min-h-[150px] resize-none" 
                   />
                 </div>
                 
-                <Button className="w-full sm:w-auto" size="lg">
+                <Button type="submit" className="w-full sm:w-auto" size="lg">
                   <Send className="w-4 h-4 mr-2" /> Send Message
                 </Button>
               </form>
