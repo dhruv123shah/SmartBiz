@@ -282,33 +282,34 @@ $$ LANGUAGE plpgsql SECURITY DEFINER;
 CREATE OR REPLACE FUNCTION public.create_default_milestones()
 RETURNS TRIGGER AS $$
 BEGIN
+  -- NEW is a row in profiles, so the user's ID is NEW.user_id (NEW.id is the profile's own ID)
   -- Idea Phase Milestones
   INSERT INTO public.business_milestones (user_id, phase, milestone_name, description, order_index) VALUES
-  (NEW.id, 'idea', 'Market Research', 'Complete market research and identify target audience', 1),
-  (NEW.id, 'idea', 'Business Plan', 'Create comprehensive business plan', 2),
-  (NEW.id, 'idea', 'Competitor Analysis', 'Analyze competitors and find your unique value proposition', 3),
-  (NEW.id, 'idea', 'Financial Planning', 'Estimate startup costs and create budget', 4);
+  (NEW.user_id, 'idea', 'Market Research', 'Complete market research and identify target audience', 1),
+  (NEW.user_id, 'idea', 'Business Plan', 'Create comprehensive business plan', 2),
+  (NEW.user_id, 'idea', 'Competitor Analysis', 'Analyze competitors and find your unique value proposition', 3),
+  (NEW.user_id, 'idea', 'Financial Planning', 'Estimate startup costs and create budget', 4);
   
   -- Launch Phase Milestones
   INSERT INTO public.business_milestones (user_id, phase, milestone_name, description, order_index) VALUES
-  (NEW.id, 'launch', 'Product/Service Ready', 'Finalize your product or service offering', 1),
-  (NEW.id, 'launch', 'Online Presence', 'Create website and social media profiles', 2),
-  (NEW.id, 'launch', 'First 10 Customers', 'Acquire your first 10 paying customers', 3),
-  (NEW.id, 'launch', 'Payment System', 'Set up payment processing and invoicing', 4);
+  (NEW.user_id, 'launch', 'Product/Service Ready', 'Finalize your product or service offering', 1),
+  (NEW.user_id, 'launch', 'Online Presence', 'Create website and social media profiles', 2),
+  (NEW.user_id, 'launch', 'First 10 Customers', 'Acquire your first 10 paying customers', 3),
+  (NEW.user_id, 'launch', 'Payment System', 'Set up payment processing and invoicing', 4);
   
   -- Growth Phase Milestones
   INSERT INTO public.business_milestones (user_id, phase, milestone_name, description, order_index) VALUES
-  (NEW.id, 'growth', 'Consistent Revenue', 'Achieve consistent monthly revenue', 1),
-  (NEW.id, 'growth', 'Marketing Campaigns', 'Launch and optimize marketing campaigns', 2),
-  (NEW.id, 'growth', 'Customer Feedback', 'Implement customer feedback system', 3),
-  (NEW.id, 'growth', 'Team Expansion', 'Hire first employees or contractors', 4);
+  (NEW.user_id, 'growth', 'Consistent Revenue', 'Achieve consistent monthly revenue', 1),
+  (NEW.user_id, 'growth', 'Marketing Campaigns', 'Launch and optimize marketing campaigns', 2),
+  (NEW.user_id, 'growth', 'Customer Feedback', 'Implement customer feedback system', 3),
+  (NEW.user_id, 'growth', 'Team Expansion', 'Hire first employees or contractors', 4);
   
   -- Scale Phase Milestones
   INSERT INTO public.business_milestones (user_id, phase, milestone_name, description, order_index) VALUES
-  (NEW.id, 'scale', 'Process Automation', 'Automate repetitive business processes', 1),
-  (NEW.id, 'scale', 'Multiple Revenue Streams', 'Diversify income sources', 2),
-  (NEW.id, 'scale', 'Brand Recognition', 'Build strong brand presence in market', 3),
-  (NEW.id, 'scale', 'Market Expansion', 'Expand to new markets or locations', 4);
+  (NEW.user_id, 'scale', 'Process Automation', 'Automate repetitive business processes', 1),
+  (NEW.user_id, 'scale', 'Multiple Revenue Streams', 'Diversify income sources', 2),
+  (NEW.user_id, 'scale', 'Brand Recognition', 'Build strong brand presence in market', 3),
+  (NEW.user_id, 'scale', 'Market Expansion', 'Expand to new markets or locations', 4);
   
   RETURN NEW;
 END;

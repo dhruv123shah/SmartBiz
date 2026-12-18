@@ -260,13 +260,9 @@ The tests run in mock mode, so they need no API keys or database. The same check
 
 The free Render plan sleeps after 15 minutes without visitors, so the first AI request after a break can take about a minute.
 
-### Step 6 — Set up the database (fresh Supabase project only)
+### Step 6 — Set up the database (new Supabase project)
 
-```bash
-npm install -g supabase
-supabase link --project-ref your_project_ref
-supabase db push
-```
+Open your project's **SQL Editor**, paste the whole of [`supabase/SETUP_DATABASE.sql`](supabase/SETUP_DATABASE.sql) and click **Run**. It creates every table, the security rules (each user only sees their own data), the sign-up trigger and fictional Canadian sample data. The individual steps it is built from are in `supabase/migrations/`.
 
 </details>
 
