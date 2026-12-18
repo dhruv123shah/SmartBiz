@@ -19,6 +19,7 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from werkzeug.middleware.proxy_fix import ProxyFix
 from dotenv import load_dotenv
 from openai import OpenAI
 from supabase_db import fetch_suppliers_from_db
@@ -45,8 +46,21 @@ else:
     load_dotenv() # Fallback to default behavior
 
 app = Flask(__name__)
-# Allow CORS for valid origins - allow all for development
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+
+# On a host like Render the app sits behind a proxy. ProxyFix makes Flask see the
+# visitor's real IP, so rate limits apply per visitor instead of to everyone at once.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+
+# Which websites may call this API. Set ALLOWED_ORIGINS to your frontend URL in
+# production (comma-separated for more than one). Defaults to "*" for local development.
+_allowed_origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
+CORS(app, resources={r"/api/*": {"origins": _allowed_origins}})
+
+
+@app.route("/api/health")
+def health():
+    """Used by the host to check that the server is up."""
+    return jsonify({"status": "ok"})
 
 # Initialize rate limiter (requires flask-limiter: pip install flask-limiter)
 if _limiter_available:
@@ -2039,4 +2053,5 @@ def api_analyze_competitor():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Local development only. In production the app runs under gunicorn (see render.yaml).
+    app.run(debug=os.getenv("FLASK_DEBUG", "1") == "1")

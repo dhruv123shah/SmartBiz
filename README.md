@@ -255,6 +255,14 @@ The tests run in mock mode, so they need no API keys or database. The same check
 
 ---
 
+### Deploy it online (free)
+
+- **Backend:** on [Render](https://render.com), choose *New → Blueprint* and pick this repo. `render.yaml` sets everything up; you only paste in your keys. Set `ALLOWED_ORIGINS` to your website's URL.
+- **Website:** on [Vercel](https://vercel.com), import this repo (it detects Vite). Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and `VITE_API_URL` (your Render URL). `vercel.json` makes page links like `/dashboard` work on refresh.
+- **Supabase:** under *Authentication → URL Configuration*, add your Vercel URL so sign-in redirects work.
+
+The free Render plan sleeps after 15 minutes without visitors, so the first AI request after a break can take about a minute.
+
 ### Step 6 — (Optional) Deploy Supabase Edge Functions
 
 If you are setting up a fresh Supabase project:

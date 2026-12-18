@@ -1,0 +1,33 @@
+# Render Blueprint for the SmartBiz Flask backend (free plan).
+# Secret values are set in the Render dashboard, never in this file.
+services:
+  - type: web
+    name: smartbiz-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Long timeout because AI requests can take a while.
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: MOCK_AI
+        value: "False"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: COMPANYLENS_API_KEY
+        sync: false
+      - key: SERPAPI_KEY
+        sync: false
