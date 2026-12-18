@@ -1154,32 +1154,27 @@ def generate_business_names():
                 {
                     "name": "FreshBite Kitchen",
                     "category": "Professional",
-                    "tagline": "Healthy meals delivered fresh to your door",
-                    "domain_available": True
+                    "tagline": "Healthy meals delivered fresh to your door"
                 },
                 {
                     "name": "NutriNest",
                     "category": "Creative",
-                    "tagline": "Your nest for nutritious living",
-                    "domain_available": False
+                    "tagline": "Your nest for nutritious living"
                 },
                 {
                     "name": "FlavorHub",
                     "category": "Trendy",
-                    "tagline": "Where flavors meet convenience",
-                    "domain_available": True
+                    "tagline": "Where flavors meet convenience"
                 },
                 {
                     "name": "The Wellness Table",
                     "category": "Premium",
-                    "tagline": "Elevated dining for health-conscious professionals",
-                    "domain_available": True
+                    "tagline": "Elevated dining for health-conscious professionals"
                 },
                 {
                     "name": "GreenPlate Co.",
                     "category": "Professional",
-                    "tagline": "Sustainable meals for modern lifestyles",
-                    "domain_available": False
+                    "tagline": "Sustainable meals for modern lifestyles"
                 }
             ]
         })
@@ -1200,8 +1195,7 @@ Provide response in JSON format:
     {{
       "name": "Business Name",
       "category": "Professional/Creative/Trendy/Premium",
-      "tagline": "Short compelling tagline (8-12 words)",
-      "domain_available": true/false (estimate)
+      "tagline": "Short compelling tagline (8-12 words)"
     }}
   ]
 }}

@@ -25,7 +25,6 @@ interface NameSuggestion {
   name: string;
   category: string;
   tagline: string;
-  domain_available?: boolean;
 }
 
 export const BusinessNameStep = ({
@@ -211,14 +210,15 @@ export const BusinessNameStep = ({
                           <p className="text-sm text-muted-foreground">
                             {suggestion.tagline}
                           </p>
-                          {suggestion.domain_available !== undefined && (
-                            <p className="text-xs text-muted-foreground mt-2">
-                              Domain:{" "}
-                              {suggestion.domain_available
-                                ? "✓ Available"
-                                : "✗ Taken"}
-                            </p>
-                          )}
+                          <a
+                            href={`https://www.whois.com/whois/${suggestion.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "")}.ca`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-xs text-primary hover:underline mt-2 inline-block"
+                          >
+                            Check if the .ca domain is free →
+                          </a>
                         </Label>
                       </div>
                     ))}
