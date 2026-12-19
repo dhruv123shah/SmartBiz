@@ -243,11 +243,10 @@ interface NearbySupplierMapProps {
     businessType: string;
     productName?: string;
     materials?: RawMaterial[];  // raw materials for the selected product/business
-    lang?: "en" | "hi" | "mr";
 }
 
 // ── Main component ────────────────────────────────────────────────────────────
-export function NearbySupplierMap({ businessType, productName, materials, lang = "en" }: NearbySupplierMapProps) {
+export function NearbySupplierMap({ businessType, productName, materials }: NearbySupplierMapProps) {
     const [userLat, setUserLat] = useState<number | null>(null);
     const [userLng, setUserLng] = useState<number | null>(null);
     const [city, setCity] = useState("");

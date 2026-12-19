@@ -14,7 +14,6 @@ import { motion } from "framer-motion";
 interface ProductIntelligencePanelProps {
     businessType: string;
     productName?: string;
-    lang?: "en" | "hi" | "mr";
 }
 
 const T = {
@@ -31,32 +30,6 @@ const T = {
         loading: "Fetching market intelligence...",
         fallback: "Live data unavailable — showing estimates",
     },
-    hi: {
-        title: "AI बाजार इंटेलिजेंस",
-        subtitle: "आपके व्यवसाय के लिए लाइव शोध-आधारित अंतर्दृष्टि",
-        demand: "बाजार मांग", trend: "मांग प्रवृत्ति", risk: "जोखिम स्कोर",
-        margin: "अनुमानित लाभ मार्जिन", investment: "निवेश सीमा",
-        competition: "प्रतिस्पर्धा", season: "सर्वोत्तम मौसम", marketSize: "बाजार आकार",
-        topProducts: "श्रेणी के शीर्ष उत्पाद",
-        country: "देश", globalDemand: "वैश्विक मांग", price: "मूल्य सीमा",
-        marginEst: "मार्जिन", investRange: "निवेश",
-        refresh: "रिफ्रेश", showMore: "शीर्ष उत्पाद दिखाएं", hide: "छुपाएं",
-        loading: "बाजार की जानकारी प्राप्त हो रही है...",
-        fallback: "लाइव डेटा उपलब्ध नहीं — अनुमान दिखाया जा रहा है",
-    },
-    mr: {
-        title: "AI बाजार इंटेलिजेंस",
-        subtitle: "तुमच्या व्यवसायासाठी लाइव संशोधन-आधारित अंतर्दृष्टी",
-        demand: "बाजार मागणी", trend: "मागणी प्रवृत्ती", risk: "जोखीम गुण",
-        margin: "अंदाजित नफा मार्जिन", investment: "गुंतवणूक श्रेणी",
-        competition: "स्पर्धा", season: "सर्वोत्तम हंगाम", marketSize: "बाजाराचा आकार",
-        topProducts: "श्रेणीतील शीर्ष उत्पादने",
-        country: "देश", globalDemand: "जागतिक मागणी", price: "किंमत श्रेणी",
-        marginEst: "मार्जिन", investRange: "गुंतवणूक",
-        refresh: "रिफ्रेश", showMore: "शीर्ष उत्पादने दाखवा", hide: "लपवा",
-        loading: "बाजार माहिती मिळवत आहे...",
-        fallback: "लाइव डेटा उपलब्ध नाही — अंदाज दाखवत आहे",
-    },
 };
 
 const demandColor = (v?: string) =>
@@ -67,11 +40,11 @@ const demandColor = (v?: string) =>
 const riskColor = (n: number) =>
     n <= 3 ? "text-emerald-500" : n <= 6 ? "text-amber-500" : "text-red-500";
 
-export function ProductIntelligencePanel({ businessType, productName = "", lang = "en" }: ProductIntelligencePanelProps) {
+export function ProductIntelligencePanel({ businessType, productName = "" }: ProductIntelligencePanelProps) {
     const [data, setData] = useState<ProductIntelligence | null>(null);
     const [loading, setLoading] = useState(true);
     const [showProducts, setShowProducts] = useState(false);
-    const t = T[lang];
+    const t = T.en;
 
     const load = async (force = false) => {
         setLoading(true);

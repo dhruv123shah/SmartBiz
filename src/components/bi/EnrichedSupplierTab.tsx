@@ -29,7 +29,6 @@ interface EnrichedSupplierTabProps {
     productName?: string;
     products?: string[];   // list of all user-selected products for the dropdown
     city?: string;
-    lang?: "en" | "hi" | "mr";
 }
 
 const T = {
@@ -54,50 +53,6 @@ const T = {
         fallback: "Showing estimated data",
         suggested: "Suggested for your business",
         or: "OR search any product below",
-    },
-    hi: {
-        title: "AI-संवर्धित आपूर्तिकर्ता इंटेलिजेंस",
-        subtitle: "AI द्वारा शोधित सत्यापित वैश्विक और भारतीय आपूर्तिकर्ता",
-        selectMaterial: "त्वरित चयन",
-        customSearch: "कोई भी उत्पाद / सामग्री खोजें...",
-        searchBtn: "आपूर्तिकर्ता खोजें",
-        findSuppliers: "AI आपूर्तिकर्ता खोजें",
-        finding: "सत्यापित आपूर्तिकर्ता खोजे जा रहे हैं...",
-        found: (n: number, m: string) => `"${m}" के लिए ${n} सत्यापित आपूर्तिकर्ता मिले`,
-        noResult: "कोई आपूर्तिकर्ता नहीं मिला।",
-        altCountries: "वैकल्पिक सोर्सिंग देश:",
-        tip: "सोर्सिंग टिप:",
-        moq: "न्यूनतम ऑर्डर", cost: "अनुमानित लागत", delivery: "डिलीवरी",
-        exportYes: "निर्यात तैयार", exportNo: "केवल स्थानीय",
-        pros: "फायदे", cons: "नुकसान", payment: "भुगतान शर्तें",
-        specializes: "विशेषज्ञता",
-        compare: "आपूर्तिकर्ता तुलना", selected: "चुना गया",
-        refresh: "रिफ्रेश",
-        fallback: "अनुमानित डेटा दिखाया जा रहा है",
-        suggested: "आपके व्यवसाय के लिए सुझाए गए",
-        or: "या नीचे कोई भी उत्पाद खोजें",
-    },
-    mr: {
-        title: "AI-समृद्ध पुरवठादार इंटेलिजेंस",
-        subtitle: "AI द्वारे संशोधित सत्यापित जागतिक आणि भारतीय पुरवठादार",
-        selectMaterial: "जलद निवड",
-        customSearch: "कोणताही उत्पाद / साहित्य शोधा...",
-        searchBtn: "पुरवठादार शोधा",
-        findSuppliers: "AI पुरवठादार शोधा",
-        finding: "सत्यापित पुरवठादार शोधत आहे...",
-        found: (n: number, m: string) => `"${m}" साठी ${n} सत्यापित पुरवठादार सापडले`,
-        noResult: "कोणताही पुरवठादार सापडला नाही.",
-        altCountries: "पर्यायी सोर्सिंग देश:",
-        tip: "सोर्सिंग टिप:",
-        moq: "किमान ऑर्डर", cost: "अंदाजे खर्च", delivery: "वितरण",
-        exportYes: "निर्यात तयार", exportNo: "फक्त स्थानीय",
-        pros: "फायदे", cons: "तोटे", payment: "पेमेंट अटी",
-        specializes: "तज्ञता",
-        compare: "पुरवठादार तुलना", selected: "निवडले",
-        refresh: "रिफ्रेश",
-        fallback: "अंदाजित डेटा दाखवत आहे",
-        suggested: "आपल्या व्यवसायासाठी सुचवलेले",
-        or: "किंवा खाली कोणताही उत्पाद शोधा",
     },
 };
 
@@ -141,7 +96,7 @@ const StarRow = ({ rating }: { rating: number }) => {
     );
 };
 
-export function EnrichedSupplierTab({ materials, businessType, productName, products, city = "Winnipeg, Manitoba", lang = "en" }: EnrichedSupplierTabProps) {
+export function EnrichedSupplierTab({ materials, businessType, productName, products, city = "Winnipeg, Manitoba" }: EnrichedSupplierTabProps) {
     // ── View state ──
     const [supplierView, setSupplierView] = useState<"global" | "nearby" | "discovered" | "rawmaterial">("global");
 
@@ -164,7 +119,7 @@ export function EnrichedSupplierTab({ materials, businessType, productName, prod
     const [hasLoaded, setHasLoaded] = useState(false);
     const [expanded, setExpanded] = useState<string | null>(null);
     const [compareList, setCompareList] = useState<string[]>([]);
-    const t = T[lang];
+    const t = T.en;
     const inputRef = useRef<HTMLInputElement>(null);
 
     const fetchSuppliers = async (query: string, force = false) => {
@@ -256,7 +211,6 @@ export function EnrichedSupplierTab({ materials, businessType, productName, prod
                     businessType={businessType}
                     productName={productName}
                     materials={materials}
-                    lang={lang}
                 />
             )}
 
@@ -267,7 +221,6 @@ export function EnrichedSupplierTab({ materials, businessType, productName, prod
                     businessType={businessType}
                     productName={productName}
                     products={products}
-                    lang={lang}
                 />
             )}
 

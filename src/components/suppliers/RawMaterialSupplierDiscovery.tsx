@@ -475,7 +475,6 @@ interface RawMaterialSupplierDiscoveryProps {
     businessType: string;
     productName?: string;   // the specific product selected by the user
     products?: string[];    // all user-selected products from the business plan (for dropdown)
-    lang?: "en" | "hi" | "mr";
 }
 
 // ── Main component ─────────────────────────────────────────────────────────────
@@ -484,7 +483,6 @@ export function RawMaterialSupplierDiscovery({
     businessType,
     productName,
     products,
-    lang = "en",
 }: RawMaterialSupplierDiscoveryProps) {
     // Product selector state — only shown when no plan materials are available
     // Pre-fill with productName (user's selected product) if available, else businessType

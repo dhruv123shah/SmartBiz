@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
   LayoutDashboard, TrendingUp, Megaphone,
-  Globe, Package, Users, MapPin, Calculator, DollarSign,
+  Package, Users, MapPin, Calculator, DollarSign,
   BarChart3, ShoppingCart, Lightbulb, AlertCircle, CheckCircle2,
   ArrowRight, RefreshCw, Trash2, AlertTriangle,
 } from "lucide-react";
@@ -35,7 +35,6 @@ import { BusinessPlan } from "@/types/business";
 // ─────────────────────────────────────────────────────────────────────────────
 // i18n — ALL content strings
 // ─────────────────────────────────────────────────────────────────────────────
-type Lang = "en" | "hi" | "mr";
 
 const T = {
   en: {
@@ -94,98 +93,6 @@ const T = {
     m1to3: "Month 1–3: Foundation", m4to6: "Month 4–6: Growth",
     expansion: "Expansion Ideas", mistakes: "Common Mistakes to Avoid",
   },
-
-  hi: {
-    title: (n: string | null) => n ? `${n} कमांड सेंटर` : "डैशबोर्ड",
-    subtitle: "आपका पूर्ण व्यवसाय इंटेलिजेंस हब — योजनाएं, वित्त, आपूर्तिकर्ता और बहुत कुछ।",
-    fullPlan: "पूरी योजना",
-    noplan_title: "अभी तक कोई व्यवसाय योजना नहीं",
-    noplan_body: "पहले एक व्यवसाय योजना बनाएं, फिर आपका पूरा डैशबोर्ड यहाँ दिखाई देगा।",
-    noplan_btn: "व्यवसाय विचार से शुरू करें",
-
-    investment: "निवेश", revenue: "राजस्व", profitMargin: "लाभ मार्जिन", breakeven: "ब्रेक-ईवन",
-    required: "आवश्यक", expectedPerMonth: "अपेक्षित/माह", estimated: "अनुमानित", timeToProfit: "लाभ तक का समय",
-
-    tabOverview: "अवलोकन", tabFinancials: "वित्त", tabSuppliers: "आपूर्तिकर्ता",
-    tabMaterials: "कच्चा माल", tabWorkforce: "कार्यबल", tabLocation: "स्थान",
-    tabPricing: "मूल्य निर्धारण", tabMarketing: "मार्केटिंग", tabGrowth: "विकास",
-
-    cashflowTitle: "गतिशील नकद प्रवाह प्रबंधन",
-    cashflowDesc: "वास्तविक समय व्यय ट्रैक करें और 12 महीने का पूर्वानुमान लगाएं।",
-
-    suppliersTitle: "आपूर्तिकर्ता तुलना",
-
-    materialsTitle: "कच्चा माल और आपूर्तिकर्ता मार्गदर्शन",
-    source: "स्रोत", noMaterials: "कोई कच्चे माल का डेटा उपलब्ध नहीं।",
-    productionTitle: "उत्पादन और निर्माण चरण",
-
-    workforceTitle: "कौशल और कार्यबल आवश्यकताएं",
-    role: "भूमिका", skillLevel: "कौशल स्तर", count: "संख्या", monthlySalary: "मासिक वेतन",
-    noWorkforce: "कोई कार्यबल डेटा उपलब्ध नहीं।",
-
-    locationTitle: "ऑफलाइन सेटअप और स्थान सलाह",
-    recommendedArea: "अनुशंसित क्षेत्र", shopSize: "दुकान का आकार", estimatedRent: "अनुमानित किराया",
-    setupReqs: "सेटअप आवश्यकताएं",
-
-    pricingTitle: "मूल्य निर्धारण रणनीति",
-    costComponents: "लागत घटक",
-    costPrice: "लागत मूल्य (औसत)", marketPriceRange: "बाजार मूल्य सीमा",
-    suggestedPrice: "सुझाया गया मूल्य", profitMarginLabel: "लाभ मार्जिन",
-
-    marketingTitle: "मार्केटिंग और विज्ञापन योजना",
-    launchPlan: "30 दिन की लॉन्च योजना", onlineStrat: "ऑनलाइन रणनीतियां",
-    offlineStrat: "ऑफलाइन रणनीतियां", lowBudget: "कम बजट के विचार",
-
-    growthTitle: "व्यवसाय विकास रोडमैप",
-    m1to3: "माह 1–3: नींव", m4to6: "माह 4–6: विकास",
-    expansion: "विस्तार के विचार", mistakes: "आम गलतियों से बचें",
-  },
-
-  mr: {
-    title: (n: string | null) => n ? `${n} कमांड सेंटर` : "डॅशबोर्ड",
-    subtitle: "तुमचा संपूर्ण व्यवसाय माहिती केंद्र — योजना, वित्त, पुरवठादार आणि बरेच काही.",
-    fullPlan: "पूर्ण योजना",
-    noplan_title: "अद्याप कोणतीही व्यवसाय योजना नाही",
-    noplan_body: "प्रथम व्यवसाय योजना तयार करा, नंतर तुमचा संपूर्ण डॅशबोर्ड येथे दिसेल.",
-    noplan_btn: "व्यवसाय कल्पनेने सुरुवात करा",
-
-    investment: "गुंतवणूक", revenue: "महसूल", profitMargin: "नफा मार्जिन", breakeven: "ब्रेक-इव्हन",
-    required: "आवश्यक", expectedPerMonth: "अपेक्षित/महिना", estimated: "अंदाजे", timeToProfit: "नफ्यापर्यंत वेळ",
-
-    tabOverview: "आढावा", tabFinancials: "वित्त", tabSuppliers: "पुरवठादार",
-    tabMaterials: "कच्चा माल", tabWorkforce: "कामगार", tabLocation: "स्थान",
-    tabPricing: "किंमत", tabMarketing: "विपणन", tabGrowth: "वाढ",
-
-    cashflowTitle: "गतिमान रोख प्रवाह व्यवस्थापन",
-    cashflowDesc: "वास्तविक वेळेतील खर्च ट्रॅक करा आणि 12 महिन्यांचा अंदाज घ्या.",
-
-    suppliersTitle: "पुरवठादार तुलना",
-
-    materialsTitle: "कच्चा माल आणि पुरवठादार मार्गदर्शन",
-    source: "स्रोत", noMaterials: "कच्च्या मालाचा डेटा उपलब्ध नाही.",
-    productionTitle: "उत्पादन आणि उत्पादन चरण",
-
-    workforceTitle: "कौशल्य आणि कामगार आवश्यकता",
-    role: "भूमिका", skillLevel: "कौशल्य पातळी", count: "संख्या", monthlySalary: "मासिक पगार",
-    noWorkforce: "कामगार डेटा उपलब्ध नाही.",
-
-    locationTitle: "ऑफलाइन सेटअप आणि स्थान सल्ला",
-    recommendedArea: "शिफारस केलेला परिसर", shopSize: "दुकानाचा आकार", estimatedRent: "अंदाजे भाडे",
-    setupReqs: "सेटअप आवश्यकता",
-
-    pricingTitle: "किंमत धोरण",
-    costComponents: "खर्चाचे घटक",
-    costPrice: "किंमत मूल्य (सरासरी)", marketPriceRange: "बाजार किंमत श्रेणी",
-    suggestedPrice: "सुचवलेली किंमत", profitMarginLabel: "नफा मार्जिन",
-
-    marketingTitle: "विपणन आणि जाहिरात योजना",
-    launchPlan: "30 दिवसांची लॉन्च योजना", onlineStrat: "ऑनलाइन रणनीती",
-    offlineStrat: "ऑफलाइन रणनीती", lowBudget: "कमी बजेटच्या कल्पना",
-
-    growthTitle: "व्यवसाय वाढ रोडमॅप",
-    m1to3: "महिना 1–3: पाया", m4to6: "महिना 4–6: वाढ",
-    expansion: "विस्ताराच्या कल्पना", mistakes: "सामान्य चुका टाळा",
-  },
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -197,15 +104,8 @@ const DashboardPage = () => {
   const [plan, setPlan] = useState<BusinessPlan | null>(null);
   const [planId, setPlanId] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
-  const [lang, setLang] = useState<Lang>("en");
 
-  const t = T[lang];
-
-  const langOptions: { code: Lang; flag: string; label: string }[] = [
-    { code: "en", flag: "🇬🇧", label: "EN" },
-    { code: "hi", flag: "🇮🇳", label: "हि" },
-    { code: "mr", flag: "🗺️", label: "म" },
-  ];
+  const t = T.en;
 
   const [deleteStep, setDeleteStep] = useState(0); // 0: Idle, 1: First Conf, 2: Final Conf
   const [isDeleting, setIsDeleting] = useState(false);
@@ -367,16 +267,6 @@ const DashboardPage = () => {
                 </div>
 
                 <motion.div className="flex items-center gap-2 flex-wrap" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0.1 }}>
-                  {/* Language switcher */}
-                  <div className="flex items-center gap-1 p-1 rounded-full border border-white/20 bg-black/20 backdrop-blur-sm">
-                    <Globe className="h-4 w-4 text-white/60 ml-1" />
-                    {langOptions.map((opt) => (
-                      <button key={opt.code} onClick={() => setLang(opt.code)}
-                        className={`px-2.5 py-1.5 rounded-full text-xs font-bold transition-all ${lang === opt.code ? "bg-white text-primary shadow" : "text-white/70 hover:text-white hover:bg-white/10"}`}>
-                        {opt.flag} {opt.label}
-                      </button>
-                    ))}
-                  </div>
                   <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-white hover:bg-white/10 rounded-full gap-2" onClick={() => navigate("/plan")}>
                     <ArrowRight className="h-4 w-4" /><span className="hidden sm:inline">{t.fullPlan}</span>
                   </Button>
@@ -465,7 +355,6 @@ const DashboardPage = () => {
               <div className="mb-8">
                 <ProductIntelligencePanel
                   businessType={plan.idea.name}
-                  lang={lang}
                 />
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -501,7 +390,6 @@ const DashboardPage = () => {
                   materials={plan.rawMaterials || []}
                   businessType={plan.idea.name}
                   productName={plan.product?.name}
-                  lang={lang}
                 />
               </PlanSection>
             </TabsContent>
@@ -539,7 +427,6 @@ const DashboardPage = () => {
                   <RawMaterialsEnriched
                     materials={plan.rawMaterials || []}
                     businessType={plan.idea.name}
-                    lang={lang}
                   />
                 </div>
               )}

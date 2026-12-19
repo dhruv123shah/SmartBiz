@@ -15,7 +15,6 @@ import {
 interface RawMaterialsEnrichedProps {
     materials: RawMaterial[];
     businessType: string;
-    lang?: "en" | "hi" | "mr";
 }
 
 const T = {
@@ -43,63 +42,15 @@ const T = {
         margin: "Profit Margin", qualityCheck: "Quality Checklist", packaging: "Packaging Tip",
         refresh: "Refresh", fallback: "Showing estimated data",
     },
-    hi: {
-        title: "AI-संवर्धित कच्चा माल इंटेलिजेंस",
-        subtitle: "उत्पाद-विशिष्ट मात्रा, लागत, भंडारण और शेल्फ लाइफ",
-        selectProduct: "विश्लेषण के लिए कच्चा माल चुनें:",
-        analyze: "AI से विश्लेषण करें",
-        analyzing: "सामग्री का विश्लेषण हो रहा है...",
-        notFound: "सामग्री विश्लेषण उपलब्ध नहीं",
-        qty100: "मात्रा / 100 इकाई",
-        costEst: "लागत अनुमान",
-        source: "स्रोत",
-        storage: "भंडारण",
-        shelf: "शेल्फ लाइफ",
-        qualityTip: "गुणवत्ता टिप",
-        totalCost: "कुल सामग्री लागत (प्रति 100 इकाई):",
-        critical: "महत्वपूर्ण सामग्री:",
-        recipe: "प्रक्रिया विवरण",
-        materials: "सामग्री विवरण",
-        batch: "बैच आकार", prep: "तैयारी का समय", cook: "पकाने का समय",
-        total: "कुल समय", yield: "उपज अनुपात",
-        ingredients: "सामग्री", steps: "तैयारी के चरण",
-        costPer: "प्रति इकाई लागत", sellPrice: "बिक्री मूल्य", profit: "प्रति इकाई लाभ",
-        margin: "लाभ मार्जिन", qualityCheck: "गुणवत्ता जांच", packaging: "पैकेजिंग टिप",
-        refresh: "रिफ्रेश", fallback: "अनुमानित डेटा दिखाया जा रहा है",
-    },
-    mr: {
-        title: "AI-समृद्ध कच्चा माल इंटेलिजेंस",
-        subtitle: "उत्पाद-विशिष्ट प्रमाण, खर्च, साठवण आणि शेल्फ लाइफ",
-        selectProduct: "विश्लेषणासाठी कच्चा माल निवडा:",
-        analyze: "AI ने विश्लेषण करा",
-        analyzing: "सामग्रीचे विश्लेषण होत आहे...",
-        notFound: "सामग्री विश्लेषण उपलब्ध नाही",
-        qty100: "प्रमाण / 100 युनिट",
-        costEst: "खर्चाचा अंदाज",
-        source: "स्रोत",
-        storage: "साठवण",
-        shelf: "शेल्फ लाइफ",
-        qualityTip: "गुणवत्ता टिप",
-        totalCost: "एकूण सामग्री खर्च (प्रति 100 युनिट):",
-        critical: "महत्त्वाचे साहित्य:",
-        recipe: "प्रक्रिया तपशील",
-        materials: "सामग्री तपशील",
-        batch: "बॅच आकार", prep: "तयारीचा वेळ", cook: "शिजवण्याचा वेळ",
-        total: "एकूण वेळ", yield: "उत्पादन गुणोत्तर",
-        ingredients: "घटक", steps: "तयारीचे चरण",
-        costPer: "प्रति युनिट खर्च", sellPrice: "विक्री किंमत", profit: "प्रति युनिट नफा",
-        margin: "नफा मार्जिन", qualityCheck: "गुणवत्ता तपासणी", packaging: "पॅकेजिंग टिप",
-        refresh: "रिफ्रेश", fallback: "अंदाजित डेटा दाखवत आहे",
-    },
 };
 
-export function RawMaterialsEnriched({ materials, businessType, lang = "en" }: RawMaterialsEnrichedProps) {
+export function RawMaterialsEnriched({ materials, businessType }: RawMaterialsEnrichedProps) {
     const [selectedMaterial, setSelectedMaterial] = useState(materials[0]?.name || "");
     const [matData, setMatData] = useState<ProductMaterialsData | null>(null);
     const [recipeData, setRecipeData] = useState<RecipeBreakdown | null>(null);
     const [loading, setLoading] = useState(false);
     const [hasLoaded, setHasLoaded] = useState(false);
-    const t = T[lang];
+    const t = T.en;
 
     const analyze = async (force = false) => {
         if (!selectedMaterial || !businessType) return;
